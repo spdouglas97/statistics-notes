@@ -1,9 +1,655 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
 \begin{document}
 
-\textbf{Maximum Likelihood estimator}\label{mle}
+Likelihood is one of the big ways that we understand statistics.
+As we have seen, there are a variety of estimators that can have properties such as unbiasedness and consistency.
+However, we may wish to know where these estimators come from.
+Likelihood is an unifying theory that allows us to create new estimators for different distributions and examine their properties.
 
-\textbf{Mimimum variance unbiased estimator}\label{mvue}
+\begin{definition}
+Let $X$ be a random variable with parameter $\theta$ and pdf $f$.
+Say the likelihood of $\theta$ is
+\begin{equation}
+{\mathrm L}(\theta | x) = f(x | \theta )
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $X_1, X_2, ..., X_n$ be $n$ iid random variables with parameter $\theta$ and likelihood ${\mathrm L}$.
+Then the joint likelihood is
+\begin{equation}
+{\mathrm L}(\theta | x_1, x_2, ..., x_n) = \prod_{k=1}^n {\mathrm L}(\theta | x_k)
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, notice the random variables are iid, so the value of $\theta$ is the same across all $1 \leq k \leq n$.
+Also, all variables have the same PDF, $f$.
+Thus,
+\begin{align*}
+{\mathrm L}(\theta | x_1, x_2, ..., x_n)
+&= f(x_1, x_2, ..., x_n | \theta ) \\
+&= \prod_{k=1}^n f(x_k | \theta ) \\
+&= \prod_{k=1}^n {\mathrm L}(\theta | x_k)
+\end{align*}
+\end{proof}
+
+Notice that likelihood is not a probability distribution.
+Despite the fact that it is equal to the pdf, we use the term likelihood to refer to when the observations are fixed and the parameter is variable.
+Indeed, notice that if $X\sim Exp(\lambda )$, then
+\begin{align*}
+\int_\mathbb{R} {\mathrm L} d\lambda
+&= \int_0^\infty \lambda e^{-\lambda x}d\lambda \\
+&= \frac{-\lambda}{x} e^{-\lambda x} -\frac{1}{x^2} e^{-\lambda x}|_0^\infty \\
+&= \frac{1}{x^2} \\
+&\neq 1
+\end{align*}
+
+\begin{definition}
+Let $X$ be a random variable with a parameter $\theta$ and likelihood ${\mathrm L}$.
+Say the log likelihood is
+\begin{equation}
+\ell (\theta | x) = \ln {\mathrm L}(\theta | x)
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $X_1, X_2, ..., X_n$ be $n$ iid random variables with parameter $\theta$ and log likelihood $\ell$.
+Then the joint likelihood is
+\begin{equation}
+\ell (\theta | x_1, x_2, ..., x_n) = \sum_{k=1}^n \ell (\theta | x_k)
+\end{equation}
+\end{lemma}
+\begin{proof}
+From the definition of log likelihood, we have
+\begin{align*}
+\ell(\theta | x_1, x_2, ..., x_n )
+&= \ln {\mathrm L} (\theta | x_1, x_2, ..., x_n) \\
+&= \ln \prod_{k=1}^n {\mathrm L} (\theta | x_k) \\
+&= \sum_{k=1}^n \ln {\mathrm L} (\theta | x_k) \\
+&= \sum_{k=1}^n \ell (\theta | x_k)
+\end{align*}
+\end{proof}
+
+\begin{definition}\label{mle}
+Let $X$ be a random variable with parameter $\theta$ from parameter space $\Theta$.
+Say the maximum likelihood estimator (MLE) is the estimator
+\begin{equation}
+\hat{\theta} = \argmax_{\theta \in \Theta} {\mathrm L} (\theta | x)
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $\hat{\theta}$ is the MLE then $\hat{\theta}$ maximizes the log likelihood.
+\end{lemma}
+\begin{proof}
+Notice that $\ln u$ is a one-to-one increasing function, so if $\hat{\theta}$ maximizes ${\mathrm L} (\theta | x)$ it also maximizes $\ell (\theta | x) = \ln {\mathrm L} (\theta | x)$.
+\end{proof}
+
+\begin{example}
+Let $X\sim Exp(\lambda)$ and $\{x_k\}$ be an SRS of size $n$.
+So the $x_k$ are independent and the log likelihood is $\ell(\lambda|x)=x\ln \lambda - \lambda - \ln x!$.
+Thus, the joint log likelihood is
+\begin{align*}
+\ell (\theta | \{x_k\})
+&= \sum_{k=1}^n\left( \ln \lambda - \lambda x_k \right) \\
+&= n\ln \lambda - \lambda \sum_{k=1}^n x_k
+\end{align*}
+Thus,
+\begin{equation*}
+\frac{\partial \ell}{\partial \lambda} = \frac{n}{\lambda} - \sum_{k=1}^n x_k
+\end{equation*}
+Thus, the MLE is
+\begin{equation*}
+\hat{\lambda} = \frac{n}{\sum_k x_k}
+\end{equation*}
+\end{example}
+
+\begin{example}
+Let $X\sim \mathcal{N}(\mu, \sigma^2)$ and $\{x_k\}$ be an SRS.
+Then the log likelihood is
+\begin{equation}
+\ell (\mu, \sigma^2 | \{x_k\}) = \frac{-n}{2}\ln (2\pi) -\frac{n}{2} \ln (\sigma^2) -\frac{1}{2} \sum_{k=1}^n \frac{(x_k - \mu)^2}{\sigma^2}
+\end{equation}
+So
+\begin{equation}
+\frac{\partial \ell}{\partial \mu} = \sum_{k=1}^n \frac{-(x_k - \mu)}{\sigma^2}
+\end{equation}
+Thus,
+\begin{equation*}
+\hat{\mu} = \frac{1}{n} \sum_{k=1}^n x_k = \bar{x}
+\end{equation*}
+Also,
+\begin{equation*}
+\frac{\partial \ell}{\partial (\sigma^2)} = \frac{-n}{2\sigma^2} + \sum_{k=1}^n \frac{(x_k - \mu)^2}{2(\sigma^2)^2}
+\end{equation*}
+so
+\begin{equation*}
+\hat{\sigma^2} = \frac{1}{n}\sum_{k=1}^n (x_k - \bar{x})^2
+\end{equation*}
+Notice that the MLE of the mean $\hat{\mu}$ is the sample mean $\bar{x}$ and is unbiased and consistent.
+However, the MLE for the variance $\hat{\sigma^2}$ is not the sample variance $s^2$, and is biased.
+\end{example}
+
+\begin{example}
+Let $X \sim Unif(0, \theta)$ and $\{x_k\}$ be an SRS.
+Notice $f(x|\theta)=\frac{1}{\theta}$ for $0\leq x \leq \theta$.
+So $\ell (\theta | \{x_k\})=-n\ln\theta$ for $\theta > x_1, x_2, ..., x_n$.
+Thus, the MLE is $\hat{\theta}=\max_k \{x_k\}$
+\end{example}
+
+\begin{definition}
+Let $X$ be a random variable with parameter $\theta \in \Theta$  and log likelihood $\ell$.
+Say the Fisher information matrix is
+\begin{equation}
+I_X(\theta) = \mathbb{E}\left[ \nabla_\theta \ell(\theta | x) \nabla_\theta^T \ell (\theta | x) \right]
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\begin{equation}
+I_X(\theta) = \mathbb{E}\left[ -\nabla_\theta^2 \ell(\theta | x)\right]
+\end{equation}
+\end{theorem}
+\begin{proof}
+We will look at a one dimensional parameter for simplicity.
+The argument can be applied on an element-by-element basis for a general parameter.
+Notice that $\ell'(\theta | x) = \frac{f'(x|\theta)}{f(x|\theta)}$.
+Thus,
+\begin{equation*}
+\ell''(\theta|x) = \frac{f(x|\theta)f''(x|\theta) - (f'(x|\theta))^2}{(f'(x|\theta))^2}
+\end{equation*}
+Next, notice
+\begin{align*}
+\mathbb{E}\left[ \frac{f''(x|\theta)f(x|\theta)}{(f(x|\theta))^2}\right]
+&= \int_\mathbb{R} \frac{f''(x|\theta)}{f(x|\theta)} dF \\
+&= \int_\mathbb{R} \frac{f'(x|\theta)}{f(x|\theta)} f(x|\theta) dx \\
+&= \int_\mathbb{R} f''(x|\theta) dx \\
+&= \frac{\partial^2}{\partial \theta^2} \left( \int_\mathbb{R} f(x|\theta)dx \right) \\
+&= \frac{\partial^2}{\partial \theta^2}\left( 1 \right) \\
+&= 0
+\end{align*}
+Thus,
+\begin{align*}
+\mathbb{E}\left[ -\ell''(\theta|x)\right]
+&= \mathbb{E}\left[ \frac{f''(x|\theta)f(x|\theta)}{(f(x|\theta))^2}\right] - \mathbb{E}\left[\frac{(f'(\theta|x))^2}{(f(\theta|x))^2} \right]\\
+&= 0 + \mathbb{E}\left[ -(\ell'(\theta|x))^2\right] \\
+&= I_X(\theta)
+\end{align*}
+\end{proof}
+
+\begin{theorem}
+Let $X_1, X_2, ..., X_n$ be iid random variables with Fisher information matrix $I_X(\theta)$.
+Then the FIM of $\{ X_i\}$ is
+\begin{equation}
+I(\theta)=n I_X(\theta)
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\ell$ be the log likelihood of $x_i$.
+Then, the joint log likelihood is $\ell(\theta | x_1, x_2, ..., x_n)=\sum_i \ell(\theta | x_i)$.
+Thus, the Fisher information is
+\begin{align*}
+I(\theta)
+&= \mathbb{E} \left[ -\nabla^2 \ell (\theta | x_1, x_2, ..., x_n) \right] \\
+&= \mathbb{E}\left[ \sum_i -\nabla^2 \ell (\theta | x_i )\right] \\
+&= \sum_i \mathbb{E}\left[ -\nabla^2 \ell ( \theta | x_i) \right] \\
+&= \sum_i I_X(\theta) \\
+&= nI_X(\theta)
+\end{align*}
+\end{proof}
+
+\begin{example}
+Let $T\sim Exp(\lambda)$.
+Then $\ell(\lambda | t) = -\lambda t + \ln \lambda$.
+So $\ell''(\lambda | t) = \frac{-1}{\lambda^2}$.
+Thus, $I_T(\lambda)=\frac{1}{\lambda^2}$.
+\end{example}
+
+\begin{example}
+Let $X\sim \mathcal{N}(\mu, \sigma^2)$.
+Then $\ell(\mu, \sigma^2 | x) = \frac{-1}{2} \ln (2\pi ) - \frac{1}{2}\ln \sigma^2 -\frac{(x-\mu)^2}{2\sigma^2}$.
+So $\nabla \ell = \left( \frac{x-\mu}{\sigma^2} , \frac{(x-\mu)^2}{2(\sigma^2)^2} -\frac{1}{2\sigma^2}\right)$.
+Thus, the Hessian is
+\begin{equation*}
+\nabla^2 \ell =
+\begin{bmatrix}
+\frac{-1}{\sigma^2} & \frac{x-\mu}{(\sigma^2)^2} \\
+\frac{x-\mu}{(\sigma^2)^2} & \frac{-(x-\mu)^2}{(\sigma^2)^3} +\frac{1}{2(\sigma^2)^2}
+\end{bmatrix}
+\end{equation*}
+Clearly, $\mathbb{E}\left[\frac{x-\mu}{\sigma^2}\right]=0$ and $\mathbb{E}\left[ -\left( \frac{-1}{\sigma^2}\right)\right]=\frac{1}{\sigma^2}$.
+Finally, consider
+\begin{align*}
+\mathbb{E}\left[ \frac{(X-\mu)^2}{(\sigma^2)^3} -\frac{1}{2(\sigma^2)^2} \right]
+&= \frac{1}{(\sigma^2)^2} \mathbb{E}\left[ \frac{(X-\mu)^2}{\sigma^2}\right] - \frac{1}{2(\sigma^2)^2} \\
+&= \frac{1}{(\sigma^2)^2} - \frac{1}{2(\sigma^2)^2} \\
+&= \frac{1}{2\sigma^4}
+\end{align*}
+Thus, the Fisher information is
+\begin{equation*}
+I_X(\mu, \sigma^2) =
+\begin{bmatrix}
+\frac{1}{\sigma^2} & 0 \\
+0 & \frac{1}{2\sigma^4}
+\end{bmatrix}
+\end{equation*}
+Suppose instead we view $\sigma$ as a parameter.
+Then $\frac{\partial^2 \ell}{\partial \sigma^2} = \frac{1}{\sigma^2} - \frac{3(x-\mu)^2}{\sigma^4}$.
+So the Fisher information is $I_X(\sigma)=\frac{2}{\sigma^2}$.
+\end{example}
+
+\begin{theorem}
+Let $X$ be a random variable with parameter $\theta\in \Theta$ and let $\{x_k\}$ be an SRS.
+Let $\hat{\theta}$ be the unique MLE on the interior of $\Theta$ and let the log likelihood $\ell (\theta | x)$ be twice differentiable.
+Then $\hat{\theta}$ is asymptotically normal with asymptotic variance $I_X(\theta)^{-1}$.
+\end{theorem}
+\begin{proof}
+First, let $f(x|\theta)$ be the PDF.
+Because $\{x_k\}$ is an SRS, $X_k$ are iid random variables.
+Notice that $\frac{1}{n}\ell(\hat{\theta}|x_1, x_2, ..., x_n)=\frac{1}{n}\sum_k \ell(\hat{\theta}|x_k)$ is the maximum.
+Then, $\frac{1}{n} \nabla \ell (\hat{\theta} | x_1, x_2, ..., x_n) = 0$.
+Also, by the central limit theorem (Thm \ref{clt}), $\frac{1}{n} \ell(\omega | x_1, x_2, ..., x_n) {D \atop \rightarrow} \mathbb{E}[f(x|\omega)]$.
+Let $\theta^*\in \Theta$ be the true value of $\theta$, that is the value of $\theta$ such that $X\sim F(\theta^*)$.
+Then
+\begin{align*}
+\frac{1}{n} \ell (\omega | x_1, x_2, ..., x_n) - \frac{1}{n} \ell (\theta^* | x_1, x_2, ..., x_n)
+&{D \atop \rightarrow} \mathbb{E}\left[ \ln f(x|\omega) - \ln f(x|\theta^*)\right] \\
+&= \mathbb{E}\left[ \ln \frac{f(x|\omega)}{f(x|\theta^*)}\right] \\
+&\leq \ln \mathbb{E} \left[ \frac{f(x|\omega)}{f(x|\theta^*)}\right] \\
+&= \ln \int_\mathbb{R} f(x|\omega) dx \\
+&= 0
+\end{align*}
+Thus, $\ell(\omega | x_1, x_2, ..., x_n) {D \atop \rightarrow} \ell (\theta^* | x_1, x_2, ..., x_n)$.
+Thus, for any $\omega \in \Theta$, $\frac{-1}{n} \nabla^2 \ell(\omega | x_1, x_2, ..., x_n) {P \atop \rightarrow} I_X(\theta)$. \\
+Next, notice $\mathbb{E}[\nabla \ell(\theta|x)]=0$ and $Var(\nabla\ell (\theta|x)) = I_X(\theta)$.
+Then, by the central limit theorem, $\frac{1}{n} \nabla \ell(\theta | x_1, x_2, ..., x_n) {D\atop \rightarrow} \mathcal{N}(0, I_X(\theta^*))$.
+Also, by Taylor's Theorem, 
+\begin{equation*}
+\nabla(\hat{\theta} | x_1, x_2, ..., x_n) = \nabla \ell(\theta^* | x_1, x_2, ..., x_n) + (\hat{\theta} - \theta^*)^T \nabla^2 \ell (\psi | x_1, x_2, ..., x_n)
+\end{equation*}
+for some $\psi \in \Theta$.
+Notice that $(- \nabla^2 \ell(\psi | x_1, x_2, ..., x_n))^{-1} {D\atop \rightarrow} nI_X(\theta^*)$
+Thus, by Slutsky's theorem, 
+\begin{align*}
+\sqrt{n} (\hat{\theta} - \theta^*) 
+&= \sqrt{n} (-\nabla^2 \ell(\psi | x_1, x_2, ..., x_n))^{-1} \nabla \ell (\theta^* | x_1, x_2, ..., x_n) \\
+&= (\frac{-1}{n} \nabla^2 \ell(\psi | x_1, x_2, ..., x_n))^{-1} (\frac{1}{\sqrt{n}} \nabla \ell (\theta^* | x_1, x_2, ..., x_n)) \\
+&{D \atop \rightarrow} \mathcal{N}(0, I_X(\theta^*)^{-1})
+\end{align*}
+\end{proof}
+
+\begin{definition}\label{mvue}
+Let $\theta$ be a parameter.
+Say the minimum variance unbiased estimator (MVUE) is the unbiased estimator $\omega$ that has least variance of any unbiased estimator for $\theta$.
+\end{definition}
+
+\begin{theorem}
+\textbf{Cramer-Rao Lower Bound:}
+Let $X$ be a random variable with parameter $\theta$ and let $\omega$ be an unbiased estimator of $\theta$.
+Then
+\begin{equation}
+Var(\omega) \geq (nI_X(\theta))^{-1}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, let $z(\theta | x) = \frac{\partial \ell}{\partial \theta}$.
+Clearly, $\mathbb{E}[z]=0$.
+Also $z(\theta | x_1, x_2, ..., x_n)=\sum_k z(\theta|x_k)$.
+Notice that 
+\begin{equation*}
+|Cov(\omega, z)| \leq \sqrt{Var(\omega)Var(z)}
+\end{equation*}
+Next, because $\omega$ is unbiased,
+\begin{align*}
+\theta
+&= \mathbb{E}[\omega] \\
+&= \int_\mathbb{R} \omega dF
+\end{align*}
+Thus, taking the derivative gives
+\begin{align*}
+1 
+&= \int_\mathbb{R} \omega z dF \\
+&= \mathbb{E}[\omega z] \\
+&= Cov(\omega, z)
+\end{align*}
+Also notice that $Var(z)=nI(\theta)$.
+Thus,
+\begin{equation*}
+1 \leq \sqrt{nI(\theta)Var(\omega)}
+\end{equation*}
+This gives the bound.
+\end{proof}
+
+\begin{example}
+Let $X\sim \mathcal{N}(\mu, \sigma^2)$.
+Then by the CLT (Thm \ref{clt}) $\bar{x}$ is a consistent and unbiased estimator for $\mu$ with variance $\frac{\sigma^2}{n}$.
+Also, the Cramer-Rao lower bound states that any unbiased estimator for $\mu$ has variance at least $\frac{\sigma^2}{n}$.
+Thus, $\bar{x}$ is the MVUE.
+Similarly, $s^2$ is a consistent and unbiased estimator for $\sigma^2$, with variance $\frac{2\sigma^4}{n-1}$.
+However, the Cramer-Rao lower bound gives that any unbiased estimator $\omega$ for $\sigma^2$ has variance $Var(\omega)\geq \frac{2\sigma^4}{n}$.
+It turns out that $s^2$ is the MVUE but more sophisticated methods are required to show this.
+\end{example}
+
+\begin{theorem}
+\textbf{Laplace's Approximation:}
+Let $X$ be a random variable with parameter $\theta \in \Theta$ and MLE $\hat{\theta}$.
+Then $\frac{{\mathrm L}(\theta | x)}{{\mathrm L}(\hat{\theta} |x)}$ is approximately proportional to the PDF of $\mathcal{N}(\hat{\theta}, I_X(\theta)^{-1})$.
+\end{theorem}
+\begin{proof}
+Notice that by Taylor's theorem,
+\begin{equation*}
+\ell (\theta | x) = \ell(\hat{\theta} | x) + \frac{1}{2} (\theta - \hat{\theta})^T \nabla^2 \ell (\hat{\theta} | x) (\theta - \hat{\theta})  + O((\theta - \hat{\theta})^3)
+\end{equation*}
+Thus,
+\begin{equation*}
+{\mathrm L}(\theta | x) = {\mathrm L} (\hat{\theta} | x) e^{(\theta - \hat{\theta})^T \nabla^2 \ell (\hat{\theta} | x) (\theta - \hat{\theta}) / 2} e^{O((\theta - \hat{\theta})^3)}
+\end{equation*}
+As $n\rightarrow \infty$, the last term becomes negligible and $\nabla^2 \ell (\hat{\theta} | x) \rightarrow -nI(\theta)$.
+Thus, we have the approximation.
+\end{proof}
+
+\begin{definition}
+Let $X$ be a random variable with parameter $\theta$ and log likelihood $\ell$.
+Say the entropy of the distribution is
+\begin{equation}
+H(X) = \mathbb{E}[-\ell (\theta | X)]
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $X$ and $Y$ are independent, the joint entropy is
+\begin{equation}
+H(X,Y)=H(X)+H(Y)
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because $X$ and $Y$ are independent, $\ell(\theta | x, y) = \ell(\theta|x) + \ell(\theta|y)$.
+Thus,
+\begin{align*}
+H(X,Y)
+&= \mathbb{E}[-\ell(\theta | x,y)] \\
+&= \mathbb{E}[-\ell(\theta | x)] + \mathbb{E}[-\ell(\theta|y)] \\
+&= H(X) + H(Y)
+\end{align*}
+\end{proof}
+
+\begin{theorem}
+\textbf{Gibbs's Inequality:}
+Let $X$ be a random variable with PDF $f$ and $g$ be some other PDF.
+Then
+\begin{equation}
+H(X) \leq \int_\mathbb{R} -\ln g(x) dF
+\end{equation}
+\end{theorem}
+\begin{proof}
+Notice that $-\ln$ is a convex function.
+Thus, by Jensen's Inequality:
+\begin{align*}
+\mathbb{E}[-\ln g(x|\theta)] - \mathbb{E}[-\ln f(x|\theta)]
+&= \mathbb{E}\left[ -\ln \frac{g(x|\theta)}{f(x|\theta)}\right] \\
+&\geq -\ln \mathbb{E}\left[ \frac{g(x|\theta)}{f(x|\theta)} \right] \\
+&= -\ln 1\\
+&= 0
+\end{align*}
+Thus, $\mathbb{E}[-\ln g(x|\theta)] \geq \mathbb{E}[-\ln f(x|\theta)]$.
+\end{proof}
+
+\begin{theorem}
+Let $S\subseteq \mathbb{R}$ be bounded and measurable with $|S|>0$.
+The maximum entropy distribution with support $S$ is uniform.
+\end{theorem}
+\begin{proof}
+First, let $X$ have a uniform distribution on $S$.
+Then the entropy of $X$ is
+\begin{align*}
+H(X)
+&= \mathbb{E}_X\left[ -\ln \frac{1}{|S|} \right] \\
+&= \ln |S|
+\end{align*}
+Next, let $Y$ be any other random variable with support $S$.
+Then
+\begin{align*}
+H(Y)
+&\leq \mathbb{E}_Y \left[ -\ln \frac{1}{|S|}\right] \\
+&= \ln |S| \\
+&= H(X)
+\end{align*}
+\end{proof}
+
+\begin{theorem}
+The distribution with support $\mathbb{R}$, mean $\mu$, and variance $\sigma^2$ that has maximum entropy is
+$\mathcal{N} (\mu, \sigma^2)$.
+\end{theorem}
+\begin{proof}
+Using the method of Lagrange multipliers, we have Lagrangian
+\begin{equation*}
+\mathcal{L} = \int_\mathbb{R} -\ln f dF - \lambda_0 \left( \int_\mathbb{R} 1 dF - 1\right) - \lambda_1 \left( \int_\mathbb{R} x dF - \mu \right) - \lambda_2 \left( \int_\mathbb{R} (x-\mu)^2 dF - \sigma^2 \right)
+\end{equation*}
+So
+\begin{align*}
+\frac{\partial \mathcal{L}}{\partial F} 
+&= -\ln f + 1 - \lambda_0 -\lambda_1 x -\lambda_2 (x-\mu)^2 \\
+&= 0
+\end{align*}
+So
+\begin{equation*}
+f(x) = e^{\lambda_0 - 1 + \lambda_1 x + \lambda_2 (x-\mu)^2}
+\end{equation*}
+So we need to find the values of $\lambda_0$, $\lambda_1$, and $\lambda_2$ that satisfy the constraints.
+First, notice
+\begin{equation*}
+\int_\mathbb{R} e^{\lambda_0 - 1 + \lambda_1 x + \lambda_2 (x-\mu)^2} dx = 1
+\end{equation*}
+This integral is only finite when $\lambda_1 = 0$.
+So
+\begin{align*}
+\int_\mathbb{R} e^{\lambda_0 - 1 x + \lambda_2 (x-\mu)^2} dx 
+&= e^{\lambda_0 - 1} \int_\mathbb{R} e^{\lambda_2 (x-\mu)^2} dx \\
+&= 1
+\end{align*}
+Let $u=-\lambda_2 (x-\mu)^2$.
+\begin{equation*}
+ e^{\lambda_0 - 1} \int_\mathbb{R} \frac{1}{2\sqrt{-\lambda_2}} u^{-1/2} e^{-u} du = 1
+\end{equation*}
+Then this integral is $\Gamma\left( \frac{1}{2}\right)$.
+So
+\begin{equation*}
+\sqrt{\frac{\pi}{-\lambda_2}} e^{\lambda_0 - 1} = 2
+\end{equation*}
+By looking at the constraint on $\sigma^2$, we have
+\begin{align*}
+\sigma^2
+&= e^{\lambda_0 - 1} \int_\mathbb{R} (x-\mu)^2 e^{\lambda_2 (x-\mu)^2} dx\\
+&= e^{\lambda_0 - 1} \int_\mathbb{R} \frac{u^{1/2}}{\sqrt{-\lambda_2^3}} e^{-u} du \\
+&= e^{\lambda_0 - 1} \frac{\sqrt{\pi}}{2\sqrt{-\lambda_2^3}}
+\end{align*}
+So $e^{1-\lambda_0}\sigma^2 = \frac{\sqrt{\pi}}{2\sqrt{-\lambda_2^3}}$.
+So $\lambda_2 = \frac{-1}{2\sigma^2}$ and $\lambda_0 = \ln (2\pi \sigma^2)$.
+Thus, $f$ is the PDF of the normal distribution.
+\end{proof}
+
+\begin{definition}
+Let $X$ and $Y$ be random variables.
+Say the mutual information of $X$ and $Y$ is
+\begin{equation}
+I(X,Y) = \mathbb{E} \left[ \ln \frac{f(x,y)}{f_X(x)f_Y(y)}\right]
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $X$ and $Y$ are independent, $I(X,Y)=0$.
+\end{lemma}
+\begin{proof}
+Let $X$ and $Y$ be independent.
+Then $f(x,y) = f_X(x)f_Y(y)$.
+Thus,
+\begin{align*}
+I(X, Y)
+&= \mathbb{E} \left[ \ln \frac{f(x,y)}{f_X(x)f_Y(y)}\right] \\
+&= \mathbb{E} \left[ \ln \frac{f(x,y)}{f(x,y)} \right] \\
+&= \mathbb{E}\left[ 0 \right] \\
+&= 0
+\end{align*}
+\end{proof}
+
+\begin{lemma}
+For any random variables $X$ and $Y$,
+\begin{equation}
+I(X,Y) = H(Y) - H(Y|X)
+\end{equation}
+\end{lemma}
+\begin{proof}
+Notice that $f(x,y) = f_{Y|X}(y|x) f_X(x)$.
+Thus,
+\begin{equation*}
+\ln \frac{f(x,y)}{f_X(x)f_Y(y)} = \ln \frac{f_{Y|X}(y|x)}{f_Y(y)}
+\end{equation*}
+Thus,
+\begin{align*}
+I(X,Y)
+&= \mathbb{E}\left[ \ln \frac{f_{Y|X}(y|x)}{f_Y(y)} \right] \\
+&= \mathbb{E}\left[-\ln f_Y(y)\right] - \mathbb{E}\left[ -\ln f_{Y|X} (y|x)\right] \\
+&= H(Y) - H(Y|X)
+\end{align*}
+\end{proof}
+
+\begin{definition}
+Given 2 PDFs $f$ and $g$, say the Kullback-Leibler (KL) divergence is
+\begin{equation}
+D_{KL} (f|g) = \mathbb{E}_f\left[ \ln \frac{f(x)}{g(x)}\right]
+\end{equation}
+\end{definition}
+
+\begin{example}
+Let $0<p, q< 1$ and let $X\sim Bernoulli(p)$, $Y\sim Bernouli(q)$.
+Then the KL divergence is
+\begin{equation*}
+p\ln p + (1-p) \ln (1-p) - p \ln q -(1-p) \ln (1-q)
+\end{equation*}
+\end{example}
+
+\begin{theorem}
+$D_{KL}(f|g)\geq 0$ and $D_{KL}(f|g)=0$ if and only if $f(x)=g(x)$ a.s.
+\end{theorem}
+\begin{proof}
+Notice that $D_{KL}(f|g)=\mathbb{E}\left[ \ln g(x)\right] - H(X)$.
+By Gibbs's inequality, this must be non-negative. \\
+Next, notice that $D_{KL}(f|g) = \int_\mathbb{R} \ln f(x) - \ln g(x) dF$.
+By the zero integral property, this is 0 if and only if $\ln f(x) - \ln g(x)=0$ a.s.
+Because the natural log is a one-to-one correspondence, this means $f(x)=g(x)$ a.s.
+\end{proof}
+
+The KL divergence is similar to a metric in several key ways.
+However, it is not a metric, as it is not symmetric.
+That said, it is used as a pseudo-metric in many situations.
+
+\begin{theorem}
+Let $f$ be a PDF for a distribution that depends on a parameter $\theta \in \Theta$.
+\begin{equation}
+\frac{\partial^2}{\partial \omega^2} D_{KL}(f(x|\theta)|f(x|\omega))\Big|_{\omega=\theta} = I_X(\theta)
+\end{equation}
+\end{theorem}
+\begin{proof}
+Notice that $D_{KL}(f(x|\theta)|f(x|\omega))=\int_\mathbb{R} \ln f(x|\theta)dF_\theta - \int_\mathbb{R} \ln f(x|\omega)dF_\theta$.
+The first term does not depend on $\omega$, so we only need to consider the second term.
+So
+\begin{align*}
+\frac{\partial^2}{\partial \omega^2} \left[ D_{KL} (f(x|\theta)|f(x|\omega))\right]
+&= \frac{\partial^2}{\partial \omega^2} \left[ \int_\mathbb{R} -\ln f(x|\omega)dF_\theta \right] \\
+&= \int_\mathbb{R} -\nabla^2 \ell (\omega | x) dF_\theta
+\end{align*}
+By evaluating at $\omega = \theta$ this is the definition of the Fisher information matrix.
+\end{proof}
+
+In general, $\frac{\partial^2 H}{\partial \theta^2} \neq I(\theta)$.
+This is because when we differentiate entropy, we need to differentiate the measure $F_\theta$ in addition to hte integrand.
+Thus, we instead need to diffentiate the KL divergence and evaluate it in this specific way.
+
+\begin{definition}
+Say a statistical manifold is a Riemannian manifold defined over a space of probability distributions.
+\end{definition}
+
+\begin{definition}
+Information Geometry is the field of mathematics that studies statistical manifolds and uses techniques from differential geometry to better understand data.
+\end{definition}
+
+The Fisher information matrix is the natural choice for the metric tensor in a statistical manifold.
+This is because the KL divergence is a distance between two points in the manifold, and the second order Taylor approximation is $D_{KL}(f_\theta | f_\omega) \approx (c{1}{2} \theta - \omega)^T I_X(\theta) (\theta -\omega)$.
+As such, this should be the inner product on the tensor space.
+It turns out that this is the only natural choice for the metric tensor, but we first need a discussion of sufficient statistics (DEF \ref{suff_stats}) to understand why.
+
+\begin{example}
+Let $\mathcal{M}=\{\mathcal{N}(\mu, \sigma^2)|\mu, \sigma \in \mathbb{R}, \sigma > 0\}$.
+Note that here we are treating the standard deviation $\sigma$ as the parameter.
+We have already seen the Fisher information matrix is
+\begin{equation*}
+I_X(\mu, \sigma) = 
+\begin{bmatrix}
+\frac{1}{\sigma^2} & 0 \\
+0 & \frac{2}{\sigma^2}
+\end{bmatrix}
+\end{equation*}
+So the distance metric is
+\begin{equation*}
+ds^2 = \frac{d\mu^2 + 2d\sigma^2}{\sigma^2}
+\end{equation*}
+Let $x=\mu$, $y=\sigma\sqrt{2}$, and $\rho = s/\sqrt{2}$.
+Then $\mathcal{M}=\{(x,y)\in \mathbb{R}^2 | y>0\}$ with metric tensor
+\begin{equation}
+d\rho^2 = \frac{dx^2 + dy^2}{y^2}
+\end{equation}
+Notice that this is the Poincar\'e half-plane model of hyperbolic geometry.
+\end{example}
 
 \end{document}
