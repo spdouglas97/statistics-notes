@@ -143,4 +143,41 @@ Thus,
 Therefore, $b=\frac{rs_y}{s_x}$
 \end{proof}
 
+\begin{example}
+Consider the points $\{(1,3), (2,5), (1.5, 4.8), (1.3, 3.7), (1.1, 3.4)\}$.
+Then $\bar{x}=1.38$, $s_x = 0.157$, $\bar{y}=3.98$, $s_y = 0.772$, and $r=0.949$.
+This gives model $\hat{y} = 1.150 + 2.051x$.
+\end{example}
+
+\begin{definition}
+Say the standard error about the line is
+\begin{equation}
+s^2 = \frac{1}{n-p-1} \sum_{k=1}^n \left( y_k - \hat{y}_k \right)^2
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $X$ and $Y$ be random variables and $\alpha$, $\beta $ and $\sigma^2$ be real numbers such taht $Y|X \sim \mathcal{N}(\alpha + \beta X, \sigma^2)$.
+Then the LSRL is hte MLE.
+\end{theorem}
+\begin{proof}
+The log likelihood is
+\begin{equation*}
+\ell (\alpha, \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n)) = \frac{-n}{2} \ln \left(2\pi \sigma^2 \right) - \sum_{k=1}^n \frac{(y_k - \alpha - \beta x_k )^2}{2\sigma^2 }
+\end{equation*}
+Notice that $-2\sigma^2 u - \frac{n}{2} \ln \left( 2\pi \sigma^2 \right)$ is a one-to-one decreasing function.
+Thus, maximizing hte log likelihood is equivalent to minimizing
+\begin{equation*}
+\sum_{k=1}^n \left( y_k - \alpha - \beta x_k \right)^2
+\end{equation*}
+Notice that this is the definition of the LSRL.
+Thus. $a$ and $b$ are the MLE.
+\end{proof}
+\begin{corrolary}
+$a$ and $b$ are consistent and unbiased estimators of $\alpha$ and $\beta$.
+\end{corrolary}
+\begin{corrolary}
+$s^2$ is a consistent and asymptotically unbiased estimate of $\sigma^2$.
+\end{corrolary}
+
 \end{document}
