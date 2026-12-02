@@ -156,10 +156,10 @@ s^2 = \frac{1}{n-p-1} \sum_{k=1}^n \left( y_k - \hat{y}_k \right)^2
 \end{equation}
 \end{definition}
 
-\begin{theorem}
+\begin{lemma}
 Let $X$ and $Y$ be random variables and $\alpha$, $\beta $ and $\sigma^2$ be real numbers such taht $Y|X \sim \mathcal{N}(\alpha + \beta X, \sigma^2)$.
 Then the LSRL is hte MLE.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 The log likelihood is
 \begin{equation*}
@@ -171,7 +171,7 @@ Thus, maximizing hte log likelihood is equivalent to minimizing
 \sum_{k=1}^n \left( y_k - \alpha - \beta x_k \right)^2
 \end{equation*}
 Notice that this is the definition of the LSRL.
-Thus. $a$ and $b$ are the MLE.
+Thus, $a$ and $b$ are the MLE.
 \end{proof}
 \begin{corrolary}
 $a$ and $b$ are consistent and unbiased estimators of $\alpha$ and $\beta$.
@@ -229,13 +229,13 @@ Thus, $SE_b$ is a consistent and unbiased estimator for $Var(b)$.
 A data matrix is an $n\times p$ matrix containing the explanatory variables; each row is an observation and each column is a variable.
 \end{definition}
 
-\begin{theorem}
+\begin{lemma}
 Let $X$ be a data matrix and $y$ a response variable such that $\bar{x}, \bar{y}=0$.
 Then the LSRL is $\hat{y}=b^T x$ with 
 \begin{equation}
 b = (X^T X)^{-1}X^T y
 \end{equation}
-\end{theorem}
+\end{lemma}
 \begin{proof}
 First, notice $a=0$.
 THus, the LSRL minimizes
@@ -250,5 +250,122 @@ So the minimum occurs when
 \end{align*}
 Thus, $b=(X^TX)^{-1}X^Ty$.
 \end{proof}
+
+\begin{definition}
+The coefficient of determination is
+\begin{equation}
+R^2 = \frac{\sum_{k=1}^n (\hat{y}_k - \bar{y})^2}{\sum_{k=1}^n (y_k - \bar{y})^2}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+The adjusted coefficient of determination is
+\begin{equation}
+R^2_{adj} =1- \frac{\frac{1}{n-p-1}\sum_{k=1}^n (y_k - \hat{y}_k)^2}{\frac{1}{n-1}\sum_{k=1}^n (y_k - \bar{y})^2}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\begin{equation}
+1-R^2 =  \frac{(n-p-1)s^2}{(n-1)s_y^2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, notice that
+\begin{align*}
+\sum_k (y_k - \bar{y})^2
+&= \sum_k (y_k - \hat{y}_k + \hat{y}_k - \bar{y})^2 \\
+&= \sum_k (y_k - \hat{y}_k )^2 + 2 \sum_k (y_k - \hat{y}_k )(\hat{y}_k -\bar{y}) + \sum_k (\hat{y}_k - \bar{y})^2 \\
+&= \sum_k (y_k - \hat{y}_k )^2 + 2\sum_k  \hat{y}_k (y_k - \hat{y}_k) + 2\bar{y} \sum_k (y_k - \hat{y}_k ) + \sum_k (\hat{y}_k - \bar{y})^2 \\
+&= \sum_k (y_k -\hat{y}_k)^2 + 2\sum_k 0 + 2\bar{y}0 + \sum_k (\hat{y}_k - \bar{y})^2 \\
+&= \sum_k (y_k -\hat{y}_k)^2 + \sum_k (\hat{y}_k - \bar{y})^2
+\end{align*}
+Here we have used 2 properties of hte regression: first, the residuals sum to zero and secondly the residuals are independent of $\hat{y}$ (as it is a function of $x$).
+This means the equation can be re-written as
+\begin{equation*}
+(n-1) s_y^2 = \sum_k (y_k -\hat{y}_k)^2 + (n-p-1) s^2
+\end{equation*}
+Finally, by applying the definition of $R^2$ we get the result.
+\end{proof}
+\begin{corrolary}
+\begin{equation}
+1-R^2_{adj} = \frac{n-1}{n-p-1} \left( 1 - R^2 \right)
+\end{equation}
+\end{corrolary}
+
+Notice that $R^2 \leq R^2_{adj}$.
+The basic idea is that $R^2$ will increase whenever a new variable is added to the model, but $R^2_{adj}$ only increases when teh new variable has additional predictive power.
+Thus, $R^2_{adj}$ is estimating the model's usefulness.
+
+\begin{example}
+Consider $\{(-0.34, -0.39, -0.6, -0.46), (-0.11, -0.61, -0.93, -0.54),\\ (-0.48, 0.9, -0.95, -3.81), (-0.25, 0.76, -0.62, -5.88), (0.66, 0.08, -0.46, -1), \\(0.76, -0.55, -0.64, 1.14), (0.92, -0.22, 0.2, -0.43)\}$.
+Performing multiple regression gives the model $\hat{y}=2.381 + 1.497x_1 -3.014x_2 -0.966x_3$.
+The model has $R^2 = 0.877$ and $R^2_{adj}=0.754$.
+\end{example}
+
+\begin{definition}
+A generalized linear model (GLM) is a model composed of weights $b$ and a function $f:\mathbb{R} \rightarrow \mathbb{R}$, called the link function, such that
+\begin{equation}
+f\left( \mathbb{E}\left[ Y|X\right]\right) = b^T X
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Logistic regression is the GLM that uses the logit function as the link function
+\begin{equation}
+f(u) = \ln \left( \frac{u}{1-u} \right)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say the inverse of the logit function is the sigmoid
+\begin{equation}
+\sigma(u) = \left( 1 + e^{-u} \right)^{-1}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $X$ and $Y$ be random variables and $\beta \in \mathbb{R}^p$ such that $Y|X \sim Bernoulli(f(\beta^T X))$.
+Then the result of logistic regression is the MLE for $\beta$.
+\end{lemma}
+\begin{proof}
+First, notice that logisitc regression can be reformulated as
+\begin{equation*}
+\mathbb{E}\left[ Y\middle| X \right] = \sigma \left( \beta^T X \right)
+\end{equation*}
+Thus, the log likelihood is
+\begin{equation*}
+\ell \left( \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n)\right) = \sum_{k=1}^n y_k \ln \sigma ( \beta^T x_k ) + (1-y_k) \ln (1-\sigma (\beta^T x_k)
+\end{equation*}
+Notice that this is the function we minimize $\frac{-1}{n}\ell$ when computing hte model.
+Thus, logistic regression is the MLE.
+\end{proof}
+
+\begin{example}
+We can use weight, height, gender, age, and BMI to predict risk of diabetes using logistic regression.
+\end{example}
+
+\begin{definition}
+A dummy variable is a binary variable that represents a level of a factor.
+\end{definition}
+
+Note that if a factor has $L$ levels, we only need $L-1$ dummy variables to represent the factor.
+A simple example is gender, with a single binary variable and a 1 represneting men, and 0 representing women.
+Notice that factors do not have an inherent level, so we should not have asingle variable with integer values to represent the levels.
+SImilarly, these levels do not have magnitudes, so we don't want to have a single variable.
+For an example, consider letting red=0, blue=1, and yellow=2.
+There is no reason to think that yellow has twice the effect that red does when compared to blue, but the regression will impose that based on the model structure.
+This is why we need dummy variables with different variables for different levels of the same factor.
+
+\begin{definition}
+One hot encoding is a technique in which a factor with $L$ levels is turned into $L$ dummy variables, each of which corresponds to a level of the factor.
+\end{definition}
+
+\begin{example}
+Suppose we want to determine the length of time a knife will last until it needs to be sharpened.
+We have several knives from the U.S., Germany, France, and Japan.
+We can represent the country of origin via one hot encoding, as 4 dummy variables.
+So, if a knife is fro mGermany, we get $(0, 1, 0, 0)$ for the variable values, whereas Japan would be $(0, 0, 0, 1)$.
+\end{example}
 
 \end{document}
