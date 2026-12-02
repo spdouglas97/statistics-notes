@@ -368,4 +368,23 @@ We can represent the country of origin via one hot encoding, as 4 dummy variable
 So, if a knife is fro mGermany, we get $(0, 1, 0, 0)$ for the variable values, whereas Japan would be $(0, 0, 0, 1)$.
 \end{example}
 
+When two explanatory variables are highly correlated the regressin line may not be unique.
+This can cause issues in analysis, and potentially instability in numerical algorihtms.
+Thus, we need a way to address this.
+
+\begin{example}
+Let $X_1$ and $X_2$ be two random variables such athat $X_1 = 2X_2 + 3$.
+Also, let $Y=X_1 + 2$.
+Then for any $t\in \mathbb{R}$, $Y=(2t+1)X_1 -tX_2 + 3t + 2$.
+This is an example of a regressino line being under-determined from correlation in the explanatory data.
+\end{example}
+
+\begin{definition}
+Let $p: \mathbb{R}^p \rightarrow \mathbb{R}^+$ be a continuous, almost everywhere differentiable non-negative function and let $\lambda>0$.
+Penalized regression is a technique in which we want to minimize
+\begin{equation}
+(y-Xb)^T (y-Xb) + \lambda p(b)
+\end{equation}
+\end{definition}
+
 \end{document}
