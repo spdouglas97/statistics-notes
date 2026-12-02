@@ -180,4 +180,75 @@ $a$ and $b$ are consistent and unbiased estimators of $\alpha$ and $\beta$.
 $s^2$ is a consistent and asymptotically unbiased estimate of $\sigma^2$.
 \end{corrolary}
 
+\begin{definition}
+A transformation is a non-linear one-to-one function that is applied to the data.
+\end{definition}
+
+\begin{example}
+$\sqrt{x}$, $\frac{1}{x}$, and $\ln x$ are commonly used transformations.
+\end{example}
+
+\begin{example}
+Let $X$ and $Y$ be random variables and $a, b\in \mathbb{R}$ with $a>0$ such that $Y=aX^b$.
+Clearly, the random variables do not have a linear relationship.
+However, $\ln X$ and $\ln Y$ are random variables that have linear relationshi $\ln Y = \ln a + b \ln X$.
+Thus, aplying a transformation allows us to create a good linear model for the variables.
+\end{example}
+
+\begin{theorem}
+Let the standard error of htre slope be
+\begin{equation}
+SE_b^2 = \frac{s^2}{\sum_k (x_k - \bar{x})^2}
+\end{equation}
+Then $SE_b^2$ is a consistent and unbiased estimator for $Var(b)$.
+\end{theorem}
+\begin{proof}
+Notice
+\begin{align*}
+b
+&= \frac{\sum_k (y_k - \bar{y})(x_k - \bar{x})}{\sum_k (x_k - \bar{x})^2} \\
+&= \frac{\sum_k y_k (x_k - \bar{x}) - \sum_k \bar{y} (x_k - \bar{x})}{\sum_k (x_k - \bar{x})^2} \\
+&= \frac{\sum_k y_k (x_k - \bar{x})}{\sum_k (x_k - \bar{x})^2} \\
+&= \frac{\sum_k (a + bx_k + y_k - \hat{y}_k)(x_k - \bar{x})}{\sum_k (x_k - \bar{x})^2}
+\end{align*}
+We are examining the model of $Y|X$, so we can treat $X$ as fixed rather than random.
+Thus, only $y_kk - \hat{y}$ is a random variable.
+Thus,
+\begin{align*}
+Var(b)
+&= Var\left( \frac{\sum_k (y_k - \hat{y}_k)(x_k - \bar{x})}{\sum_k (x_k - \bar{x})^2}\right) \\
+&= \sum_k Var\left( \frac{x_k - \bar{x}}{\sqrt{\sum_i (x_i - \bar{x})^2}}\frac{y_k - \hat{y}_k}{\sqrt{\sum_i (x_i - \bar{x})^2}}\right)c\\
+&= \sum_k \frac{(x_k - \bar{x})^2 }{\sum_i (x_i - \bar{x})^2} Var\left( \frac{y_k - \hat{y}_k}{\sqrt{\sum_i (x_i - \bar{x})^2}}\right) \\
+&= Var\left( \frac{y_k - \hat{y}_k}{\sqrt{\sum_i (x_i - \bar{x})^2}}\right)
+\end{align*}
+Next, notic $s^2$ is a consistent and unbiased estimator of $Var(y_k - \hat{y}_k)$.
+Thus, $SE_b$ is a consistent and unbiased estimator for $Var(b)$.
+\end{proof}
+
+\begin{definition}
+A data matrix is an $n\times p$ matrix containing the explanatory variables; each row is an observation and each column is a variable.
+\end{definition}
+
+\begin{theorem}
+Let $X$ be a data matrix and $y$ a response variable such that $\bar{x}, \bar{y}=0$.
+Then the LSRL is $\hat{y}=b^T x$ with 
+\begin{equation}
+b = (X^T X)^{-1}X^T y
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, notice $a=0$.
+THus, the LSRL minimizes
+\begin{equation*}
+\sum_{k=1}^n (y_k - b^T x_k)^2 = (y-Xb)^T (y-Xb)
+\end{equation*}
+So the minimum occurs when
+\begin{align*}
+0 
+&= -2X^T (y-Xb) \\
+&= 2X^T Xb - 2X^T y
+\end{align*}
+Thus, $b=(X^TX)^{-1}X^Ty$.
+\end{proof}
+
 \end{document}
