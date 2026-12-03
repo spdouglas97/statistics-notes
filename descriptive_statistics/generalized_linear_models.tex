@@ -47,6 +47,7 @@
     backgroundcolor=\color{codebg}
 }
 \lstset{style=pythoncode}
+\DeclareMathOperator{\subjectto}{subject~to}
 
 \begin{document}
 
@@ -386,5 +387,56 @@ Penalized regression is a technique in which we want to minimize
 (y-Xb)^T (y-Xb) + \lambda p(b)
 \end{equation}
 \end{definition}
+
+\begin{lemma}
+Penalized regression is equivalent to chosing a $t>0$ and solving
+\begin{equation}
+\begin{aligned}
+&\min_{b} &&(y-Xb)^T (y-Xb) \\
+&\subjectto &&p(b)\geq t
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Notice that if $t\leq p(b)$ then $0\leq t-p(b)$.
+THus, by the method of lagrange multipliers, we want to solve
+\begin{align*}
+\mathcal{L}(b, \lambda)
+&= (y-Xb)^T (y-Xb) - \lambda (t - p(b)) \\
+&= (y-Xb)^T (y-Xb) - \lambda t + \lambda p(b)
+\end{align*}
+Note that from the KKT conditions, we want $\nabla_b \mathcal{L}=0$ and $\lambda t$ does not depend on $b$.
+So we only need to minimize $(y-Xb)^T (y-Xb)+\lambda p(b)$, which is the loss function for penalized regression.
+\end{proof}
+
+\begin{definition}
+Ridge regression is penalized regression with penalty functoin
+\begin{equation}
+p(b)=b^Tb
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $X$ be a data matrix and $y$ a response vector such that all variables have mean 0.
+For $\lambda>0$, the ridge regression coefficients are
+\begin{equation}
+b = \left( X^T X + \lambda \mathbb{I}_p\right)^{-1} X^T y
+\end{equation}
+\end{theorem}
+\begin{proof}
+We want to minimize
+\begin{equation*}
+\ell(b) = (y-Xb)^T (y-Xb) + \lambda b^T b
+\end{equation*}
+So we have
+\begin{align*}
+\nabla \ell
+&= -2X^T (y-Xb) +2\lambda b \\
+&= -X^T y + X^T Xb +\lambda \mathbb{I}_p b \\
+&=0\\
+X^T y &= (X^T X + \lambda \mathbb{I}_p)b
+\end{align*}
+Thus, we have the optimal $b$.
+\end{proof}
 
 \end{document}
