@@ -1,7 +1,134 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator{\subjectto}{subject~to}
+\usepackage{float} 
+
 \begin{document}
 
-This is where the chapter goes
+\begin{definition}\label{sufficient}
+Let $X$ be a random variable with parameter $\theta \in \Theta$ and let $\{x_k\}$ be a sample.
+Say a statistic $T$ is sufficient if $\{x_k\}|T$ does not depend on $\theta$.
+\end{definition}
+
+The point of a sufficient statistic is that it contains all the information the sample has about the value of the parameter.
+We generally want to estimate the value of the parameter from a statistic, so a sufficent statistic is a "compression" of the important information in our sample.
+
+\begin{theorem}
+\textbf{Fisher-Neyman Factorization:}
+Let $X$ be a random variable with parameter $\theta$ and likelihood ${\mathrm L} (\theta | x)$.
+A statistic $T$ is sufficient if and only if there are functions $g: \mathbb{R} \times \Theta \rightarrow \mathbb{R}$ and $h: \mathbb{R}^n \rightarrow \mathbb{R}$ such that
+\begin{equation}
+{\mathrm L} (\theta | x) = h(\{x_k\})g(t|\theta)
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, suppose $T$ is sufficient.
+THen
+\begin{align*}
+{\mathrm L}(\theta|\{x_k\} )
+&= f_{X|T}(\{x_k|\}t) f_T(t|\theta) \\
+&= f_{X|T}(\{x_k\}|T(\{X_k\}))f_T(t|\theta)
+\end{align*}
+Here, we have used the fact that $T$ is a function of $X$, so the function $h(\{x_k\})=f_{X|T}(\{x_k\}|T(\{X_k\}))$.
+Similarly, we can let $g(t|\theta)=f_T(t|\theta)$.
+Thus, we have the factorization. \\
+Coversely, suppose ${\mathrm L}(\theta | x)=h(\{x_k\})g(t|\theta)$.
+Then the conditional PDF is
+\begin{equation*}
+f_{X|T}(x|t)=\frac{f_{X,T}(x,t|\theta)}{\int 1 dF}
+\end{equation*}
+$T$ is a function of $\{x_k\}$, so $f(x,t|\theta)={\mathrm L}(\theta | \{x_k\})$ when $t=T(\{x_k\})$ and 0 otherwise.
+THen
+\begin{align*}
+f_{X|T}(x|t)
+&=\frac{{\mathrm L} (\theta | \{x_k\})}{\int 1 dF} \\
+&= \frac{h(\{x_k\}) g(t|\theta)}{\int h(u)g(t|\theta)du} \\
+&= \frac{h(u)}{\int h(u)du}
+\end{align*}
+This is independent of $\theta$, so $T$ is sufficient.
+\end{proof}
+
+\begin{example}
+Let $X\sim Unif(0, \theta)$.
+Then
+\begin{equation*}
+{\mathrm L}(\theta | x_1, x_2, ..., x_n) = \frac{1}{\theta^n} \prod_k \mbox{\Large$\chi$}_{[0,\theta]}(x_k)
+\end{equation*}
+So
+\begin{equation*}
+{\mathrm L}(\theta | x_1, x_2, ..., x_n) =\frac{1}{\theta^n} \mbox{\Large$\chi$}_{[0,\theta]}(\max_k \{x_k \})
+\end{equation*}
+Indeed, the product is 1 if $\theta$ is greater than all $x_k$ and 0 otherwise.
+So if any $x_k > \theta$, $\max_k \{x_k \}>\theta$,
+Thus, the product can be reduced to the maximum.
+Now let $h(x)=1$ and $g(t|\theta)=\frac{1}{\theta^n} \mbox{\Large$\chi$}_{[0,\theta]}(\max_k \{x_k \})$.
+Then $T=\max_k \{x_k \}$ is sufficient.
+\end{example}
+
+\begin{definition}
+Say a random variable $X$ is of the exponential family whenever
+\begin{equation}
+{\mathrm L}(\theta | x) = h(x) e^{\eta(\theta)^T s(x) - A(\theta)}
+\end{equation}
+Say $\eta$ are the natural parameters of the distribution and $A$ is the log partition nfunction.
+\end{definition}
+
+\begin{example}
+Let $X\sim \mathcal{N}(\mu, \sigma^2)$.
+Then it is in the exponential family with
+\begin{align*}
+h(\{x_k\}) &= \frac{1}{\sqrt{2\pi}} \\
+s(\{x_k\}) &= \left( \sum_k x_k^2, \sum_k x_k \right) \\
+\eta(\mu, \sigma^2) &= \left( \frac{-1}{2\sigma^2}, \frac{\mu}{\sigma^2}\right) \\
+A(\mu, \sigma^2) &= \frac{-\mu^2}{2\sigma^2} - \frac{1}{2}\ln \sigma^2
+\end{align*}
+\end{example}
 
 \end{document}
