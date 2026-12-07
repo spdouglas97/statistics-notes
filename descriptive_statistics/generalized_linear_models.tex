@@ -48,6 +48,7 @@
 }
 \lstset{style=pythoncode}
 \DeclareMathOperator{\subjectto}{subject~to}
+\usepackage{float} 
 
 \begin{document}
 
@@ -346,6 +347,17 @@ Thus, logistic regression is the MLE.
 We can use weight, height, gender, age, and BMI to predict risk of diabetes using logistic regression.
 \end{example}
 
+\begin{example}
+Recall that information geometry is an attempt to understand methods through analysis of statistcal manifolds.
+Consider the manifold $\mathcal{P}_{Y|X} = \{ Bernoulli(b^T x)|b\in \mathbb{R}^p\}$.
+Also, let $q$ be the emirical distribution of the dataset.
+Then logistic regression finds the solution to
+\begin{equation}
+\min_{p\in \mathcal{P}_{Y|X}} D_{KL}(p|q)
+\end{equation}
+This can be seen as projecting $q$ onto $\mathcal{P}_{X|Y}$.
+\end{example}
+
 \begin{definition}
 A dummy variable is a binary variable that represents a level of a factor.
 \end{definition}
@@ -373,7 +385,7 @@ When two explanatory variables are highly correlated the regressin line may not 
 This can cause issues in analysis, and potentially instability in numerical algorihtms.
 Thus, we need a way to address this.
 
-\begin{example}
+\begin{example}\label{correlation_regression}
 Let $X_1$ and $X_2$ be two random variables such athat $X_1 = 2X_2 + 3$.
 Also, let $Y=X_1 + 2$.
 Then for any $t\in \mathbb{R}$, $Y=(2t+1)X_1 -tX_2 + 3t + 2$.
@@ -410,7 +422,7 @@ So we only need to minimize $(y-Xb)^T (y-Xb)+\lambda p(b)$, which is the loss fu
 \end{proof}
 
 \begin{definition}
-Ridge regression is penalized regression with penalty functoin
+Ridge regression is penalized regression that uses the $L^2$ penalty function
 \begin{equation}
 p(b)=b^Tb
 \end{equation}
@@ -438,5 +450,106 @@ X^T y &= (X^T X + \lambda \mathbb{I}_p)b
 \end{align*}
 Thus, we have the optimal $b$.
 \end{proof}
+
+\begin{definition}
+Least Absolute Shrinkage and Selection Operator (LASSO) regression is penalized regression that uses the $L^1$ penalty function
+\begin{equation}
+p(b) = \sum_{i=1}^p |b_i|
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $X$ be a data matrix and $y$ a response vector such that al variables have mean 0.
+Also let $\lambda>0$ and let $r$ be the vector whose components are the sample correlation between $X_i$ and $Y$.
+Then the model coefficients for LASSO regression are
+\begin{equation}
+b = (X^T X)^{-1} X^T y - \frac{\lambda}{2} signum(r)
+\end{equation}
+\end{theorem}
+\begin{proof}
+First, notice the LASSO loss function is
+\begin{equation*}
+\ell (b) = (y-Xb)^T (y-Xb) + \lambda \sum_{i=1}^p |b_i|
+\end{equation*}
+Thus, the derivative is
+\begin{align*}
+\nabla_b \ell 
+&= -2X^T (y-Xb) + \lambda \sum_{i=1}^p signum(b_i) \\
+&= -2X^T y  + 2X^T Xb + \lambda signum(b) \\
+&= 0
+\end{align*}
+Notice that $signum(b_i)=signum(r_i)$, so we an get
+\begin{equation*}
+X^T Xb = X^T y  - \frac{\lambda}{2} signum(r)
+\end{equation*}
+\end{proof}
+
+\begin{definition}
+Let $\gamma \in (0,1)$.
+Elastic net regression is a penalized regression technique that uses the penalty function
+\begin{equation}
+p(b) = \gamma b^T b + (1-\gamma) \sum_{i=1}^p |b_i|
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Elastic net is equivalent to minimizing
+\begin{equation}
+(y-Xb)^T (y-Xb) + \lambda_1 b^T b + \lambda_2 \sum_{i=1}^p |b_i|
+\end{equation}
+\end{lemma}
+\begin{proof}
+Noticce that $(\lambda, \gamma ) \rightarrow (\lambda \gamma, \lambda (1-\gamma))$ is a one-to-one transformation.
+This gives the result.
+\end{proof}
+
+Aside from making an ill-posed problem well-posed, penalized regression has some other benefits.
+First is the problem of overfitting data to the model.
+The main way in which this manifests is overfitting in a model with many predictors.
+As an extreme example, if there are as many data points as there are explanatory variables, the model will fit the data perfectly, but it will almost surely be overfit.
+Thus, introducing a penalty term can improve model performance.
+In addition, the different penalty terms will  odify the regression coefficients when teh terms are correlated to give different model effects.
+Ridge regression will generally make correlated varaibles have equal contributions to the model whereas LASSO regression will select a sparse model, only keeping 1 or a few of the correlated variables.
+Notice that ordinary regression is unbiased, so this will introduce bias but reduce MSE.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{images/penalized_regression_geometry.png}
+\caption{Parameter space for regression with a line of optimal solutions from ordinary regression providing a comparison of ridge regression and lasso regression for example \ref{correlation_regression}. Notice that in ridge regression the coefficients are approximately equal whereas in LASSO regression one of hte coefficients is 0.}
+\end{figure}
+
+\begin{definition}
+Let $X$ be a $d$ dimensional random vector, $Y$ a $p$ dimensional random vector, $\beta \in \mathbb{R}^{p\times d}$, and $\epsilon \sim \mathcal{N}_p (0, \Sigma)$ such that $Y=\beta X+\epsilon$ and $X$ and $\epsilon$ are independent.
+Multivariate regression is a technique for estimating $\beta$ from a sample dataset.
+\end{definition}
+
+\begin{definition}
+Let $(X,Y)\sim P(x,y)$ be a random vector and $\mathcal{H}=\{H: X\rightarrow Y\}$ be a model class.
+Let $\ell: \mathcal{H} \times X \times Y \rightarrow \mathbb{R}$ be a loss function.
+Say the generalization error is
+\begin{equation}
+\mathbb{E} \left[ \ell (h, x, y)\right]
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $X$ and $Y$ linearly related random variables such that $Var(Y|X)=\sigma^2$.
+Also, let $\mathcal{H} = \{b^T x | b\in \mathbb{R}^p\}$.
+Then the generalization error is
+\begin{equation}
+\mathbb{E}\left[ (y-b^T x)^2 )\right] = \sigma^2 + Bias(b)^2 + Var(b)
+\end{equation}
+\end{lemma}
+\begin{proof}
+Notice that by properties of linearly related random variables,
+\begin{equation*}
+\mathbb{E}\left[ (y-b^T x)^2 )\right] =Var(Y|X) + MSE(b)
+\end{equation*}
+Applying the bias-variance tradeoff gives the final result.
+\end{proof}
+
+Generalization error is typically used instead of MSE for regression.
+The variable $\sigma^2$ corresponds to the difficulty of how well to learn the relationship and how well it actually explains the response variable.
+For other types of regression, there are similar equations relating generalization error to bias and variance but there are additional constants.
 
 \end{document}
