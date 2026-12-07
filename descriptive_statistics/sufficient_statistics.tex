@@ -131,4 +131,71 @@ A(\mu, \sigma^2) &= \frac{-\mu^2}{2\sigma^2} - \frac{1}{2}\ln \sigma^2
 \end{align*}
 \end{example}
 
+\begin{example}
+The Bernouli distribution is in the exponential distribution with
+\begin{align*}
+h(\{x_k\}) &= 1 \\
+s(k) &= k \\
+\eta(p) &= \ln \left( \frac{p}{1-p} \right) \\
+A(p) &= \ln ( 1-p)
+\end{align*}
+Similarly, for a fixed $n$, the binomial distribution with $n$ trials is part of the exponential family.
+However, the general binomial distribution with an unknown number of trials is not part of hte exponential family.
+\end{example}
+
+\begin{theorem}
+If $X$ is a random variable in the exponential family, $s$ is a sufficient statistic.
+\end{theorem}
+\begin{proof}
+Let
+\begin{equation*}
+g(s|\theta) = e^{s^T \eta(\theta) - A(\theta)}
+\end{equation*}
+Then by Fisher-Neyman factorization, $s$ is sufficient.
+\end{proof}
+
+\begin{definition}
+Given a random variable $X$ with parameter $]theta$, say $S$ is a minimal sufficient statistic if it is sufficient and for any sufficient statistic $T$, there is a function $f$ such that
+\begin{equation}
+S=f\circ T
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Pitman-Kapman-Darmis Theorem:}
+Let $X$ be a random variable with support $S$ independent of $\theta$.
+The dimension of the minimal sufficient statistic is independent of the sample size if and only if $X$ is in the exponential family.
+\end{theorem}
+
+\begin{example}
+Let $X\sim \mathcal{N}(\mu , \sigma^2)$.
+Then $\left( \sum_k x_k^2, \sum_k x_k \right)$ is a minimal sufficient statistic.
+However, we can note that the minimal sufficient statistic is not necessarily unique.
+Indeed, $(\bar{x}, s^2)$ is also a minimal sufficient statistic.
+\end{example}
+
+\begin{example}
+The dimension of the minimal sufficient statistic for the uniform distribution is constant, despoite it not being in the exponential family.
+This does not contradict the theorem because the support depends on the parameter.
+\end{example}
+
+\begin{theorem}
+If $X$ is in the exponential family, $S$ is a minimal sufficient statistic.
+\end{theorem}
+\begin{proof}
+First, we already know $s$ is sufficient.
+Note that for any sufficient statistic $T$,
+\begin{align*}
+{\mathrm L}(\theta | \{x_k\})
+&= f(\{x_k\}) g(t|\theta) \\
+&= h(\{x_k\}) e^{\eta^T s - A(\theta)}
+\end{align*}
+So $\frac{h(x)}{f(x)}$ is a function only of $\{x_k\}$.
+Also,
+\begin{equation*}
+g(t|\theta) = \frac{h(\{x_k\})}{f(\{x_k\})} e^{\eta^T s - A(\theta)}
+\end{equation*}
+Because we can say $g(t|\theta)=j(x)e^{s^T\eta - A(\theta)}$, $T$ must be a function of $S$.
+\end{proof}
+
 \end{document}
