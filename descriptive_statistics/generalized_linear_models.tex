@@ -99,7 +99,7 @@ Say multiple regression is a model with multiple explanatory variables.
 \end{definition}
 
 \begin{theorem}
-Let $\{(x_k, y_k)\}_{k=1}^n$ be a sequence of points.
+Let $\{(x_k, y_k)\}_{k=1}^n$ be a sequence of points and let $X$ and $Y$ be non-trivial random variables with a linear relationship.
 The LSRL has slope and intercept
 \begin{align*}
 b &= \frac{rs_y}{s_x} \\
@@ -110,7 +110,7 @@ a &= \bar{y} - b\bar{x}
 Let $\ell (a, b) = \sum_k (y_k - \hat{y}_k)^2$.
 Then
 \begin{equation*}
-\frac{\partial \ell}{\partial a} = -2 \sum_k y_k - a - bx_k
+\frac{\partial \ell}{\partial a} = -2 \sum_k (y_k - a - bx_k)
 \end{equation*}
 and
 \begin{equation*}
@@ -118,7 +118,7 @@ and
 \end{equation*}
 So clearly, the optimal value of $a$ is
 \begin{equation*}
-\sum_k y_k - a - bx_k = 0
+\sum_k (y_k - a - bx_k) = 0
 \end{equation*}
 Thus,
 \begin{equation*}
@@ -159,7 +159,7 @@ s^2 = \frac{1}{n-p-1} \sum_{k=1}^n \left( y_k - \hat{y}_k \right)^2
 \end{definition}
 
 \begin{lemma}
-Let $X$ and $Y$ be random variables and $\alpha$, $\beta $ and $\sigma^2$ be real numbers such taht $Y|X \sim \mathcal{N}(\alpha + \beta X, \sigma^2)$.
+Let $X$ and $Y$ be non-trivial random variables and $\alpha$, $\beta $ and $\sigma^2$ be real numbers such taht $Y|X \sim \mathcal{N}(\alpha + \beta X, \sigma^2)$.
 Then the LSRL is hte MLE.
 \end{lemma}
 \begin{proof}
@@ -179,7 +179,7 @@ Thus, $a$ and $b$ are the MLE.
 $a$ and $b$ are consistent and unbiased estimators of $\alpha$ and $\beta$.
 \end{corrolary}
 \begin{corrolary}
-$s^2$ is a consistent and asymptotically unbiased estimate of $\sigma^2$.
+$s^2$ is a consistent and unbiased estimate of $\sigma^2$.
 \end{corrolary}
 
 \begin{definition}
@@ -191,7 +191,7 @@ $\sqrt{x}$, $\frac{1}{x}$, and $\ln x$ are commonly used transformations.
 \end{example}
 
 \begin{example}
-Let $X$ and $Y$ be random variables and $a, b\in \mathbb{R}$ with $a>0$ such that $Y=aX^b$.
+Let $X$ and $Y$ be random variables with $X>0$ a.s. and $a, b\in \mathbb{R}$ with $a>0$ such that $Y=aX^b$.
 Clearly, the random variables do not have a linear relationship.
 However, $\ln X$ and $\ln Y$ are random variables that have linear relationshi $\ln Y = \ln a + b \ln X$.
 Thus, aplying a transformation allows us to create a good linear model for the variables.
@@ -279,7 +279,7 @@ First, notice that
 &= \sum_k (y_k - \hat{y}_k + \hat{y}_k - \bar{y})^2 \\
 &= \sum_k (y_k - \hat{y}_k )^2 + 2 \sum_k (y_k - \hat{y}_k )(\hat{y}_k -\bar{y}) + \sum_k (\hat{y}_k - \bar{y})^2 \\
 &= \sum_k (y_k - \hat{y}_k )^2 + 2\sum_k  \hat{y}_k (y_k - \hat{y}_k) + 2\bar{y} \sum_k (y_k - \hat{y}_k ) + \sum_k (\hat{y}_k - \bar{y})^2 \\
-&= \sum_k (y_k -\hat{y}_k)^2 + 2\sum_k 0 + 2\bar{y}0 + \sum_k (\hat{y}_k - \bar{y})^2 \\
+&= \sum_k (y_k -\hat{y}_k)^2 + 2\sum_k 0 - 2\bar{y}0 + \sum_k (\hat{y}_k - \bar{y})^2 \\
 &= \sum_k (y_k -\hat{y}_k)^2 + \sum_k (\hat{y}_k - \bar{y})^2
 \end{align*}
 Here we have used 2 properties of hte regression: first, the residuals sum to zero and secondly the residuals are independent of $\hat{y}$ (as it is a function of $x$).
@@ -295,7 +295,9 @@ Finally, by applying the definition of $R^2$ we get the result.
 \end{equation}
 \end{corrolary}
 
-Notice that $R^2 \leq R^2_{adj}$.
+Notice that $R^2 \geq R^2_{adj}$.
+Indeed, $R^2>R^@_{adj}$ when there are additional degrees of freedom, which is the case in most regression.
+There are only a small amount of special cases where the measures will achieve equality.
 The basic idea is that $R^2$ will increase whenever a new variable is added to the model, but $R^2_{adj}$ only increases when teh new variable has additional predictive power.
 Thus, $R^2_{adj}$ is estimating the model's usefulness.
 
@@ -306,7 +308,8 @@ The model has $R^2 = 0.877$ and $R^2_{adj}=0.754$.
 \end{example}
 
 \begin{definition}
-A generalized linear model (GLM) is a model composed of weights $b$ and a function $f:\mathbb{R} \rightarrow \mathbb{R}$, called the link function, such that
+Suppose $Y|X$ is from a familily of distributions such that the mean is in $A\subset \mathbb{R}$.
+A generalized linear model (GLM) is a model composed of weights $b$ and a function $f:A \rightarrow \mathbb{R}$, called the link function, such that
 \begin{equation}
 f\left( \mathbb{E}\left[ Y|X\right]\right) = b^T X
 \end{equation}
@@ -337,7 +340,7 @@ First, notice that logisitc regression can be reformulated as
 \end{equation*}
 Thus, the log likelihood is
 \begin{equation*}
-\ell \left( \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n)\right) = \sum_{k=1}^n y_k \ln \sigma ( \beta^T x_k ) + (1-y_k) \ln (1-\sigma (\beta^T x_k)
+\ell \left( \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n)\right) = \sum_{k=1}^n (-y_k \ln \sigma ( \beta^T x_k ) - (1-y_k) \ln (1-\sigma (\beta^T x_k))
 \end{equation*}
 Notice that this is the function we minimize $\frac{-1}{n}\ell$ when computing hte model.
 Thus, logistic regression is the MLE.
@@ -349,11 +352,11 @@ We can use weight, height, gender, age, and BMI to predict risk of diabetes usin
 
 \begin{example}
 Recall that information geometry is an attempt to understand methods through analysis of statistcal manifolds.
-Consider the manifold $\mathcal{P}_{Y|X} = \{ Bernoulli(b^T x)|b\in \mathbb{R}^p\}$.
+Consider the manifold $\mathcal{P}_{Y|X} = \{ Bernoulli(\sigma(b^T x))|b\in \mathbb{R}^p\}$.
 Also, let $q$ be the emirical distribution of the dataset.
 Then logistic regression finds the solution to
 \begin{equation}
-\min_{p\in \mathcal{P}_{Y|X}} D_{KL}(p|q)
+\min_{p\in \mathcal{P}_{Y|X}} D_{KL}(q|b)
 \end{equation}
 This can be seen as projecting $q$ onto $\mathcal{P}_{X|Y}$.
 \end{example}
@@ -388,7 +391,7 @@ Thus, we need a way to address this.
 \begin{example}\label{correlation_regression}
 Let $X_1$ and $X_2$ be two random variables such athat $X_1 = 2X_2 + 3$.
 Also, let $Y=X_1 + 2$.
-Then for any $t\in \mathbb{R}$, $Y=(2t+1)X_1 -tX_2 + 3t + 2$.
+Then for any $t\in \mathbb{R}$, $Y=(1+t)X_1-2tX_2+(2-3t)$.
 This is an example of a regressino line being under-determined from correlation in the explanatory data.
 \end{example}
 
@@ -405,13 +408,13 @@ Penalized regression is equivalent to chosing a $t>0$ and solving
 \begin{equation}
 \begin{aligned}
 &\min_{b} &&(y-Xb)^T (y-Xb) \\
-&\subjectto &&p(b)\geq t
+&\subjectto &&p(b)\leq t
 \end{aligned}
 \end{equation}
 \end{lemma}
 \begin{proof}
-Notice that if $t\leq p(b)$ then $0\leq t-p(b)$.
-THus, by the method of lagrange multipliers, we want to solve
+Notice that if $t\geq p(b)$ then $0\geq t-p(b)$.
+Thus, by the method of lagrange multipliers, we want to solve
 \begin{align*}
 \mathcal{L}(b, \lambda)
 &= (y-Xb)^T (y-Xb) - \lambda (t - p(b)) \\
@@ -519,7 +522,7 @@ Notice that ordinary regression is unbiased, so this will introduce bias but red
 \end{figure}
 
 \begin{definition}
-Let $X$ be a $d$ dimensional random vector, $Y$ a $p$ dimensional random vector, $\beta \in \mathbb{R}^{p\times d}$, and $\epsilon \sim \mathcal{N}_p (0, \Sigma)$ such that $Y=\beta X+\epsilon$ and $X$ and $\epsilon$ are independent.
+Let $X$ be a $d$ dimensional random vector, $Y$ a $d$ dimensional random vector, $\beta \in \mathbb{R}^{d\times p}$, $\alpha \in \mathbb{R}^d$ and $\epsilon \sim \mathcal{N}_d (0, \Sigma)$ such that $Y=\alpha + \beta X+\epsilon$ and $X$ and $\epsilon$ are independent.
 Multivariate regression is a technique for estimating $\beta$ from a sample dataset.
 \end{definition}
 
@@ -537,13 +540,13 @@ Let $X$ and $Y$ linearly related random variables such that $Var(Y|X)=\sigma^2$.
 Also, let $\mathcal{H} = \{b^T x | b\in \mathbb{R}^p\}$.
 Then the generalization error is
 \begin{equation}
-\mathbb{E}\left[ (y-b^T x)^2 )\right] = \sigma^2 + Bias(b)^2 + Var(b)
+\mathbb{E}\left[ (y-b^T x)^2 \right] = \sigma^2 + Bias(b)^2 + Var(b)
 \end{equation}
 \end{lemma}
 \begin{proof}
 Notice that by properties of linearly related random variables,
 \begin{equation*}
-\mathbb{E}\left[ (y-b^T x)^2 )\right] =Var(Y|X) + MSE(b)
+\mathbb{E}\left[ (y-b^T x)^2 \right] =Var(Y|X) + MSE(b)
 \end{equation*}
 Applying the bias-variance tradeoff gives the final result.
 \end{proof}
