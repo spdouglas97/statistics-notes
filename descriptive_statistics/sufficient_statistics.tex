@@ -198,4 +198,134 @@ g(t|\theta) = \frac{h(\{x_k\})}{f(\{x_k\})} e^{\eta^T s - A(\theta)}
 Because we can say $g(t|\theta)=j(x)e^{s^T\eta - A(\theta)}$, $T$ must be a function of $S$.
 \end{proof}
 
+\begin{theorem}
+Let $X$ be a random variable with parameter $\theta$ and the sample has Fisher information $I_{\{X_k\}}(\theta)$.
+Then
+\begin{equation}
+I_{\{X_k\}}(\theta)=I_T(\theta)
+\end{equation}
+\end{theorem}
+\begin{proof}
+By factorization,
+\begin{equation*}
+\ell(\theta | \{x_k \}) = \ln h(\{x_k\}) + \ln g(t|\theta)
+\end{equation*}
+So
+\begin{equation*}
+\ell(\theta | \{x_k\}) = \ln h(\{x_k\}) + \ell(\theta | t)
+\end{equation*}
+Thus,
+\begin{equation*}
+\nabla^2 \ell (\theta | \{x_k \}) = \nabla^2 \ell (\theta | t)
+\end{equation*}
+Therefore, teh Fisher information must be the same.
+\end{proof}
+
+\begin{theorem}
+Given random variable $X$ with natural parameters $\eta$, the log partition function $A$ is convex and
+\begin{align}
+\mathbb{E}[S]&= \nabla A \\
+Cov(S) &= \nabla^2 A
+\end{align}
+\end{theorem}
+\begin{proof}
+First, notice the PDF satisfies
+\begin{equation*}
+f(x|\eta) e^{A(\eta)}=h(x)e^{\eta^T s}
+\end{equation*}
+Thus,
+\begin{equation*}
+\int_{\mathbb{R}^n} h(x)e^{s^T \eta} dx = e^{A(\eta)}
+\end{equation*}
+Then
+\begin{equation*}
+\nabla A(\eta) e^{A(\eta)} = \int_{\mathbb{R}^n} h(x) s e^{s^T \eta} dx
+\end{equation*}
+Therefore,
+\begin{align*}
+\nabla A (\eta)
+&= \int_{\mathbb{R}^n} sh(x)e^{s^T \eta - A(\eta)} dx \\
+&= \int_{\mathbb{R}^n} s dF \\
+&= \mathbb{E}\left[ S\right]
+\end{align*}
+Similarly,
+\begin{equation*}
+(\nabla^2 A(\eta) + \nabla A (\eta)^2 )e^{A(\eta)} = \int_{\mathbb{R}^n} s^2 h(x) e^{s^T \eta}dx
+\end{equation*}
+So
+\begin{align*}
+\nabla^2 A(\eta) + \nabla A (\eta)^2
+&= \int_{\mathbb{R}^n} s^2h(x)e^{s^T \eta - A(\eta)} dx \\
+&= \int_{\mathbb{R}^n} s^2 dF \\
+&= \mathbb{E}\left[ S^2\right]
+\end{align*}
+Thus,
+\begin{align*}
+Cov(S)
+&= \mathbb{E}[S^2]-\mathbb{E}[S]^2 \\
+&= \nabla^2 A(\eta) + \nabla A (\eta)^2 - \nabla A(\eta)^2 \\
+&= \nabla^2 A(\eta)
+\end{align*}
+Finally, notice that the hessian of $A$ is the covariance, so it is positive defiite.
+Thus, $A$ must be convex.
+\end{proof}
+
+\begin{theorem}
+Let $X$ be a random vector and $Y$ a random variable such that $Y|X$ is in the exponential family with natural parameters $\beta^T X$.
+Then $\mathbb{E}[\beta^T X]$ can be estimated via a GLM with link function $(\nabla A)^{-1}$.
+\end{theorem}
+\begin{proof}
+Notice $\mathbb{E}[\beta^T X] = \nabla A(\beta^T X)$.
+Thus, $(\nabla A)^{-1}$ is a link function.
+\end{proof}
+
+\begin{example}
+Let $Y|X \sim Bernouli (\beta^T X)$.
+This has log partition function $\ln (1+e^{=\eta})$.
+So
+\begin{align*}
+\frac{\partial A}{\partial \eta}
+&= \frac{e^{-\eta}}{1+e^{-\eta}} \\
+&= \sigma(\eta)
+\end{align*}
+Recall that the logit function is the inverse of the sigmoid function.
+Thus, this is logistic regression.
+\end{example}
+
+One common way to define a GLM is in terms of the exponential family.
+However, this is not always a good definition, so some definitions use a scaled exponential distribution instead.
+
+
+\begin{theorem}\label{chentsev}
+\textbf{Chentsev's Theorem:}
+The Fisher information matrix is the only metric that is invariant under sufficient statistics and iid resampling and induces a convex norm.
+\end{theorem}
+\begin{proof}
+First, let us assume $X$ is in the exponential family.
+For other distributions, this result can be obtained as the limit of exponential family distributions.\\
+Let $g$ be the metric tensor for a single ponit.
+Then invariance under iid resampling means $g^{(n)}=ng$.
+Thus, we can fix $n=1$ and only consider this case. \\
+A sufficient statistic $T:\mathbb{R} \rightarrow \mathbb{R}$ induces a function $T^*: \mathcal{M}\rightarrow \mathbb{T}$ between two statistical manifolds.
+The metric is invarianct under sufficient statistics if an only if $T^*$ is an isometry.
+For convexity, we define a norm function $h_p: T_p \mathcal{M} ^2 \rightarrow \mathbb{R}$ in terms of the inner product
+\begin{equation*}
+h_p(x) = \sqrt{g_p(x, x)}
+\end{equation*}
+Then
+\begin{equation*}
+g_p(u, v) = \frac{h_p(u+v) - h_p(u-v)}{4}
+\end{equation*}
+Then the norm has an extension $H: \cup_{p\in \mathcal{M}} T_p\mathcal{M}^2 \rightarrow \mathbb{R}$.
+Because $h_p$ is a norm for all $p$, $H$ must be linear.
+Also, an affine function of a sufficient statistic is sufficient.
+So $H$ must be affine invariant.
+The inner product must be defined in terms of a positive definite matrix $A_p$ such that
+\begin{equation*}
+g_p(u,v) = (u-v)^T A_p (u-v)
+\end{equation*}
+By these properties of $H$, we have $A_p = I_S(\theta_p)$.
+Thus, the Fisher information is the only metric tensor.
+\end{proof}
+
 \end{document}
