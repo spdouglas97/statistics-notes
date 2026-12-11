@@ -627,7 +627,7 @@ Information Geometry is the field of mathematics that studies statistical manifo
 The Fisher information matrix is the natural choice for the metric tensor in a statistical manifold.
 This is because the KL divergence is a distance between two points in the manifold, and the second order Taylor approximation is $D_{KL}(f_\theta | f_\omega) \approx (c{1}{2} \theta - \omega)^T I_X(\theta) (\theta -\omega)$.
 As such, this should be the inner product on the tensor space.
-It turns out that this is the only natural choice for the metric tensor, but we first need a discussion of sufficient statistics (DEF \ref{suff_stats}) to understand why.
+It turns out that this is the only natural choice for the metric tensor (Thm \ref{chentsev}), but we first need a discussion of sufficient statistics (DEF \ref{sufficient}) to understand why.
 
 \begin{example}
 Let $\mathcal{M}=\{\mathcal{N}(\mu, \sigma^2)|\mu, \sigma \in \mathbb{R}, \sigma > 0\}$.
