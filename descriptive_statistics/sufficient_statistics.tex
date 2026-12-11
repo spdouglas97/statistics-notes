@@ -54,38 +54,64 @@
 
 \begin{definition}\label{sufficient}
 Let $X$ be a random variable with parameter $\theta \in \Theta$ and let $\{x_k\}$ be a sample.
-Say a statistic $T$ is sufficient if $\{x_k\}|T$ does not depend on $\theta$.
+Say a statistic $T$ is sufficient if the conditional distribution of $\{x_k\}|T$ does not depend on $\theta$.
 \end{definition}
 
 The point of a sufficient statistic is that it contains all the information the sample has about the value of the parameter.
-We generally want to estimate the value of the parameter from a statistic, so a sufficent statistic is a "compression" of the important information in our sample.
+We generally want to estimate the value of the parameter from a statistic, so a sufficient statistic is a "compression" of the important information in our sample.
+
+\begin{example}
+Permutations of sampling order are a sufficient statistic.
+This is because order does not matter in sampling, so clearly no information is lost when we change the order.
+In particular, consider a sample of size 3.
+Then
+\begin{equation*}
+T: (x_1, x_2, x_3) \rightarrow (x_1, x_3, x_2)
+\end{equation*}
+is sufficient.
+\end{example}
+
+\begin{example}
+Suppose the observations can be partitioned into groups based on the parameters.
+Then the observed categories are a sufficient statstic for the actual observed values.
+Specifically, suppose we have 2 urns, one labeled H with black and white balls and one labeled T with red and blue balls.
+We flip a coin that lands on heads with probability $p$ and draw a ball from the corresponding urn, then report the colors.
+In this case, the coin's outcome is a sufficient statistic for the data, as the coin's outcome contains all relevant information about hte parameter carried by the balls' colors.
+\end{example}
+
+This example with the balls and coin may seem abstract, but there are many situations in which we wish to measure something that can not be observed directly.
+For example, a store may wish to know what proportion of its customer base is satisfied, but here is no way to measure the customer's emotions directly.
+Thus, they can do surveys and look at return rates to measure customer sentiment.
+The tricky part is that customers that feel differently may report similar behavior.
+For the example, the colors are different between the 2 coin outcomes, making the statistic sufficient.
+If the balls had been white and blue vs red and blue, mimicking the uncertainty in customer sentiment, then the sufficiency analysis rbeaks down.
 
 \begin{theorem}
 \textbf{Fisher-Neyman Factorization:}
 Let $X$ be a random variable with parameter $\theta$ and likelihood ${\mathrm L} (\theta | x)$.
 A statistic $T$ is sufficient if and only if there are functions $g: \mathbb{R} \times \Theta \rightarrow \mathbb{R}$ and $h: \mathbb{R}^n \rightarrow \mathbb{R}$ such that
 \begin{equation}
-{\mathrm L} (\theta | x) = h(\{x_k\})g(t|\theta)
+{\mathrm L} (\theta | \{x_k\}) = h(\{x_k\})g(t|\theta)
 \end{equation}
 \end{theorem}
 \begin{proof}
 First, suppose $T$ is sufficient.
-THen
+Then
 \begin{align*}
 {\mathrm L}(\theta|\{x_k\} )
 &= f_{X|T}(\{x_k|\}t) f_T(t|\theta) \\
-&= f_{X|T}(\{x_k\}|T(\{X_k\}))f_T(t|\theta)
+&= f_{X|T}(\{x_k\}|T(\{x_k\}))f_T(t|\theta)
 \end{align*}
-Here, we have used the fact that $T$ is a function of $X$, so the function $h(\{x_k\})=f_{X|T}(\{x_k\}|T(\{X_k\}))$.
+Here, we have used the fact that $T$ is a function of $X$, so the function $h(\{x_k\})=f_{X|T}(\{x_k\}|T(\{x_k\}))$.
 Similarly, we can let $g(t|\theta)=f_T(t|\theta)$.
 Thus, we have the factorization. \\
-Coversely, suppose ${\mathrm L}(\theta | x)=h(\{x_k\})g(t|\theta)$.
+Conversely, suppose ${\mathrm L}(\theta | x)=h(\{x_k\})g(t|\theta)$.
 Then the conditional PDF is
 \begin{equation*}
 f_{X|T}(x|t)=\frac{f_{X,T}(x,t|\theta)}{\int 1 dF}
 \end{equation*}
 $T$ is a function of $\{x_k\}$, so $f(x,t|\theta)={\mathrm L}(\theta | \{x_k\})$ when $t=T(\{x_k\})$ and 0 otherwise.
-THen
+Then
 \begin{align*}
 f_{X|T}(x|t)
 &=\frac{{\mathrm L} (\theta | \{x_k\})}{\int 1 dF} \\
@@ -108,7 +134,7 @@ So
 Indeed, the product is 1 if $\theta$ is greater than all $x_k$ and 0 otherwise.
 So if any $x_k > \theta$, $\max_k \{x_k \}>\theta$,
 Thus, the product can be reduced to the maximum.
-Now let $h(x)=1$ and $g(t|\theta)=\frac{1}{\theta^n} \mbox{\Large$\chi$}_{[0,\theta]}(\max_k \{x_k \})$.
+Now let $T=\max_k \{x_k\}$, $h(x)=1$ and $g(t|\theta)=\frac{1}{\theta^n} \mbox{\Large$\chi$}_{[0,\theta]}(T)$.
 Then $T=\max_k \{x_k \}$ is sufficient.
 \end{example}
 
@@ -117,30 +143,30 @@ Say a random variable $X$ is of the exponential family whenever
 \begin{equation}
 {\mathrm L}(\theta | x) = h(x) e^{\eta(\theta)^T s(x) - A(\theta)}
 \end{equation}
-Say $\eta$ are the natural parameters of the distribution and $A$ is the log partition nfunction.
+Say $\eta$ are the natural parameters of the distribution and $A$ is the log partition function.
 \end{definition}
 
 \begin{example}
-Let $X\sim \mathcal{N}(\mu, \sigma^2)$.
+Let $X_k {iid \atop \sim} \mathcal{N}(\mu, \sigma^2)$.
 Then it is in the exponential family with
 \begin{align*}
-h(\{x_k\}) &= \frac{1}{\sqrt{2\pi}} \\
+h(\{x_k\}) &= \frac{1}{\sqrt{2^n\pi^n}} \\
 s(\{x_k\}) &= \left( \sum_k x_k^2, \sum_k x_k \right) \\
 \eta(\mu, \sigma^2) &= \left( \frac{-1}{2\sigma^2}, \frac{\mu}{\sigma^2}\right) \\
-A(\mu, \sigma^2) &= \frac{-\mu^2}{2\sigma^2} - \frac{1}{2}\ln \sigma^2
+A(\mu, \sigma^2) &= \frac{-n\mu^2}{2\sigma^2} - \frac{n}{2}\ln \sigma^2
 \end{align*}
 \end{example}
 
 \begin{example}
-The Bernouli distribution is in the exponential distribution with
+The Bernoulli distribution is in the exponential family with
 \begin{align*}
-h(\{x_k\}) &= 1 \\
+h(k) &= 1 \\
 s(k) &= k \\
 \eta(p) &= \ln \left( \frac{p}{1-p} \right) \\
-A(p) &= \ln ( 1-p)
+A(p) &=- \ln ( 1-p)
 \end{align*}
 Similarly, for a fixed $n$, the binomial distribution with $n$ trials is part of the exponential family.
-However, the general binomial distribution with an unknown number of trials is not part of hte exponential family.
+However, the general binomial distribution with an unknown number of trials is not part of the exponential family.
 \end{example}
 
 \begin{theorem}
@@ -155,14 +181,45 @@ Then by Fisher-Neyman factorization, $s$ is sufficient.
 \end{proof}
 
 \begin{definition}
-Given a random variable $X$ with parameter $]theta$, say $S$ is a minimal sufficient statistic if it is sufficient and for any sufficient statistic $T$, there is a function $f$ such that
+Given a random variable $X$ with parameter $\theta$, say $S$ is a minimal sufficient statistic if it is sufficient and for any sufficient statistic $T$, there is a function $f$ such that
 \begin{equation}
 S=f\circ T
 \end{equation}
 \end{definition}
 
+\begin{lemma}
+\textbf{Likelihood Ratio Criterion:}
+Let $X$ be a random variable with parameter $\theta \in \Theta$ and likelihood ${\mathrm L}$ and let $S$ be a statistic.
+If the partition $\{S(x)=S(y)\}$ is equivalent to the regions where
+\begin{equation}
+\frac{{\mathrm L}(\theta|x)}{{\mathrm L}(\theta | y)}
+\end{equation}
+does not depend on $\theta$, then $S$ is minimal sufficient.
+\end{lemma}
+\begin{proof}
+Let $T$ be any sufficient statistic, and suppose $T(x)=T(y)$.
+By Fisher-Neyman factorization,
+\begin{align*}
+{\mathrm L}(\theta|x) &= h(x)g(T(x)|\theta) \\
+{\mathrm L}(\theta|y) &= h(y)g(T(y)|\theta).
+\end{align*}
+Thus,
+\begin{equation*}
+\frac{{\mathrm L}(\theta|x)}{{\mathrm L}(\theta|y)} = \frac{h(x)}{h(y)},
+\end{equation*}
+which does not depend on $\theta$.
+Thus, $S(x)=S(y)$, from the criterion.
+Then $S$ is constant for every fixed $T=t$.
+Thus, there is a function $f$ such that $S=f\circ T$.
+Because this holds for every sufficient $T$, by the definition of minimal sufficiency, $S$ must be a minimal sufficient statistic.
+\end{proof}
+
+Every sufficient statistic has a likelihood ratio that does not depend on $\theta$ on its equivalence classes.
+A minimal sufficient statistic has the largest equivalence classes of any sufficient statistic.
+Thus, the minimal sufficient statistic gets the criterion in both directions; for non-minimal sufficient statistics, we can have 2 equivalence classes where the likelihood ration on their union does not depend on $\theta$.
+
 \begin{theorem}
-\textbf{Pitman-Kapman-Darmis Theorem:}
+\textbf{Pitman-Koopman-Darmois Theorem:}
 Let $X$ be a random variable with support $S$ independent of $\theta$.
 The dimension of the minimal sufficient statistic is independent of the sample size if and only if $X$ is in the exponential family.
 \end{theorem}
@@ -175,32 +232,31 @@ Indeed, $(\bar{x}, s^2)$ is also a minimal sufficient statistic.
 \end{example}
 
 \begin{example}
-The dimension of the minimal sufficient statistic for the uniform distribution is constant, despoite it not being in the exponential family.
+The dimension of the minimal sufficient statistic for the uniform distribution is constant, despite it not being in the exponential family.
 This does not contradict the theorem because the support depends on the parameter.
 \end{example}
 
 \begin{theorem}
-If $X$ is in the exponential family, $S$ is a minimal sufficient statistic.
+Suppose $X$ is in an exponential family with support $\{x:h(x)>0\}$ independent of $\theta$.
+If $\eta(\Theta)$ contains a nonempty open subset of $\mathbb{R}^d$, then $s$ is a minimal sufficient statistic.
 \end{theorem}
 \begin{proof}
-First, we already know $s$ is sufficient.
-Note that for any sufficient statistic $T$,
-\begin{align*}
-{\mathrm L}(\theta | \{x_k\})
-&= f(\{x_k\}) g(t|\theta) \\
-&= h(\{x_k\}) e^{\eta^T s - A(\theta)}
-\end{align*}
-So $\frac{h(x)}{f(x)}$ is a function only of $\{x_k\}$.
-Also,
+We already know that $s$ is sufficient.
+For $x$ and $y$ in the support,
 \begin{equation*}
-g(t|\theta) = \frac{h(\{x_k\})}{f(\{x_k\})} e^{\eta^T s - A(\theta)}
+\frac{{\mathrm L}(\theta|x)}{{\mathrm L}(\theta|y)}
+= \frac{h(x)}{h(y)}e^{\eta(\theta)^T(s(x)-s(y))}.
 \end{equation*}
-Because we can say $g(t|\theta)=j(x)e^{s^T\eta - A(\theta)}$, $T$ must be a function of $S$.
+If $s(x)=s(y)$, this ratio does not depend on $\theta$.
+Conversely, if the ratio does not depend on $\theta$, then $\eta^T(s(x)-s(y))$ is constant on a nonempty open subset of $\mathbb{R}^d$.
+This is possible only if $s(x)-s(y)=0$.
+Thus, $s(x)=s(y)$ if and only if the likelihood ratio does not depend on $\theta$.
+By the likelihood ratio criterion, $s$ is a minimal sufficient statistic.
 \end{proof}
 
 \begin{theorem}
 Let $X$ be a random variable with parameter $\theta$ and the sample has Fisher information $I_{\{X_k\}}(\theta)$.
-Then
+I $T$ is sufficient, then
 \begin{equation}
 I_{\{X_k\}}(\theta)=I_T(\theta)
 \end{equation}
@@ -218,7 +274,7 @@ Thus,
 \begin{equation*}
 \nabla^2 \ell (\theta | \{x_k \}) = \nabla^2 \ell (\theta | t)
 \end{equation*}
-Therefore, teh Fisher information must be the same.
+Therefore, the Fisher information must be the same.
 \end{proof}
 
 \begin{theorem}
@@ -235,7 +291,7 @@ f(x|\eta) e^{A(\eta)}=h(x)e^{\eta^T s}
 \end{equation*}
 Thus,
 \begin{equation*}
-\int_{\mathbb{R}^n} h(x)e^{s^T \eta} dx = e^{A(\eta)}
+e^{A(\eta)} = \int_{\mathbb{R}^n} h(x)e^{s^T \eta} dx
 \end{equation*}
 Then
 \begin{equation*}
@@ -250,23 +306,23 @@ Therefore,
 \end{align*}
 Similarly,
 \begin{equation*}
-(\nabla^2 A(\eta) + \nabla A (\eta)^2 )e^{A(\eta)} = \int_{\mathbb{R}^n} s^2 h(x) e^{s^T \eta}dx
+(\nabla^2 A(\eta) + \nabla A (\eta) \nabla A (\eta)^T )e^{A(\eta)} = \int_{\mathbb{R}^n} ss^Th(x) e^{s^T \eta}dx
 \end{equation*}
 So
 \begin{align*}
-\nabla^2 A(\eta) + \nabla A (\eta)^2
-&= \int_{\mathbb{R}^n} s^2h(x)e^{s^T \eta - A(\eta)} dx \\
-&= \int_{\mathbb{R}^n} s^2 dF \\
-&= \mathbb{E}\left[ S^2\right]
+\nabla^2 A(\eta) + \nabla A (\eta)\nabla A (\eta)^T
+&= \int_{\mathbb{R}^n} ss^Th(x)e^{s^T \eta - A(\eta)} dx \\
+&= \int_{\mathbb{R}^n} ss^T dF \\
+&= \mathbb{E}\left[ SS^T\right]
 \end{align*}
 Thus,
 \begin{align*}
 Cov(S)
-&= \mathbb{E}[S^2]-\mathbb{E}[S]^2 \\
-&= \nabla^2 A(\eta) + \nabla A (\eta)^2 - \nabla A(\eta)^2 \\
+&= \mathbb{E}[SS^T]-\mathbb{E}[S]\mathbb{E}[S]^T \\
+&= \nabla^2 A(\eta) + \nabla A (\eta)\nabla A (\eta)^T - \nabla A(\eta)\nabla A (\eta)^T \\
 &= \nabla^2 A(\eta)
 \end{align*}
-Finally, notice that the hessian of $A$ is the covariance, so it is positive defiite.
+Finally, notice that the Hessian of $A$ is the covariance, so it is positive definite.
 Thus, $A$ must be convex.
 \end{proof}
 
@@ -280,8 +336,8 @@ Thus, $(\nabla A)^{-1}$ is a link function.
 \end{proof}
 
 \begin{example}
-Let $Y|X \sim Bernouli (\beta^T X)$.
-This has log partition function $\ln (1+e^{=\eta})$.
+Let $Y|X \sim Bernoulli (\beta^T X)$.
+This has log partition function $\ln (1+e^{\eta})$.
 So
 \begin{align*}
 \frac{\partial A}{\partial \eta}
@@ -297,35 +353,96 @@ However, this is not always a good definition, so some definitions use a scaled 
 
 
 \begin{theorem}\label{chentsev}
-\textbf{Chentsev's Theorem:}
-The Fisher information matrix is the only metric that is invariant under sufficient statistics and iid resampling and induces a convex norm.
+\textbf{Chentsov's Theorem:}
+Let $\mathcal{P}_n$ be the manifold of strictly positive distributions on an $n$ point sample space.
+Suppose $g$ is a smooth family of Riemannian metrics on the manifolds $\mathcal{P}_n$ that is invariant under sufficient Markov maps.
+Then there is a constant $c>0$ such that
+\begin{equation}
+g = cI_X(\theta)
+\end{equation}
+Thus, up to a positive constant, the Fisher information metric is the only metric invariant under sufficient statistics.
 \end{theorem}
 \begin{proof}
-First, let us assume $X$ is in the exponential family.
-For other distributions, this result can be obtained as the limit of exponential family distributions.\\
-Let $g$ be the metric tensor for a single ponit.
-Then invariance under iid resampling means $g^{(n)}=ng$.
-Thus, we can fix $n=1$ and only consider this case. \\
-A sufficient statistic $T:\mathbb{R} \rightarrow \mathbb{R}$ induces a function $T^*: \mathcal{M}\rightarrow \mathbb{T}$ between two statistical manifolds.
-The metric is invarianct under sufficient statistics if an only if $T^*$ is an isometry.
-For convexity, we define a norm function $h_p: T_p \mathcal{M} ^2 \rightarrow \mathbb{R}$ in terms of the inner product
+For simplicity, we will look at a discrete distribution over $N$ elements.
+Specifically, we will model $X\sim Multinom(\{p_i\}_{i=1}^N, N)$.
+First, note that a general metric tensor induces a symmetric matrix $A_p$ and inner product $g: T_p \mathcal{M}^2 \rightarrow \mathbb{R}$,
 \begin{equation*}
-h_p(x) = \sqrt{g_p(x, x)}
+g_p(u,v) = u^T A_p v
 \end{equation*}
+Now consider that a sufficient statistic $T: X^n \rightarrow \mathbb{R}$ induces a map $T^*: \mathcal{P}_n \rightarrow \mathbb{M}$.
+The metric is invariant under sufficiency if and only if $T^*$ is an isometry:
+\begin{equation*}
+g_{T^*(p)} (T^*(u), T^*(v)) = g_p (u,v)
+\end{equation*}
+In particular, a permutation of labels is a sufficient statistic.
+Thus, all diagonal elements must be equal and all off-diagonal elements must be equal.
+Alos, because $p$ is a probability distributin, $\sum_i p_i =1$.
+Then the tangent vectors must satisfy $\sum_i u_i = 0$.
+Thus,
+\begin{align*}
+g_p (u,v)
+&= \alpha \sum_{i=1}^n u_i v_i + \beta \sum_{i=1}^n \sum_{j\neq i} u_i v_j \\
+&= (\alpha - \beta ) \sum_{i=1}^n u_i v_i - \beta \sum_{i=1}^n u_1 \sum_{i=1}^n v_j \\
+&= (\alpha - \beta) \sum_{i=1}^n u_i v_i
+&= a \sum_{i=1}^n u_i v_i
+\end{align*}
+
+Now, consider splitting each outcome into smaller outcomes.
+In particular, suppose there are $m$ sub-partition each of which are equally likely.
 Then
+\begin{align*}
+a \sum_{i=1}^n u_i v_i
+&= b \sum_{k=1}^n \sum_{k=1}^m u_{ik} v_{ik} \\
+&= \sum_{i=1}^n \sum_{k=1}^m \frac{ui}{m}\frac{v_i}{m} \\
+&=  \frac{b}{m} \sum_{i=1}^n v_i u_i
+\end{align*}
+Thus, $b=ma$.
+Now consider a partition such that there is a single observation in each subcategory.
+Then for a sample of size $N$ thre is a constant $c>0$ such that
 \begin{equation*}
-g_p(u, v) = \frac{h_p(u+v) - h_p(u-v)}{4}
+g_p(u,v) = cN\sum_{i=1}^n u_i v_i
 \end{equation*}
-Then the norm has an extension $H: \cup_{p\in \mathcal{M}} T_p\mathcal{M}^2 \rightarrow \mathbb{R}$.
-Because $h_p$ is a norm for all $p$, $H$ must be linear.
-Also, an affine function of a sufficient statistic is sufficient.
-So $H$ must be affine invariant.
-The inner product must be defined in terms of a positive definite matrix $A_p$ such that
+Now suppose that $p_i=k_i/N$ for positive integers $k_i$ with $\sum_i k_i=N$.
+Splitting the $i$th outcome into $k_i$ equally likely outcomes sends $p$ to $q_N$ and sends $u_i$ to $k_i$ coordinates, each equal to $u_i/k_i$.
+By invariance,
+\begin{align*}
+g_p(u,v)
+&= g_{q_N}(u',v') \\
+&= cN\sum_i k_i\frac{u_i}{k_i}\frac{v_i}{k_i} \\
+&= c\sum_i \frac{u_iv_i}{p_i}.
+\end{align*}
+Now consider taking a single element $X\sim Multinom(\{P_i\}, 1)$.
+Then the log likelihood is
 \begin{equation*}
-g_p(u,v) = (u-v)^T A_p (u-v)
+\ell(p| j) = \sum_i -\delta_{ij} \ln p_i
 \end{equation*}
-By these properties of $H$, we have $A_p = I_S(\theta_p)$.
-Thus, the Fisher information is the only metric tensor.
+So the Hessian is
+\begin{equation*}
+\nabla^2 \ell =
+\begin{bmatrix}
+\frac{-1}{p_1^2} & 0 & ... & 0 \\
+0 & \frac{-1}{p_2^2} & 0 & ... & 0 \\
+0 & 0 & \frac{-1}{p_3^2} & ... & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & 0 & ... & \frac{-1}{p_n^2}
+\end{bmatrix}
+\end{equation*}
+and the Fisher information is
+\begin{equation*}
+I_X(p) =
+\begin{bmatrix}
+\frac{-1}{p_1} & 0 & ... & 0 \\
+0 & \frac{-1}{p_2} & 0 & ... & 0 \\
+0 & 0 & \frac{-1}{p_3} & ... & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & 0 & ... & \frac{-1}{p_n}
+\end{bmatrix}
+\end{equation*}
+Thus, the metric is
+\begin{equation*}
+g_p(u,v) = u^T I_X(p) v
+\end{equation*}
+Finally, in order to generalize this to any distribution, we can approximate any distribution through a limit of discrete distributions.
 \end{proof}
 
 \end{document}
