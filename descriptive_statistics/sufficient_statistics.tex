@@ -326,32 +326,6 @@ Finally, notice that the Hessian of $A$ is the covariance, so it is positive def
 Thus, $A$ must be convex.
 \end{proof}
 
-\begin{theorem}
-Let $X$ be a random vector and $Y$ a random variable such that $Y|X$ is in the exponential family with natural parameters $\beta^T X$.
-Then $\mathbb{E}[\beta^T X]$ can be estimated via a GLM with link function $(\nabla A)^{-1}$.
-\end{theorem}
-\begin{proof}
-Notice $\mathbb{E}[\beta^T X] = \nabla A(\beta^T X)$.
-Thus, $(\nabla A)^{-1}$ is a link function.
-\end{proof}
-
-\begin{example}
-Let $Y|X \sim Bernoulli (\beta^T X)$.
-This has log partition function $\ln (1+e^{\eta})$.
-So
-\begin{align*}
-\frac{\partial A}{\partial \eta}
-&= \frac{e^{-\eta}}{1+e^{-\eta}} \\
-&= \sigma(\eta)
-\end{align*}
-Recall that the logit function is the inverse of the sigmoid function.
-Thus, this is logistic regression.
-\end{example}
-
-One common way to define a GLM is in terms of the exponential family.
-However, this is not always a good definition, so some definitions use a scaled exponential distribution instead.
-
-
 \begin{theorem}\label{chentsev}
 \textbf{Chentsov's Theorem:}
 Let $\mathcal{P}_n$ be the manifold of strictly positive distributions on an $n$ point sample space.
