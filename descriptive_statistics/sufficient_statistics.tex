@@ -394,22 +394,22 @@ So the Hessian is
 \begin{equation*}
 \nabla^2 \ell =
 \begin{bmatrix}
-\frac{-1}{p_1^2} & 0 & ... & 0 \\
-0 & \frac{-1}{p_2^2} & 0 & ... & 0 \\
-0 & 0 & \frac{-1}{p_3^2} & ... & 0 \\
+\frac{-\delta_{1j}}{p_1^2} & 0 & ... & 0 \\
+0 & \frac{-\delta_{2j}}{p_2^2} & 0 & ... & 0 \\
+0 & 0 & \frac{-\delta_{3j}}{p_3^2} & ... & 0 \\
 \vdots & \vdots & \vdots & \ddots & \vdots \\
-0 & 0 & 0 & ... & \frac{-1}{p_n^2}
+0 & 0 & 0 & ... & \frac{-\delta_{nj}}{p_n^2}
 \end{bmatrix}
 \end{equation*}
 and the Fisher information is
 \begin{equation*}
 I_X(p) =
 \begin{bmatrix}
-\frac{-1}{p_1} & 0 & ... & 0 \\
-0 & \frac{-1}{p_2} & 0 & ... & 0 \\
-0 & 0 & \frac{-1}{p_3} & ... & 0 \\
+\frac{1}{p_1} & 0 & ... & 0 \\
+0 & \frac{1}{p_2} & 0 & ... & 0 \\
+0 & 0 & \frac{1}{p_3} & ... & 0 \\
 \vdots & \vdots & \vdots & \ddots & \vdots \\
-0 & 0 & 0 & ... & \frac{-1}{p_n}
+0 & 0 & 0 & ... & \frac{1}{p_n}
 \end{bmatrix}
 \end{equation*}
 Thus, the metric is
