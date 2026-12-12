@@ -128,4 +128,26 @@ Thus, we can apply the Laplace's approximation (Thm \ref{laplace})  to get
 \end{align*}
 \end{proof}
 
+Here we have used Laplac's approximation to get Stirling's approximation, in order to approximate a complicated integral.
+It is common to use Laplace's approximation in this way to get similar results for numerical estimation.
+
+\begin{definition}
+Let $X_k {iid \atop \sim} F(x)$ for $1\leq k \leq n$, and $K: \mathbb{R}^n \rightarrow \mathbb{R}$ such that $K(x)\geq 0$ and $\int K dx =1$.
+Also let $h>0$.
+Say the kernel density estimate (KDE) of the PDF is
+\begin{equation}
+f_{KDE}(x) = \frac{1}{nh} \sum_{k=1}^n K\left( \frac{x-x_k}{h}\right)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $K$ be the PDF of $\mathbb{N}(0,1)$.
+Call KDE with this kernel the gaussian kernel density estimate.
+\end{definition}
+
+\begin{definition}
+Let $K(x)=\chi_{[0,1]}(x)$.
+Then the KDE with this kernel is square kernel density estimation.
+\end{definition}
+
 \end{document}
