@@ -1,7 +1,91 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator{\subjectto}{subject~to}
+\usepackage{float} 
+
 \begin{document}
 
-This is where the chapter goes
+So far, we have been looking at estimators based on likelihood method, such as the MLE.
+The main issue with these is that they require some knowledge about he class of distributions that a random variable comes from.
+In many applications, this is a reasonable assumption, because a distribution class can be determined through domain knowledge about he problem.
+However, there ar some cases in which we do not know the distribiution class, or there maysimply not be a distribution that fits the data.
+In these cases, numerical estimators can be a useful method for understanding the probability distribution.
+
+\begin{definition}
+A numerical estimator is an algorithm for estimating a parameter without distribution information.
+\end{definition}
+
+\begin{definition}
+Resampling is a technique in which elements are randomly selected from the sample.
+\end{definition}
+
+\begin{definition}
+Let $\theta$ be a parameter and $\omega$ an estimator, and let $\{x_k\}$ be s sample of size $n$.
+Let $\omega_{n-1}^{(i)}$ be the estimate $\omega$ calculated on teh sample $\{x_1, x_2, ..., x_{i-1}, x_{i+1}, ..., x_n\}$ of size $n-1$.
+Say the jackknife estimator for $\omega$, $\omega^{(jk)}$, is
+\begin{equation}
+\omega_n^{(jk)}=\frac{1}{n}\sum_{k=1}^n \omega_{n-1}^{(i)}
+\end{equation}
+\end{definition}
+
+\begin{example}
+Consider the sample $\{1, 2, 4, 7\}$.
+Then the subsets of size 3 are $\{1, 2, 4\}$, $\{1, 2, 7\}$, $\{1, 4, 7\}$, and $\{2, 4, 7\}$.
+So the sample standard deviations for these subsets are $\sqrt{\frac{7}{3}}$, $\sqrt{\frac{31}{3}}$, 3, and $\sqrt{\frac{19}{3}}$.
+Thus, the jackknife estimate of sample standard deviations is 2.564, whereas the sample standard deviation on the whole sample is 2.645.
+Note that the jackknife estimate of hte variance will always equal the sample variance, unlike the standard deviation, because the variance is a constant multiple of a sum, whereas the standard deviation has a square root.
+\end{example}
+
+One example application of hte jackknife is to estimate bias and variance of an estimator.
+While we do not know the bias and variance of $\omega$, we do know its value.
+We can then view each $\omega^{(i)}_{n-1}$ as an estimate of $\omega_n$ and the jackknife estimate is the expected value.
+Thus, a jackknife bias estimate is $\omega^{(jk)} - \omega$.
 
 \end{document}
