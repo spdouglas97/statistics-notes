@@ -88,4 +88,44 @@ While we do not know the bias and variance of $\omega$, we do know its value.
 We can then view each $\omega^{(i)}_{n-1}$ as an estimate of $\omega_n$ and the jackknife estimate is the expected value.
 Thus, a jackknife bias estimate is $\omega^{(jk)} - \omega$.
 
+\begin{definition}
+Let $X$ be a random variable with parameter $\theta$, $\omega$ an estimator, and $\{x_k\}$ a sample of size $n$.
+Say a bootstrap estimate $\omega^{(b)}$ is obtained by sampling $\{x_k\}$ uniformly at random with replacement and calculating $\omega$ on the resample.
+\end{definition}
+
+Recall that the sampling distribution is the distribution of a statistic.
+Bootstrapping and other resampling techniques are good at estimatingthe sampling distribution of the estimator, giving deeper insight into the distribution.
+
+\begin{lemma}
+\textbf{Stirling's Approximation:}
+For any positive integer $n$,
+\begin{equation}
+n! \approx \sqrt{2\pi n} \left( \frac{n}{e}\right)^n
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, we will use the gamma function as the generalization of hte factorial
+\begin{align*}
+n!
+&= \Gamma (n+1) \\
+&= \int_0^\infty x^n e^{-x} dx
+\end{align*}
+Let $x=nu$.
+Then $dx = ndu$. and
+\begin{align*}
+\Gamma (n+1)
+&= \int_0^\infty u^n n^{n+1} e^{-nu} du \\
+&= n^{n+1} \int_0^\infty e^{n(\ln u - u)} du
+\end{align*}
+Now, notice $\ln u - u$ is the log likelihood of $T\sim Exp(u)$ with $t=1$.
+It has maximum at 1 and its Fisher information is $\frac{1}{u^2}$.
+Thus, we can apply the Laplace's approximation (Thm \ref{laplace})  to get
+\begin{align*}
+\Gamma(n+1)
+&\approx n^{n+1} \int_0^\infty e^{-n}\sqrt{\frac{2\pi}{n}}f\left(u\middle| 1, \frac{1}{u^2}\right)du \\
+&= n^{n+1} e^{-n}\sqrt{\frac{2\pi}{n}} \\
+&= \left( \frac{n}{e} \right)^n \sqrt{2\pi n}
+\end{align*}
+\end{proof}
+
 \end{document}
