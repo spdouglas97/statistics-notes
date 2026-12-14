@@ -1,7 +1,157 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator{\subjectto}{subject~to}
+
 \begin{document}
 
-This is where the chapter goes
+So far, we have been looking at estimators based on likelihood method, such as the MLE.
+The main issue with these is that they require some knowledge about the class of distributions that a random variable comes from.
+In many applications, this is a reasonable assumption, because a distribution class can be determined through domain knowledge about the problem.
+However, there are some cases in which we do not know the distribution class, or there may simply not be a distribution that fits the data.
+In these cases, numerical estimators can be a useful method for understanding the probability distribution.
+
+\begin{definition}
+A numerical estimator is an algorithm for estimating a parameter without distribution information.
+\end{definition}
+
+\begin{definition}
+Resampling is a technique in which elements are randomly selected from the sample.
+\end{definition}
+
+\begin{definition}
+Let $\theta$ be a parameter and $\omega$ an estimator, and let $\{x_k\}$ be a sample of size $n$.
+Let $\omega_{n-1}^{(i)}$ be the estimate $\omega$ calculated on the sample $\{x_1, x_2, ..., x_{i-1}, x_{i+1}, ..., x_n\}$ of size $n-1$.
+Say the jackknife estimator for $\omega$, $\omega^{(jk)}$, is
+\begin{equation}
+\omega_n^{(jk)}=\frac{1}{n}\sum_{k=1}^n \omega_{n-1}^{(k)}
+\end{equation}
+\end{definition}
+
+\begin{example}
+Consider the sample $\{1, 2, 4, 7\}$.
+Then the subsets of size 3 are $\{1, 2, 4\}$, $\{1, 2, 7\}$, $\{1, 4, 7\}$, and $\{2, 4, 7\}$.
+So the sample standard deviations for these subsets are $\sqrt{\frac{7}{3}}$, $\sqrt{\frac{31}{3}}$, 3, and $\sqrt{\frac{19}{3}}$.
+Thus, the jackknife estimate of sample standard deviations is 2.564, whereas the sample standard deviation on the whole sample is 2.645.
+Note that the jackknife estimate of the variance will always equal the sample variance, unlike the standard deviation, because the variance is a constant multiple of a sum, whereas the standard deviation has a square root.
+\end{example}
+
+One example application of the jackknife is to estimate bias and variance of an estimator.
+While we do not know the bias and variance of $\omega$, we do know its value.
+We can then view each $\omega^{(i)}_{n-1}$ as an estimate of $\omega_n$ and the jackknife estimate is the expected value.
+Thus, a jackknife bias estimate is $(n-1)(\omega^{(jk)} - \omega)$.
+
+\begin{definition}
+Let $X$ be a random variable with parameter $\theta$, $\omega$ an estimator, and $\{x_k\}$ a sample of size $n$.
+Say a bootstrap estimate $\omega^{(b)}$ is obtained by sampling $\{x_k\}$ uniformly at random with replacement and calculating $\omega$ on the resample.
+\end{definition}
+
+\begin{center}
+\lstinputlisting[firstline=36, lastline=47]{descriptive_statistics/scripts/bootstrap_standard_deviation.py}
+\includegraphics[scale=0.5]{descriptive_statistics/images/bootstrap_standard_deviation.png}
+\end{center}
+
+Recall that the sampling distribution is the distribution of a statistic.
+Bootstrapping and other resampling techniques are good at estimating the sampling distribution of the estimator, giving deeper insight into the distribution.
+
+\begin{lemma}
+\textbf{Stirling's Approximation:}
+For any positive integer $n$,
+\begin{equation}
+n! \approx \sqrt{2\pi n} \left( \frac{n}{e}\right)^n
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, we will use the gamma function as the generalization of the factorial
+\begin{align*}
+n!
+&= \Gamma (n+1) \\
+&= \int_0^\infty x^n e^{-x} dx
+\end{align*}
+Let $x=nu$.
+Then $dx = ndu$, and
+\begin{align*}
+\Gamma (n+1)
+&= \int_0^\infty u^n n^{n+1} e^{-nu} du \\
+&= n^{n+1} \int_0^\infty e^{n(\ln u - u)} du
+\end{align*}
+Now, notice $\ln u - u$ is the log likelihood of $T\sim Exp(u)$ with $t=1$.
+It has maximum at 1 and its Fisher information is $\frac{1}{u^2}$.
+Thus, we can apply the Laplace's approximation (Thm \ref{laplace})  to get
+\begin{align*}
+\Gamma(n+1)
+&\approx n^{n+1} \int_0^\infty e^{-n}\sqrt{\frac{2\pi}{n}}f\left(u\middle| 1, 1\right)du \\
+&= n^{n+1} e^{-n}\sqrt{\frac{2\pi}{n}} \\
+&= \left( \frac{n}{e} \right)^n \sqrt{2\pi n}
+\end{align*}
+\end{proof}
+
+Here we have used Laplace's approximation to get Stirling's approximation, in order to approximate a complicated integral.
+It is common to use Laplace's approximation in this way to get similar results for numerical estimation.
+
+\begin{definition}
+Let $X_k {iid \atop \sim} F$ for $1\leq k \leq n$, and $K: \mathbb{R}^n \rightarrow \mathbb{R}$ such that $K(x)\geq 0$ and $\int K dx =1$.
+Also let $H\in \mathbb{R}^{d\times d}$ be a positive definite matrix.
+Say the kernel density estimate (KDE) of the PDF is
+\begin{equation}
+f_{KDE}(x) = \frac{1}{n|H|^{1/2}} \sum_{k=1}^n K\left( H^{1/2}(x - x_k)\right)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $K$ be the PDF of $\mathcal{N}_d(0,1)$.
+Call KDE with this kernel the Gaussian kernel density estimate.
+\end{definition}
+
+\begin{definition}
+Let $K(x)=\chi_{[{-1/2},{1/2}]^d}(x)$.
+Then the KDE with this kernel is square kernel density estimate.
+\end{definition}
 
 \end{document}
