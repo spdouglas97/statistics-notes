@@ -240,7 +240,7 @@ b = (X^T X)^{-1}X^T y
 \end{lemma}
 \begin{proof}
 First, notice $a=0$.
-THus, the LSRL minimizes
+Thus, the LSRL minimizes
 \begin{equation*}
 \sum_{k=1}^n (y_k - b^T x_k)^2 = (y-Xb)^T (y-Xb)
 \end{equation*}
@@ -308,12 +308,17 @@ The model has $R^2 = 0.877$ and $R^2_{adj}=0.754$.
 \end{example}
 
 \begin{definition}
-Suppose $Y|X$ is from a familily of distributions such that the mean is in $A\subset \mathbb{R}$.
-A generalized linear model (GLM) is a model composed of weights $b$ and a function $f:A \rightarrow \mathbb{R}$, called the link function, such that
+Let $X$ be a random vector and $Y$ a random variable and $\beta\in \mathbb{R}^p$ such that $Y|X$ is in the exponential family and $\beta^T X$ is the natural parameter of the distribution.
+Furthermore, let $f: \mathbb{R} \rightarrow \mathbb{R}$ be the inverse of hte log partition function.
+Say $f$ is the link function and the generalized linear model is
 \begin{equation}
 f\left( \mathbb{E}\left[ Y|X\right]\right) = b^T X
 \end{equation}
 \end{definition}
+
+A generalized linear model is a generalized version of regression for the entire exponential family.
+Linear regression is for $Y|X \sim \mathcal{N}(\beta^T X, \sigma^2$, but other distributions have other types of regression that fall within GLMs.
+In order to estimate $\beta$, we generally use the MLE, similar to how linear regression is the MLE.
 
 \begin{definition}
 Logistic regression is the GLM that uses the logit function as the link function
@@ -329,22 +334,22 @@ Say the inverse of the logit function is the sigmoid
 \end{equation}
 \end{definition}
 
-\begin{lemma}
-Let $X$ and $Y$ be random variables and $\beta \in \mathbb{R}^p$ such that $Y|X \sim Bernoulli(f(\beta^T X))$.
-Then the result of logistic regression is the MLE for $\beta$.
-\end{lemma}
-\begin{proof}
-First, notice that logisitc regression can be reformulated as
+\begin{example}
+The GLM can be expresssed as
 \begin{equation*}
-\mathbb{E}\left[ Y\middle| X \right] = \sigma \left( \beta^T X \right)
+\mathbb{E}[Y|\beta^T X] = \sigma(\beta^T X)
 \end{equation*}
-Thus, the log likelihood is
+Also, the expected value of the Bernoulli distribution is the parameter $p$.
+Thus, that the log likelihood is
 \begin{equation*}
-\ell \left( \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n)\right) = \sum_{k=1}^n (-y_k \ln \sigma ( \beta^T x_k ) - (1-y_k) \ln (1-\sigma (\beta^T x_k))
+\ell ( \beta | (x_1, y_1), (x_2, y_2), ..., (x_n, y_n))
+= \sum_{k=1}^n \left( -y_k \ln \sigma(\beta^T x_k) - (1-y_k) \ln(1 - \sigma (\beta^T x_k))\right)
 \end{equation*}
-Notice that this is the function we minimize $\frac{-1}{n}\ell$ when computing hte model.
-Thus, logistic regression is the MLE.
-\end{proof}
+So we can minimize
+\begin{equation*}
+\frac{1}{n} \sum_{k=1}^n\left( y_k \ln \sigma(\beta^T x_k) + (1-y_k) \ln (1-\sigma(\beta^T x_k))\right)
+\end{equation*}
+\end{example}
 
 \begin{example}
 We can use weight, height, gender, age, and BMI to predict risk of diabetes using logistic regression.
