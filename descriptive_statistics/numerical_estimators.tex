@@ -93,6 +93,11 @@ Let $X$ be a random variable with parameter $\theta$, $\omega$ an estimator, and
 Say a bootstrap estimate $\omega^{(b)}$ is obtained by sampling $\{x_k\}$ uniformly at random with replacement and calculating $\omega$ on the resample.
 \end{definition}
 
+\begin{center}
+\lstinputlisting[firstline=36, lastline=47]{scripts/bootstrap_standard_deviation.py}
+\includegraphics[scale=0.5]{images/bootstrap_standard_deviation.png}
+\end{center}
+
 Recall that the sampling distribution is the distribution of a statistic.
 Bootstrapping and other resampling techniques are good at estimatingthe sampling distribution of the estimator, giving deeper insight into the distribution.
 
