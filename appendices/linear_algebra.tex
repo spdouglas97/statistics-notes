@@ -1,7 +1,227 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
 \begin{document}
 
-This is where the chapter goes
+\begin{definition}
+A column vector is an element of $\mathbb{R}^n$ for some $n\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+Let $x, y\in \mathbb{R}^n$.
+Say the dot product is
+\begin{equation}
+x^T y = \sum_{k=1}^n x_i y_i
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $x\in \mathbb{R}^n$.
+Say the norm (magnitude) of $x$ is
+\begin{equation}
+|x|=\sqrt{x^Tx}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say the unit vectors are the elements of
+\begin{equation}
+\mathbb{S}^n = \{ x \in \mathbb{R}^{n+1} | |x|=1 \}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say two column vectors $x, y\in \mathbb{R}^n$ are orthogonal whenever
+\begin{equation}
+x^T y = 0
+\end{equation}
+\end{definition}
+
+\begin{definition}
+A matrix is an element of $\mathbb{R}^{n \times m}$ for some $n, m\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+A square matrix is an element of $\mathbb{R}^{n\times n}$ for some $n\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+The determinant is a function $|.| : \mathbb{R}^{n\times n} \rightarrow \mathbb{R}$ such that is $T(x)=Ax$, $|A|$ is the volume of $T([0,1]^n)$.
+\end{definition}
+
+\begin{definition}
+Let $A=[a_{ij}]_{i,j=1}^{n,m}\in \mathbb{R}^{n\times m}$.
+Say the transpose is
+\begin{equation}
+A^T =
+\begin{bmatrix}
+a_{1,1} & a_{2, 1} & a_{3, 1} & ..., & a_{n, 1} \\
+a_{1, 2} & a_{2, 2} & a_{3, 2} & ..., & a_{n, 2} \\
+a_{3, 1} & a_{3, 2} & a_{3, 3} & ..., & a_{n, 3} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+a_{1, n} & a_{2, n} & a_{3, n} & ... & a_{n, n}
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is symmetric if
+\begin{equation}
+A^T = A
+\end{equation}
+\end{definition}
+
+\begin{definition}
+The identity matrix is
+\begin{equation}
+\mathbb{I}_n =
+\begin{bmatrix}
+1 & 0 & 0 & ... & 0 \\
+0 & 1 & 0 & ... & 0 \\
+0 & 0 & 1 & .. & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & 0 & ... & 1
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is singular if $|A|=0$.
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$ be non-singular.
+Then the inverse of $A$ is the unique element of $\mathbb{R}^{n\times n}$ such that
+\begin{equation}
+AA^{-1}=A^{-1}A=\mathbb{I}_n
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say a matrix is orthogonal whenever
+\begin{equation}
+A^T = A^{-1}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+The columns of an orthogonal matrix are orthognal column vectors.
+\end{lemma}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is idempotent whenever
+\begin{equation}
+A^2 = A
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $x\in \mathbb{R}^n$ is an eigenvector and $\lambda \in \mathbb{R}$ is its associated eigenvalue whenever
+\begin{equation}
+Ax=\lambda x
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say the characteristic polynomial $p_A: \mathbb{R} \rightarrow \mathbb{R}$ is the function
+\begin{equation}
+p_A(\lambda ) = |A - \lambda \mathbb{I}_n|
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $A\in \mathbb{R}^{n\times n}$ and $p_A$ its characteristic polynomial.
+The eigenvalues of $A$ are the roots of $p_A$.
+\end{lemma}
+
+\begin{theorem}
+The eigenvectors of a matrix are pairwise orthogonal.
+\end{theorem}
+
+\begin{definition}
+Let $A=[a_{i,j}]\in \mathbb{R}^{n\times n}$.
+Say the trace is
+\begin{equation}
+tr(A) = \sum_{k=1}^n a_{k,k}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+The sum of the eigenvalues of a matrix equals the trace of hte matrix.
+\end{theorem}
+
+\begin{definition}
+Say $A=[a_{i,j}] \in \mathbb{R}^{n\times n}$ is diagonal whenever $a_{i,j}=0$ for all $i\neq j$.
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is diagonalizable whenever there are a non-singular $P\in \mathbb{R}^{n\times n}$ and a diagonal $D\in \mathbb{R}^{n\times n}$ such that
+\begin{equation}
+A=PDP^{-1}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+If $A$ is diagonalizable, the rows of $P$ are the eigenvectors and the diagonal elements of $D$ are the corresponding eigenvalues.
+\end{theorem}
+\begin{corrolary}
+If $A$ is symmetric, the diagonalization is $PDP^T$.
+\end{corrolary}
 
 \end{document}
