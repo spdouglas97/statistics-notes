@@ -378,4 +378,90 @@ Say a finite collection of vectors $\{x_k\}$ is linearly independent whenever th
 \end{equation}
 \end{definition}
 
+\begin{definition}
+Say $\{x_k\}$ is a basis of $\mathbb{R}^n$ whenever they are linearly independent and their span is $\mathbb{R}^n$.
+\end{definition}
+
+\begin{definition}
+Say $\{x_k\}$ is an orthonormal basis whenever it is a basis and the vectors are pairwise orthogonal.
+\end{definition}
+
+\begin{definition}
+The standard basis vectors of $\mathbb{R}^n$ are the vectors $\{e_k\}$ such that $e_k$ has a 1 in the $k^{th}$ position and zeros elsewhere.
+\begin{equation}
+e_k = [\delta_{ik}]_{i=1}^n
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^n$.
+Say the eigenbasis induced by $A$ is the collection of eigenvectors of $A$.
+\end{definition}
+
+\begin{lemma}
+The standard basis vectors are the eigenbasis induced by $\mathbb{I}_n$.
+\end{lemma}
+
+\begin{definition}
+Say a matrix $A\in \mathbb{R}^{n\times n}$ is positive semi-definite if it is symmetric and for all $x\in \mathbb{R}^n$,
+\begin{equation}
+x^T Ax \geq 0
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say a matrix $A\in \mathbb{R}^{n\times n}$ is positive definite if it is symmetric and for all $x\in \mathbb{R}^n$, $x\neq 0$,
+\begin{equation}
+x^T Ax > 0
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+A matrix $A\in \mathbb{R}^n$ is posittive semi-definite if and only if all its eigenvalues are non-negative.
+It is positive definite if and only if all its eigenvalues are positive.
+\end{lemma}
+
+\begin{theorem}
+\textbf{Simultaneous Diagonalization:}
+Let $A, B\in \mathbb{R}^{n\times n}$ be positive definite.
+Then there is a $Q\in \mathbb{R}^{n\times n}$ such that $QAQ^T=\mathbb{I}_n$ and $QBQ^T$ is diagonal.
+\end{theorem}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say the spectral norm is
+\begin{equation}
+||A||_2=\max_{x\in \mathbb{S}^{n-1}} |Ax|
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $A\in \mathbb{R}^{n\times n}$ has eigenvalues $\{\lambda_k\}$,
+\begin{equation}
+||A||_2 = \max \{\lambda_k \}
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times m}$.
+The Frobhenius norm is
+\begin{equation}
+||A||_F = \sqrt{\sum_{i=1}^n \sum_{j=1}^m |a_{i,j}|^2}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $A\in \mathbb{R}^{n\times m}$,
+\begin{equation}
+||A||_F = \sqrt{tr(AA^T)}
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any non-singular square matrix $A$,
+\begin{equation}
+\left( A^T\right)^{-1} = \left( A^{-1}\right)^T
+\end{equation}
+\end{lemma}
+
 \end{document}
