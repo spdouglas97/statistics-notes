@@ -464,4 +464,62 @@ For any non-singular square matrix $A$,
 \end{equation}
 \end{lemma}
 
+\begin{definition}
+Let $V$ be a set and $+:V^2\rightarrow V$.
+Also let $.\,: \mathbb{R}\times V \rightarrow V$.
+Say $(V, +, .)$ is a vector space whenever
+\begin{enumerate}
+\item $+$ is associative
+\item $+$ is commutative
+\item There is an identity $0\in V$ such that for all $v\in V$,
+\begin{equation}
+v+0 = v
+\end{equation}
+\item For all $v\in V$ there is an inverse $u\in V$ such that
+\begin{equation}
+u+v=0
+\end{equation}
+\item For all $\alpha, \beta \in \mathbb{R}$ and all $v\in V$,
+\begin{equation}
+\alpha . (\beta . v) = (\alpha \beta).v
+\end{equation}
+\item For all $v\in V$,
+\begin{equation}
+1.v = v
+\end{equation}
+\item $.$ is distributive over addition in $\mathbb{R}$.
+\item $.$ is distributive over $+$
+\end{enumerate}
+In this case, say $+$ is vector addition, $.$ is scalar multiplication, and $v\in V$ is a vector.
+\end{definition}
+
+\begin{example}
+$\mathbb{R}^n$ is a vector space and column vectors are vectors.
+\end{example}
+
+\begin{example}
+$\{f: \mathbb{R}^n\rightarrow \mathbb{R}^m\}$ is a vector space.
+\end{example}
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $W\subseteq V$ such that the restrictions $+_W$ and $._W$ are closed on $W$.
+Say $(W, +_W, ._W)$ is a subspace whenever it is a vector space.
+\end{definition}
+
+\begin{lemma}
+Let $(V, +, .)$ be a vector space and $W \subseteq V$.
+$(W, +_W, ._W)$ is a subspace if and only if, for every $\alpha, \beta \in \mathbb{R}$ and every $u,v\in V$,
+\begin{equation}
+\alpha u + \beta v \in W
+\end{equation}
+\end{lemma}
+
+\begin{example}
+$\{(x,0)\in \mathbb{R}^2\}$ is a subspace of $\mathbb{R}^2$.
+\end{example}
+
+\begin{example}
+$\{ax^2 +bx +c | a,b,c\in \mathbb{R}\}$ is a subspace of $\{f:\mathbb{R} \rightarrow \mathbb{R}\}$.
+\end{example}
+
 \end{document}
