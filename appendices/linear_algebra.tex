@@ -522,4 +522,133 @@ $\{(x,0)\in \mathbb{R}^2\}$ is a subspace of $\mathbb{R}^2$.
 $\{ax^2 +bx +c | a,b,c\in \mathbb{R}\}$ is a subspace of $\{f:\mathbb{R} \rightarrow \mathbb{R}\}$.
 \end{example}
 
+\begin{definition}
+Say the dimension of $V$ is the size of its basis
+\end{definition}
+
+A vector space can have multiple bases, but htey will always have the same size.
+Thus, the dimension is well defined.
+Also notice that there are $n$ standard basis vectors in $\mathbb{R}^n$ and it has dimension $n$, so this is a generalization of column vectors.
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $|.|_V: V^2 \rightarrow \mathbb{R}$.
+Say the space $(V, +, ., |.|_V)$ is a normed space if the function $|.|$ satisfies
+\begin{enumerate}
+\item For all $v\in V$ with $v\neq 0$,
+\begin{equation}
+|v|_V>0
+\end{equation}
+\item
+\begin{equation}
+|0|_V=0
+\end{equation}
+\item For all $alpha \in \mathbb{R}$ and $v\in V$,
+\begin{equation}
+|\alpha .v|_V=|\alpha||v|_V
+\end{equation}
+\item For all $u, v\in V$,
+\begin{equation}
+|u + v|_V \leq |u|_V + |v|_V
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $\langle.,.\rangle: V^2 \rightarrow \mathbb{R}$.
+Say $(V, +, ., <.,.>)$ is an inner product space whenever
+\begin{enumerate}
+\item For all $u,v\in V$,
+\begin{equation}
+\langle u,v \rangle =\langle v,u\rangle
+\end{equation}
+\item For all $v\in V$, $v\neq 0$,
+\begin{equation}
+\langle v,v\rangle>0
+\end{equation}
+\item 
+\begin{equation}
+\langle 0, 0 \rangle = 0
+\end{equation}
+\item For all $u, v, w \in V$,
+\begin{equation}
+\langle u+v, w\rangle = \langle u, w\rangle + \langle v, w\rangle
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+Let $(V, +, ., \langle ., .\rangle)$ be an inner product space.
+For any $v\in V$,
+\begin{equation}
+\langle v, 0\rangle =0
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any $u,v, w\in V$ and $\alpha, \beta \in \mathbb{R}$,
+\begin{equation}
+\langle \alpha u + \beta v, w\rangle = \alpha \langle u, w\rangle + \beta \langle v, w\rangle
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+An inner product space induces a normed space with norm
+\begin{equation}
+|x|_V = \sqrt{\langle x, x\rangle}
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any vectors $u,v\in V$,
+\begin{equation}
+|u+v|^2=|u|^2+2\langle u,v\rangle +|v|^2
+\end{equation}
+\end{lemma}
+
+\begin{example}
+$\mathbb{R}^n$ is an inner product space with inner product $x^T y$.
+\end{example}
+
+\begin{example}
+$C([0,1])$, the set of continuous functions $f:[0,1]\rightarrow \mathbb{R}$ is an inner product space with inner product $\langle f, g\rangle = \int_0^1 fgdx$
+\end{example}
+
+\begin{definition}
+Let $(V, +_V, ._V)$ and $(W, +_W, ._W)$ be two vector spaces and $T: V\rightarrow W$.
+Say $T$ is a linear transformation whenever, for all $\alpha, \beta\in \mathbb{R}$ and all $u,v\in V$,
+\begin{equation}
+T(\alpha u +\beta v) = \alpha T(u) + \beta T(v)
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+$T: \mathbb{R}^n \rightarrow \mathbb{R}^m$ is linear if and only if there is an $M\in \mathbb{R}^{n\times m}$ such that $T(x)=Mx$.
+\end{theorem}
+
+If $\{v_k\}$ is a basis of $V$, $(c_1, c_2, ..., c_n)\rightarrow \sum_k c_k v_k$ is an invertible linear transformation.
+Thus, for any finite dimensional vecdtor space, we can choose a basis and do calculations with column matrices.
+In this same way, linear transformations are equivalent to matrix multiplication.
+
+In principle, we can definie a vector space on any scalar field $F$, not just $\mathbb{R}$.
+When we choose $\mathbb{C}$, some of these properties require conjugates to hold up.
+For example, the inner product satisfies $\langle u, v\rangle = \overline{\langle u, v\rangle}$.
+Another example is that complex matrices have a hamiltonian, $A^H$ rather than just the transpose, which involves taking hte complex conjugate of the elements.
+
+\begin{definition}
+Let $V$ be a set, $+:V^2 \rightarrow V$, and $.:\mathbb{Z}\times V\rightarrow V$.
+Say $(V, +, .)$ is a $\mathbb{Z}$-module whenever it satisfies the axioms of a vector space.
+\end{definition}
+
+In general, we can define a module whenever we have an object like a vector space but defined over an integral domain instead of a field.
+A $\mathbb{Z}$-module is an example of amodule defined over the integers.
+The difference between a vector space and amodule is that several of the basic properties of a vector space do not hold for a module.
+For example, some modules do not have any bases, or even any linearly independent vectors.
+
+\begin{example}
+Consider $Z_2$, the set $\{0,1\}$ with arithmetic modulo 2.
+Then $1+1=0$, so $\{1\}$ is not a set of linearly independent vectors, and thus not a basis.
+Also, clearly $0$ can not be a member of the basis.
+Thus the module has no basis.
+\end{example}
+
 \end{document}
