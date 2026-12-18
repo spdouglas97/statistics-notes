@@ -95,8 +95,46 @@ A square matrix is an element of $\mathbb{R}^{n\times n}$ for some $n\in \mathbb
 \end{definition}
 
 \begin{definition}
-The determinant is a function $|.| : \mathbb{R}^{n\times n} \rightarrow \mathbb{R}$ such that is $T(x)=Ax$, $|A|$ is the volume of $T([0,1]^n)$.
+Say $A\in \mathbb{R}^{n\times n}$ is upper (lower) traingular whenever its elements $a_{i,j}=0$ for all $i<j$ ($i>j$).
 \end{definition}
+
+\begin{example}
+\begin{equation}
+A =
+\begin{bmatrix}
+1 & 4 & 6 \\
+0 & 11 & -4 \\
+0 & 0 & -1
+\end{bmatrix}
+\end{equation}
+is an upper triangular matrix.
+\end{example}
+
+\begin{definition}
+The determinant is a function $|.| : \mathbb{R}^{n\times n} \rightarrow \mathbb{R}$ such that
+\begin{enumerate}
+\item If $A\in \mathbb{R}^{n\times n}$ is traingular, $|A|$ isi the product of its diagonal elements.
+\item If $A,B\in \mathbb{R}^{n\times n}$,
+\begin{equation}
+|AB|=|A||B|
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+If
+\begin{equation*}
+A=
+\begin{bmatrix}
+a_{1,1} & a_{1, 2} \\
+a_{2, 1} & a_{2, 2}
+\end{bmatrix}
+\end{equation*}
+Then
+\begin{equation*}
+|A|=a_{1,1}a_{2,2} - a_{1,2}a_{2,1}
+\end{equation*}
+\end{example}
 
 \begin{definition}
 Let $A=[a_{ij}]_{i,j=1}^{n,m}\in \mathbb{R}^{n\times m}$.
