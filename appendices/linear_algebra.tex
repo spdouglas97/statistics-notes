@@ -1,7 +1,714 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
 \begin{document}
 
-This is where the chapter goes
+\begin{definition}
+A column vector is an element of $\mathbb{R}^n$ for some $n\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+Let $x, y\in \mathbb{R}^n$.
+Say the dot product is
+\begin{equation}
+x^T y = \sum_{k=1}^n x_k y_k
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $x\in \mathbb{R}^n$.
+Say the norm (magnitude) of $x$ is
+\begin{equation}
+|x|=\sqrt{x^Tx}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say the unit vectors are the elements of
+\begin{equation}
+\mathbb{S}^n = \{ x \in \mathbb{R}^{n+1} | |x|=1 \}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say two column vectors $x, y\in \mathbb{R}^n$ are orthogonal whenever
+\begin{equation}
+x^T y = 0
+\end{equation}
+\end{definition}
+
+\begin{definition}
+A matrix is an element of $\mathbb{R}^{n \times m}$ for some $n, m\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+A square matrix is an element of $\mathbb{R}^{n\times n}$ for some $n\in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}
+Say $A\in \mathbb{R}^{n\times n}$ is upper (lower) traingular whenever its elements $a_{i,j}=0$ for all $i<j$ ($i>j$).
+\end{definition}
+
+\begin{example}
+\begin{equation}
+A =
+\begin{bmatrix}
+1 & 4 & 6 \\
+0 & 11 & -4 \\
+0 & 0 & -1
+\end{bmatrix}
+\end{equation}
+is an upper triangular matrix.
+\end{example}
+
+\begin{definition}
+The determinant is a function $|.| : \mathbb{R}^{n\times n} \rightarrow \mathbb{R}$ such that
+\begin{enumerate}
+\item If $A\in \mathbb{R}^{n\times n}$ is traingular, $|A|$ isi the product of its diagonal elements.
+\item If $A,B\in \mathbb{R}^{n\times n}$,
+\begin{equation}
+|AB|=|A||B|
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+If
+\begin{equation*}
+A=
+\begin{bmatrix}
+a_{1,1} & a_{1, 2} \\
+a_{2, 1} & a_{2, 2}
+\end{bmatrix}
+\end{equation*}
+Then
+\begin{equation*}
+|A|=a_{1,1}a_{2,2} - a_{1,2}a_{2,1}
+\end{equation*}
+\end{example}
+
+\begin{definition}
+Let $A=[a_{ij}]_{i,j=1}^{n,m}\in \mathbb{R}^{n\times m}$.
+Say the transpose is the matrix $A^T\in \mathbb{R}^{m\times n}$ with elements
+\begin{equation}
+A^T =
+\begin{bmatrix}
+a_{1,1} & a_{2, 1} & a_{3, 1} & ..., & a_{n, 1} \\
+a_{1, 2} & a_{2, 2} & a_{3, 2} & ..., & a_{n, 2} \\
+a_{1, 3} & a_{2, 3} & a_{3, 3} & ..., & a_{n, 3} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+a_{1, m} & a_{2, m} & a_{3, m} & ... & a_{n, m}
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is symmetric if
+\begin{equation}
+A^T = A
+\end{equation}
+\end{definition}
+
+\begin{definition}
+The identity matrix is
+\begin{equation}
+\mathbb{I}_n =
+\begin{bmatrix}
+1 & 0 & 0 & ... & 0 \\
+0 & 1 & 0 & ... & 0 \\
+0 & 0 & 1 & ... & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0 & 0 & 0 & ... & 1
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is singular if $|A|=0$.
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$ be non-singular.
+Then the inverse of $A$ is the unique element of $\mathbb{R}^{n\times n}$ such that
+\begin{equation}
+AA^{-1}=A^{-1}A=\mathbb{I}_n
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say a matrix is orthogonal whenever
+\begin{equation}
+A^T = A^{-1}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+The columns of an orthogonal matrix are orthognal column vectors.
+\end{lemma}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is idempotent whenever
+\begin{equation}
+A^2 = A
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $x\in \mathbb{R}^n$, $x\neq 0$, is an eigenvector and $\lambda \in \mathbb{R}$ is its associated eigenvalue whenever
+\begin{equation}
+Ax=\lambda x
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say the characteristic polynomial $p_A: \mathbb{R} \rightarrow \mathbb{R}$ is the function
+\begin{equation}
+p_A(\lambda ) = |A - \lambda \mathbb{I}_n|
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $A\in \mathbb{R}^{n\times n}$ and $p_A$ its characteristic polynomial.
+The eigenvalues of $A$ are the roots of $p_A$.
+\end{lemma}
+
+\begin{theorem}
+\textbf{Spectral Theorem:}
+If $A\in \mathbb{R}^{n\times n}$ is symmetric then it has $n$ real eigenvalues and its eigenvectors are pairwise orthogonal.
+\end{theorem}
+
+\begin{definition}
+Let $A=[a_{i,j}]\in \mathbb{R}^{n\times n}$.
+Say the trace is
+\begin{equation}
+tr(A) = \sum_{k=1}^n a_{k,k}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+The sum of the eigenvalues of a matrix equals the trace of hte matrix.
+\end{theorem}
+
+\begin{definition}
+Say $A=[a_{i,j}] \in \mathbb{R}^{n\times n}$ is diagonal whenever $a_{i,j}=0$ for all $i\neq j$.
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say $A$ is diagonalizable whenever there are a non-singular $P\in \mathbb{R}^{n\times n}$ and a diagonal $D\in \mathbb{R}^{n\times n}$ such that
+\begin{equation}
+A=PDP^{-1}
+\end{equation}
+Say that $PDP^{-1}$ is the diagonalization (or eigendecomposition) of $A$.
+\end{definition}
+
+\begin{theorem}
+If $A$ is diagonalizable, the columns of $P$ are the eigenvectors and the diagonal elements of $D$ are the corresponding eigenvalues.
+\end{theorem}
+\begin{corrolary}
+If $A$ is symmetric, the diagonalization is $A=PDP^T$.
+\end{corrolary}
+
+\begin{lemma}
+If $A=PDP^{-1}$ is a diagonalizable matrix,
+\begin{equation}
+A^k = PD^k P^{-1}
+\end{equation}
+\end{lemma}
+
+\begin{example}
+Let $F_1, F_2, ...$ be the Fibonacci sequence.
+Recall that $F_1 = 1$, $F_2 = 1$, and $F_n = F_{n-1} + F_{n-2}$ for $n\geq 3$.
+Then we can describe the sequence with the relationship
+\begin{equation*}
+\begin{bmatrix}
+F_{n+1} \\ F_n
+\end{bmatrix}
+= \begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+F_n \\ F_{n-1}
+\end{bmatrix}
+\end{equation*}
+We can see from induction that
+\begin{equation*}
+\begin{bmatrix}
+F_{n+1} \\ F_n
+\end{bmatrix}
+= \begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}^n
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix}
+\end{equation*}
+The characteristic polynomial is
+\begin{align*}
+p(\lambda) &= 
+\begin{vmatrix}
+1-\lambda & 1 \\
+1 &-\lambda
+\end{vmatrix} \\
+&=\lambda^2 - \lambda - 1
+\end{align*}
+Notice that the eigenvalues are $\phi = \frac{1+\sqrt{5}}{2}$ and $\phi^* = \frac{1-\sqrt{5}}{2}$.
+Thus, the diagonalization is
+\begin{equation*}
+\begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}
+=
+\begin{bmatrix}
+\phi & \phi^* \\
+1 & 1
+\end{bmatrix}
+\begin{bmatrix}
+\phi & 0 \\
+0 & \phi^*
+\end{bmatrix}
+\begin{bmatrix}
+\frac{1}{\phi - \phi^*} & \frac{-\phi^*}{\phi - \phi^*} \\
+\frac{-1}{\phi - \phi^*} & \frac{\phi}{\phi - \phi^*}
+\end{bmatrix}
+\end{equation*}
+Thus, the Fibbonaci sequence is generated by
+\begin{align*}
+\begin{bmatrix}
+F_{n+1} \\ F_n
+\end{bmatrix}
+&= \begin{bmatrix}
+1 & 1 \\
+1 & 0
+\end{bmatrix}^n
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix} \\
+&=\begin{bmatrix}
+\phi & \phi^* \\
+1 & 1
+\end{bmatrix}
+\begin{bmatrix}
+\phi & 0 \\
+0 & \phi^*
+\end{bmatrix}^n
+\begin{bmatrix}
+\frac{1}{\phi - \phi^*} & \frac{-\phi^*}{\phi - \phi^*} \\
+\frac{-1}{\phi - \phi^*} & \frac{\phi}{\phi - \phi^*}
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 0
+\end{bmatrix} \\
+&=\frac{1}{\phi - \phi^*}
+\begin{bmatrix}
+\phi^{n+1} - {\phi^*}^{n+1} \\
+\phi^n - {\phi^*}^n
+\end{bmatrix}
+\end{align*}
+Therefore, the Fibonacci sequence can be calculated with the formula
+\begin{align*}
+F_n
+&= \frac{\phi^n - \phi^{*n}}{\phi - \phi^*} \\
+&= \frac{(1+\sqrt{5})^n - (1-\sqrt{5})^n}{2^n\sqrt{5}}
+\end{align*}
+\end{example}
+
+\begin{theorem}
+Let $A$ be a symmetric matrix and $PDP^T$ the diagonalization such that all eigenvectors are normalized to have magnitude 1.
+Then $P$ is orthogonal.
+\end{theorem}
+
+\begin{definition}
+Let $U\in \mathbb{R}^{n\times n}$.
+Say $U$ is unitary whenever
+\begin{equation}
+U^T U = U U^T = \mathbb{I}_n
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+A matrix $U\in \mathbb{R}^{n\times n}$ is unitary if and only if
+\begin{equation}
+U = U^{-1}
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{m\times n}$.
+Say the singular value decomposition (SVD) is the matrices $U\in \mathbb{R}^{m\times m}$, $\Sigma\in \mathbb{R}^{m\times n}$,and $V\in \mathbb{R}^{n\times n}$ such that $U$ and $V$ are diagonal and $\Sigma$ is diagonal with positive diagonal elements and
+\begin{equation}
+A=U\Sigma V^T
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+If $A\in \mathbb{R}^{n\times n}$ has SVD $A=U\Sigma V^T$, the diagonalization of $A^T A$ is
+\begin{equation}
+U^T \Sigma^2 U
+\end{equation}
+Furthermore, in this case, $U=V$.
+\end{theorem}
+
+\begin{definition}
+Given vectors $\{x_k\}$ and real numbers $\{c_k\}$ say a linear combination is
+\begin{equation}
+\sum_{k=1}^n c_k x_k
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Given a finite set of vectors $\{x_k\}$, say the span is the set of all linear combinations,
+\begin{equation}
+span(\{x_k\}) = \left\{ \sum_{k=1}^n c_k x_k \in \mathbb{R}^n \middle| c_k \in \mathbb{R} \right\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say a finite collection of vectors $\{x_k\}$ is linearly independent whenever the only linear combination that equals 0 is $c_k=0$. That is, if there is at least one $c_k \neq 0$,
+\begin{equation}
+\sum_{k=1}^n c_k x_k \neq 0
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say $\{x_k\}$ is a basis of $\mathbb{R}^n$ whenever they are linearly independent and their span is $\mathbb{R}^n$.
+\end{definition}
+
+\begin{definition}
+Say $\{x_k\}$ is an orthonormal basis whenever it is a basis and the vectors are pairwise orthogonal.
+\end{definition}
+
+\begin{definition}
+The standard basis vectors of $\mathbb{R}^n$ are the vectors $\{e_k\}$ such that $e_k$ has a 1 in the $k^{th}$ position and zeros elsewhere.
+\begin{equation}
+e_k = [\delta_{ik}]_{i=1}^n
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say the eigenbasis induced by $A$ is the collection of eigenvectors of $A$.
+\end{definition}
+
+\begin{lemma}
+The standard basis vectors are the eigenbasis induced by $\mathbb{I}_n$.
+\end{lemma}
+
+\begin{definition}
+Say a matrix $A\in \mathbb{R}^{n\times n}$ is positive semi-definite if it is symmetric and for all $x\in \mathbb{R}^n$,
+\begin{equation}
+x^T Ax \geq 0
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say a matrix $A\in \mathbb{R}^{n\times n}$ is positive definite if it is symmetric and for all $x\in \mathbb{R}^n$, $x\neq 0$,
+\begin{equation}
+x^T Ax > 0
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+A matrix $A\in \mathbb{R}^{n\times n}$ is posittive semi-definite if and only if all its eigenvalues are non-negative.
+It is positive definite if and only if all its eigenvalues are positive.
+\end{lemma}
+
+\begin{lemma}
+If $A\in \mathbb{R}^{n\times n}$, then $A^T A$ is positive semi-definite.
+\end{lemma}
+
+\begin{theorem}
+\textbf{Simultaneous Diagonalization:}
+Let $A, B\in \mathbb{R}^{n\times n}$ be positive definite.
+Then there is a $Q\in \mathbb{R}^{n\times n}$ such that $QAQ^T=\mathbb{I}_n$ and $QBQ^T$ is diagonal.
+\end{theorem}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times n}$.
+Say the spectral norm is
+\begin{equation}
+||A||_2=\max_{x\in \mathbb{S}^{n-1}} |Ax|
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $A\in \mathbb{R}^{n\times n}$ has ingular values $\{s_k\}$,
+\begin{equation}
+||A||_2 = \max \{|s_k| \}
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $A\in \mathbb{R}^{n\times m}$.
+The Frobhenius norm is
+\begin{equation}
+||A||_F = \sqrt{\sum_{i=1}^n \sum_{j=1}^m |a_{i,j}|^2}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $A\in \mathbb{R}^{n\times m}$,
+\begin{equation}
+||A||_F = \sqrt{tr(AA^T)}
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any non-singular square matrix $A$,
+\begin{equation}
+\left( A^T\right)^{-1} = \left( A^{-1}\right)^T
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $V$ be a set and $+:V^2\rightarrow V$.
+Also let $.\,: \mathbb{R}\times V \rightarrow V$.
+Say $(V, +, .)$ is a vector space whenever
+\begin{enumerate}
+\item $+$ is associative
+\item $+$ is commutative
+\item There is an identity $0\in V$ such that for all $v\in V$,
+\begin{equation}
+v+0 = v
+\end{equation}
+\item For all $v\in V$ there is an inverse $u\in V$ such that
+\begin{equation}
+u+v=0
+\end{equation}
+\item For all $\alpha, \beta \in \mathbb{R}$ and all $v\in V$,
+\begin{equation}
+\alpha . (\beta . v) = (\alpha \beta).v
+\end{equation}
+\item For all $v\in V$,
+\begin{equation}
+1.v = v
+\end{equation}
+\item $.$ is distributive over addition in $\mathbb{R}$.
+\begin{equation}
+(\alpha + \beta).v =\alpha.v + \beta.v 
+\end{equation}
+\item $.$ is distributive over $+$
+\begin{equation}
+\alpha.(u+v)=\alpha.u + \alpha.v
+\end{equation}
+\end{enumerate}
+In this case, say $+$ is vector addition, $.$ is scalar multiplication, and $v\in V$ is a vector.
+\end{definition}
+
+\begin{example}
+$\mathbb{R}^n$ is a vector space and column vectors are vectors.
+\end{example}
+
+\begin{example}
+$\{f: \mathbb{R}^n\rightarrow \mathbb{R}^m\}$ is a vector space.
+\end{example}
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $W\subseteq V$ such that the restrictions $+_W$ and $._W$ are closed on $W$.
+Say $(W, +_W, ._W)$ is a subspace whenever it is a vector space.
+\end{definition}
+
+\begin{lemma}
+Let $(V, +, .)$ be a vector space and $W \subseteq V$.
+$(W, +_W, ._W)$ is a subspace if and only if, for every $\alpha, \beta \in \mathbb{R}$ and every $u,v\in W$,
+\begin{equation}
+\alpha u + \beta v \in W
+\end{equation}
+\end{lemma}
+
+\begin{example}
+$\{(x,0)\in \mathbb{R}^2\}$ is a subspace of $\mathbb{R}^2$.
+\end{example}
+
+\begin{example}
+$\{ax^2 +bx +c | a,b,c\in \mathbb{R}\}$ is a subspace of $\{f:\mathbb{R} \rightarrow \mathbb{R}\}$.
+\end{example}
+
+\begin{definition}
+Say the dimension of $V$ is the size of its basis
+\end{definition}
+
+A vector space can have multiple bases, but htey will always have the same size.
+Thus, the dimension is well defined.
+Also notice that there are $n$ standard basis vectors in $\mathbb{R}^n$ and it has dimension $n$, so this is a generalization of column vectors.
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $|.|_V: V^2 \rightarrow \mathbb{R}$.
+Say the space $(V, +, ., |.|_V)$ is a normed space if the function $|.|_V$ satisfies
+\begin{enumerate}
+\item For all $v\in V$ with $v\neq 0$,
+\begin{equation}
+|v|_V>0
+\end{equation}
+\item
+\begin{equation}
+|0|_V=0
+\end{equation}
+\item For all $\alpha \in \mathbb{R}$ and $v\in V$,
+\begin{equation}
+|\alpha .v|_V=|\alpha||v|_V
+\end{equation}
+\item For all $u, v\in V$,
+\begin{equation}
+|u + v|_V \leq |u|_V + |v|_V
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+Let $(V, +, .)$ be a vector space and $\langle.,.\rangle: V^2 \rightarrow \mathbb{R}$.
+Say $(V, +, ., \langle.,.\rangle)$ is an inner product space whenever
+\begin{enumerate}
+\item For all $u,v\in V$,
+\begin{equation}
+\langle u,v \rangle =\langle v,u\rangle
+\end{equation}
+\item For all $v\in V$, $v\neq 0$,
+\begin{equation}
+\langle v,v\rangle>0
+\end{equation}
+\item 
+\begin{equation}
+\langle 0, 0 \rangle = 0
+\end{equation}
+\item For all $u, v, w \in V$, $\alpha, \beta\in \mathbb{R}$,
+\begin{equation}
+\langle \alpha .u+\beta .v, w\rangle = \alpha \langle u, w\rangle + \beta \langle v, w\rangle
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+Let $(V, +, ., \langle ., .\rangle)$ be an inner product space.
+For any $v\in V$,
+\begin{equation}
+\langle v, 0\rangle =0
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any $u,v, w\in V$ and $\alpha, \beta \in \mathbb{R}$,
+\begin{equation}
+\langle \alpha u + \beta v, w\rangle = \alpha \langle u, w\rangle + \beta \langle v, w\rangle
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+An inner product space induces a normed space with norm
+\begin{equation}
+|x|_V = \sqrt{\langle x, x\rangle}
+\end{equation}
+\end{lemma}
+
+\begin{lemma}
+For any vectors $u,v\in V$,
+\begin{equation}
+|u+v|^2=|u|^2+2\langle u,v\rangle +|v|^2
+\end{equation}
+\end{lemma}
+
+\begin{example}
+$\mathbb{R}^n$ is an inner product space with inner product $x^T y$.
+\end{example}
+
+\begin{example}
+$C([0,1])$, the set of continuous functions $f:[0,1]\rightarrow \mathbb{R}$ is an inner product space with inner product $\langle f, g\rangle = \int_0^1 fgdx$
+\end{example}
+
+\begin{definition}
+Let $(V, +_V, ._V)$ and $(W, +_W, ._W)$ be two vector spaces and $T: V\rightarrow W$.
+Say $T$ is a linear transformation whenever, for all $\alpha, \beta\in \mathbb{R}$ and all $u,v\in V$,
+\begin{equation}
+T(\alpha u +\beta v) = \alpha T(u) + \beta T(v)
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+$T: \mathbb{R}^n \rightarrow \mathbb{R}^m$ is linear if and only if there is an $M\in \mathbb{R}^{m\times n}$ such that $T(x)=Mx$.
+\end{theorem}
+
+If $\{v_k\}$ is a basis of $V$, $(c_1, c_2, ..., c_n)\rightarrow \sum_k c_k v_k$ is an invertible linear transformation.
+Thus, for any finite dimensional vecdtor space, we can choose a basis and do calculations with column matrices.
+In this same way, linear transformations are equivalent to matrix multiplication.
+
+In principle, we can definie a vector space on any scalar field $F$, not just $\mathbb{R}$.
+When we choose $\mathbb{C}$, some of these properties require conjugates to hold up.
+For example, the inner product satisfies $\langle u, v\rangle = \overline{\langle v, u\rangle}$.
+Another example is that complex matrices have a hamiltonian, $A^H$ rather than just the transpose, which involves taking hte complex conjugate of the elements.
+
+\begin{definition}
+Let $V$ be a set, $+:V^2 \rightarrow V$, and $.:\mathbb{Z}\times V\rightarrow V$.
+Say $(V, +, .)$ is a $\mathbb{Z}$-module whenever it satisfies the axioms of a vector space.
+\end{definition}
+
+In general, we can define a module whenever we have an object like a vector space but defined over an integral domain instead of a field.
+A $\mathbb{Z}$-module is an example of amodule defined over the integers.
+The difference between a vector space and amodule is that several of the basic properties of a vector space do not hold for a module.
+For example, some modules do not have any bases, or even any linearly independent vectors.
+
+\begin{example}
+Consider $\mathbb{Z}_2$, the set $\{0,1\}$ with arithmetic modulo 2.
+Then $1+1=0$, so $\{1\}$ is not a set of linearly independent vectors, and thus not a basis.
+Also, clearly $0$ can not be a member of the basis.
+Thus the module has no basis.
+\end{example}
 
 \end{document}
