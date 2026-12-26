@@ -1,13 +1,333 @@
 \documentclass{article}
 
-\include{hyperref}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
 
 \begin{document}
 
-\textbf{Fubini's theorem}\label{fubini}
+\begin{definition}
+Let $X$ be a set and $d: X^2 \rightarrow \mathbb{R}$.
+Say $(x, d)$ is a metric space whenever
+\begin{enumerate}
+\item For all $x, y\in X$, $x\neq y$,
+\begin{equation}
+d(x,y)>0
+\end{equation}
+\item For all $x \in X$,
+\begin{equation}
+d(x,x)=0
+\end{equation}
+\item For all $x, y \in X$,
+\begin{equation}
+d(x,y)=d(y,x)
+\end{equation}
+\item \textbf{Triangle Inequality:} For all $x, y, z\in X$,
+\begin{equation}
+d(x,y)\leq d(x,z) + d(y,z)
+\end{equation}
+\end{enumerate}
+In this case, say $d$ is a metric.
+\end{definition}
 
-\textbf{Toneli's THeorem}\label{tonelli}
+\begin{lemma}
+If $V$ is a normed vector space $|x-y|_V$ is a metric.
+\end{lemma}
 
-\textbf{Fourier Transform}\label{Fourier}
+\begin{definition}
+For $p\geq 1$, say the $L^p$ metric on $\mathbb{R}^n$ is
+\begin{equation}
+d_p(x,y)=\left( \sum_{k=1}^n \mid x_k - y_k \mid^p \right)^{1/p}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X,d)$ be a metric space and let $\{x_n\}_{n=1}^\infty$ be a sequence in $X$.
+Say $\{x_n\}$ converges to $x_0\in X$ ($\{x_n\}\rightarrow x_0$) whenever, for all $\epsilon>0$, there is a $N\in \mathbb{N}$ such that for all $n\geq N$,
+\begin{equation}
+d(x_n , x_0) < \epsilon
+\end{equation}
+In this case, say $\{x_n\}$ is a convergent sequence.
+Otherways, say $\{x_n\}$ is a divergent sequence.
+\end{definition}
+
+\begin{example}
+$\frac{1}{n}\rightarrow 0$.
+Let $\epsilon >0$.
+Then there is some $N\in \mathbb{N}$ such that $N-1\leq \frac{1}{\epsilon} < N$.
+Thus, for all $n\geq N$, $\frac{1}{n}<\epsilon$.
+Thus, $|\frac{1}{n}-0|=\frac{1}{n}<\epsilon$.
+Therefore, teh sequence converges.
+\end{example}
+
+\begin{example}
+$(-1)^n$ is a divergent sequence.
+Let $\epsilon=\frac{1}{2}$ and $N\in \mathbb{N}$.
+Suppose the sequence converges to some number $L$.
+Then for even $n\geq N$,
+\begin{align*}
+|(-1)^n - L|
+&=|1-L| \\
+&<\frac{1}{2}
+\end{align*}
+Similarly, for odd $n\geq N$, 
+\begin{align*}
+|(-1)^n -L|
+&=|-1-L| \\
+&<\frac{1}{2}
+\end{align*}
+Thus, for any even $n\geq N$, by the triangle inequality,
+\begin{align*}
+2
+&= |-1-1| \\
+&= |(-1)^{n+1}-(-1)^n| \\
+&\leq |(-1)^{n+1}-L|+|(-1)^n-L| \\
+&\leq \frac{1}{2} + \frac{1}{2} \\
+&= 1
+\end{align*}
+This is a contradiction, so the sequence can not converge to any $L\in \mathbb{R}$.
+\end{example}
+
+\begin{definition}
+Given $\{x_n\}$ a sequence in $X$ and $\{n_k\}$ an increasing sequence in $\mathbb{N}$, say $\{x_{n_k}\}$ is a subsequence.
+\end{definition}
+
+\begin{definition}
+Let $(x,d)$ be a metric space and $A\subseteq X$.
+Say $x_0\in X$ is a limit point of $A$ whenever there is a sequence in $A$ that doverges to $x_0$.
+\end{definition}
+
+\begin{example}
+0 is a limit point of $(0,\infty)$.
+Notice that 0 is not in the set, as limit points of a set $A$ do not have to be in $A$ themselves.
+\end{example}
+
+\begin{definition}
+Let $A\subseteq \mathbb{R}$.
+Say the supremum of $A$ is the least upper bound of $A$,
+\begin{equation}
+\sup (A) = \min\{L\in \mathbb{R} | \forall x \in A, L \geq x \}
+\end{equation}
+Say the infimum of $A$ is the greatest lower bound of $A$,
+\begin{equation}
+\inf (A) = \max\{L\in \mathbb{R} | \forall x \in A, L \leq x \}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+For any $A\subseteq \mathbb{R}$, $\sup(A)$ and $\inf(A)$ are limit points of $A$.
+\end{lemma}
+
+\begin{example}
+$\sup((0,\infty))=\infty$ and $\inf((0,\infty))=0$.
+\end{example}
+
+\begin{definition}
+Let $(x,d)$ be a metric space, $x_0\in X$, and $r>0$.
+Say the open ball centered at $x_0$ with radius $r$ is
+\begin{equation}
+\mathbb{B}(x_0, r) = \{x \in X | d(x, x_0)< r\}
+\end{equation}
+Say the closed ball centered at $x_0$ with radius $r$ is
+\begin{equation}
+\mathbb{B}_C(x_0, r) = \{x \in X | d(x, x_0)\leq r\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+Say $U$ is open whenever for all $x\in U$, there is an $\epsilon>0$ such that
+\begin{equation}
+\mathbb{B}(x,\epsilon)\subseteq U
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d))$ be a metric space and $b\subseteq X$.
+Say $B$ is bounded whenever there is an $r>0$ such that
+\begin{equation}
+B\subseteq \mathbb{B}(0,r)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $C\subseteq X$.
+Say $C$ is closed whenever it contains all its limit points.
+\end{definition}
+
+\begin{definition}
+Say $U\subseteq X$ is clopen whenever it is both open and closed.
+\end{definition}
+
+\begin{example}
+$\mathbb{R}$ is clopen.
+\end{example}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+$U$ is open if and only if $U^C$ is closed.
+\end{lemma}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $B\subseteq X$.
+Say $B$ is totally bounded whenever for all $\epsilon>0$, there is a finite subset $\{x_k\}$ of $B$ such that $\{\mathbb{B}(x_n, \epsilon)\}$ is a cover of $B$.
+\end{definition}
+
+\begin{lemma}
+If $B$ is totally bounded, it is bounded.
+\end{lemma}
+
+\begin{theorem}
+If $X$ is finite dimensional and $B\subseteq X$ is bounded then $B$ is totally bounded.
+\end{theorem}
+
+\begin{definition}
+Let $(x, d)$ be a metric space and $\{x_k\}$ a sequence in $X$.
+Say $\{x_k\}$ is Cauchy whenever for all $\epsilon > 0$ there is an $N\in \mathbb{N}$ such that for all $n, m\geq N$,\
+\begin{equation}
+d(x_n, x_m)<\epsilon
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $\{x_k\}$ is convergent then it is Cauchy.
+\end{lemma}
+
+\begin{definition}
+Say a metric space $(x, d)$ is complete whenever every Cauchy sequence is convergent.
+\end{definition}
+
+\begin{example}
+$\mathbb{R}$ is complete but $\mathbb{Q}$ is not.
+For example, consider the sequence $\{3, 3.1, 3.14, 3.141, 3.1415, ...
+\}$.
+This converges in $\mathbb{R}$ to $\pi$ but does not converge in $\mathbb{Q}$.
+Despite this, it is a Caucy sequence in both metric spaces.
+\end{example}
+
+\begin{definition}
+Say $X$ is a Hilbert space whenever it is an inner product space and is a complete metric space with respect to the metric induced by the inner product.
+\end{definition}
+
+\begin{definition}
+Say $K\subseteq X$ is compact whenever every open cover $\{U_\lambda \}$ induces a finite open subcover $\{U_{\lambda_i}\}_{i=1}^n$.
+\end{definition}
+
+\begin{theorem}
+If $K\subseteq X$ is compact, every sequence $\{x_n\}$ in $K$ has a convergent subsequence $\{x_{n_k}\}$.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Bolzano-Weierstraus Thoerem:}
+$K\subseteq X$ is compact if and only if $K$ is totally bounded and $X$ is complete.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Heine-Borel Theorem:}
+Let $(X, d)$ be a finite dimensinoal, complete metric space.
+Say $K\subseteq X$ is comact if and only if it is closed and bounded.
+\end{theorem}
+
+\begin{theorem}
+If $K\subseteq X$ is compact and $C\subseteq K$ is closed, then $C$ is compact.
+\end{theorem}
+
+\begin{definition}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces, $E\subseteq X$, and $f: E \rightarrow Y$.
+Let $x_0 \in X$ be a limit point of $E$ and $L\in Y$.
+Say
+\begin{equation}
+\lim_{x\to x_0} f(x) = L
+\end{equation}
+whenever, for all $\epsilon > 0$ there is a $\delta>0$ such that for all $x\in E$ such that $d(x,x_0)<\delta$, $\rho(f(x), L)<\epsilon$.
+That is,
+\begin{equation}
+f(\mathbb{B}(x_0, \delta)\cap E) \subseteq \mathbb{B}(L, \epsilon)
+\end{equation}
+We say $f$ is continuous at $x_0$ whenever
+\begin{equation}
+\lim_{x\to x_0}f(x)=f(x_0)
+\end{equation}
+Say $f$ is continuous if it is continuous at every point in its domain.
+\end{definition}
+
+\begin{lemma}
+Let $(X, d), (Y, \rho)$ be metric spaces and $f: E\rightarrow Y$.
+Also let $x_0\in X$ be a limit point of $E$ and $L\in Y$.
+$\lim_{x\to x_0}f(x)=L$ if and only if every cnovergent sequence $\{x_n\}\rightarrow x_0$ in $E$ induces a sequence $\{f(x_n)\}\rightarrow L$.
+\end{lemma}
+
+\begin{theorem}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces and let $f: X\rightarrow Y$ be continuous.
+If $U\subseteq Y$ is open, $f^{-1}(U)\subseteq X$ is open.
+If $C\subseteq Y$ is closed, $f^{-1}(C)\subseteq X$ is closed.
+\end{theorem}
+
+\begin{theorem}
+If $F: X\rightarrow Y$ is continuous and $K\subseteq X$ is compact then $f(K)\subseteq Y$ is compact.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Intermediate Value Theorem:}
+Let $(X, d)$ be a metric space, $E\subseteq X$ compact, and $f: E\rightarrow \mathbb{R}$ continuous.
+Also, let $a, b\in X$ such that $f(a) < f(b)$.
+Then for $y\in \mathbb{R}$ such that $f(a)<y<f(b)$, there is an $x\in E$ such that $f(x)=y$.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Extreme Value Theorem:}
+Let $(X, d)$ be a metric space, $E\subseteq X$ compact, and $f: E\rightarrow \mathbb{R}$ continuous.
+Then there are $m, M\in K$ such that
+\begin{align}
+f(m)&=\inf\{f(x) \in\mathbb{R}|x\in K\} \\
+f(M) &= \sup\{f(x)\in \mathbb{R}|x\in K\}
+\end{align}
+\end{theorem}
 
 \end{document}
