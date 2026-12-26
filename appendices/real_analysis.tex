@@ -330,4 +330,120 @@ f(M) &= \sup\{f(x)\in \mathbb{R}|x\in K\}
 \end{align}
 \end{theorem}
 
+\begin{definition}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces and $f: X\rightarrow Y$.
+Say $f$ is an isometry whenever, for all $x, y\in X$,
+\begin{equation}
+\rho(f(x), f(y)) = d(x, y)
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+If $f$ is an isometry, it is continuous.
+\end{theorem}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
+Also let $x_0$ be a limit point of $R$.
+Say the partial derivative of $f$ with respect to $x_k$ at $x_0$ is
+\begin{equation}
+\frac{\partial f}{\partial x_k} = \lim_{h\to 0} \frac{f(x_0+he_k)-f(x_0)}{h}
+\end{equation}
+When this limit is defined we say the function is differentiable at $x_0$.
+We say the gradient, $\nabla f$, is the vector of partial derivatives.
+\begin{equation}
+\nabla f =
+\begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\
+\frac{\partial f}{\partial x_2} \\
+\frac{\partial f}{\partial x_3} \\
+\vdots \\
+\frac{\partial f}{\partial x_n}
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
+Also let $x_0$ be a limit point of $R$.
+Say the second partial derivative of $f$ with respect to $x_k$ is
+\begin{equation}
+\frac{\partial^2 f}{\partial x_k^2} = \lim_{h\to 0} \frac{f(x_0+he_k) + f(x_0 - he_k) - 2f(x_0)}{h^2}
+\end{equation}
+Say the mixed second partial derivative of $f$ with respect to $x_i$ and $x_j$ is
+\begin{equation}
+\frac{\partial^2 f}{\partial x_i \partial x_j} = \lim_{h\to 0} \frac{f(x_0 + he_i) + f(x_0 - he_j) - 2f(x_0)}{h^2}
+\end{equation}
+Say the Hessian is the matrix of second and mixed partial derivatives.
+\begin{equation}
+H =
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \frac{\partial^2 f}{\partial x_1 \partial x_3} & ... & \frac{\partial f}{\partial x_1 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \frac{\partial^2 f}{\partial x_2 \partial x_3} & ... & \frac{\partial f}{\partial x_2 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_3 \partial x_1} & \frac{\partial^2 f}{\partial x_3 \partial x_2} & \frac{\partial^2 f}{\partial x_3^2} & ... & \frac{\partial f}{\partial x_3 \partial x_n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \frac{\partial^2 f}{\partial x_n \partial x_3} & ... & \frac{\partial f}{\partial x_n^2} \\
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Say the extended real numbers are $\bar{\mathbb{R}}=[-\infty, \infty] = \mathbb{R}\cup \{-\infty, \infty\}$.
+Say the extended positive numbers are $[0,\infty]=[0,\infty)\cup \{\infty\}$.
+\end{definition}
+
+\begin{definition}
+Let $I=\bigtimes_{k=1}^n [a_k, b_k] \subseteq \mathbb{R}^n$.
+Say the volume of $I$ is
+\begin{equation}
+V(I)=\prod_{k=1}^n (b_k -a_k)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$.
+Say the Lebesgue outer measure of $E$ is
+\begin{equation}
+|E|_e = \inf \left\{ \sum_k V(I_k) \mid \bigcup_k I_k \supseteq E\right\}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $I$ is the product of intervals, $|I|_e=V(I)$.
+\end{lemma}
+
+\begin{lemma}
+If $E\subseteq F\subseteq \mathbb{R}^n$, then $|E|_e\leq |F|_e$.
+\end{lemma}
+
+\begin{lemma}
+For all $E\subset \mathbb{R}^n$, $|E|_e \in [0, \infty]$.
+\end{lemma}
+
+\begin{definition}
+Say $E\subseteq \mathbb{R}^n$ is Lebesgue measureable whenever, for all $\epsilon > 0$, there is an open $U\subseteq \mathbb{R}^n$ such that $E\subseteq U$ and  $|U/E|_e<\epsilon$.
+In this case, say the Lebesgue measure is
+\begin{equation}
+|E|=|E|_e
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Catheadory Criterion: }
+Let $E\subseteq \mathbb{R}^n$.
+$E$ is Lebesgue measureable if and only if for every $F\subseteq \mathbb{R}^n$,
+\begin{equation}
+|E|_e = |E\cap F|_e + |E \cap F^C|_e
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $E\subseteq \mathbb{R}^n$ be Lebesgue measurable, $A\in \mathbb{R}^{n\times n}$, $x\in \mathbb{R}^n$, and $r>0$.
+Then
+\begin{align}
+|rE+x| &= r^n |E| \\
+|AE| &= |A||E|
+\end{align}
+\end{theorem}
+
 \end{document}
