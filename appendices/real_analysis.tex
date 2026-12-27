@@ -512,6 +512,7 @@ Say a function $\mu: \Omega \rightarrow \mathbb{R}$ is a measure function whenev
 \end{equation}
 \end{enumerate}
 In this example, say $(X, \Omega)$ is a measurable space and say $(X, \Omega, \mu)$ is a measure space.
+Also say $E\in \Omega$ is a measurable set.
 \end{definition}
 
 \begin{definition}
@@ -565,7 +566,7 @@ Say the characteristic function $\mbox{\Large$\chi$}_A: X\rightarrow \mathbb{R}$
 \end{definition}
 
 \begin{lemma}
-$\mbox{\Large$\chi$}_A$ is measureable if and only if $A\in \Omega$.
+$\mbox{\Large$\chi$}_A$ is measureable if and only if $A$ is measurable.
 \end{lemma}
 
 \begin{definition}
@@ -595,7 +596,123 @@ Then $v_i$ and $v_i^*$ either both converge to the same value or they both diver
 \end{theorem}
 
 \begin{definition}
-f
+Let $E\subseteq X$ be measurable and let $f: E\rightarrow [0,\infty]$.
+Let $\{s_i\}$ be a sequence of measurable non-negative simple functions wuch that $s_i \nearrow f$.
+Say
+\begin{equation}
+\int_E f d\mu = \lim_{n\to \infty} \sum_k a_{k,i} \mu(E_{k,i})
+\end{equation}
 \end{definition}
+
+\begin{definition}
+Let $E\subseteq X$ and $f: E\rightarrow \bar{\mathbb{R}}$.
+Say the positive part and negative part are the functions $f^+, f^-: E \rightarrow [0, \infty]$ such that
+\begin{align}
+f^+(x) &= \max\{f(x), 0\} \\
+f^-(x) &= \max\{-f(x), 0\}
+\end{align}
+\end{definition}
+
+\begin{lemma}
+Let $f: E\rightarrow \bar{\mathbb{R}}$.
+The positive and negative portions of the function satisfy
+\begin{align}
+f(x) &= f^+(x) - f^-(x) \\
+|f(x)| &= f^+(x) + f^-(x)
+\end{align}
+\end{lemma}
+
+\begin{lemma}
+Let $f: E\rightarrow \bar{\mathbb{R}}$.
+Then $f^+, f^-$ and $|f|$ are measurable if and noly if $f$ is measurable.
+\end{lemma}
+
+\begin{definition}
+Say a measurable function $f: E\rightarrow \bar{\mathbb{R}}$ is Lebesgue integrable, $f\in L^1(\mu)$, whenever
+\begin{equation}
+\int_E f d\mu < \infty
+\end{equation}
+In this case, say the Lebesgue integral of $f$ with respect to $\mu$ is
+\begin{equation}
+\int_E fd\mu = \int_E f^+ d\mu - \int_E f^- d\mu
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space and $E, F\in \Omega$ be disjoint sets.
+Also, let $f: E\cup F\rightarrow \bar{\mathbb{R}}$ be Lebesgue integrable.
+Then
+\begin{equation}
+\int_{E\cup F} fd\mu = \int_E f d\mu + \int_F f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space.
+$L^1(\mu)$ is a vector space and the Lebesgue integral is a linear operator.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Monotonic Convergence Theorem: }
+Let $\{f_k\}$ be an increasing sequence in $L^1(\mu)$ such that $f_k \nearrow f$.
+\begin{equation}
+\int_E f_k d\mu \nearrow \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+\textbf{Dominated Convergence Theorem: }
+Let $\{f_k\}$ be a sequence in $L^1(\mu)$ such that $f_k \rightarrow f$ and let there be some $g\in L^1(\mu)$ such that $|f_k(x)|\leq g(x)$ for all $k, x$.
+Then
+\begin{equation}
+\int_E f_k d\mu \rightarrow \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Say a property holds almost everywhere (a.e.) whenever it is false for a set of points with zero measure.
+\end{definition}
+
+\begin{lemma}
+\textbf{Zero integral lemma: }
+Let $(X, \Omega, \mu)$ be a measure space, $E$ a measurable set, and $f: E\rightarrow \bar{\mathbb{R}}$ in $L^1(\mu)$.
+$\int_E fd\mu = 0$ if and only if $f(x)=0$ a.e.
+\end{lemma}
+
+\begin{theorem}
+\textbf{Change of Variables: }
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $\phi: X\rightarrow Y$ be continuous.
+Also let $E$ be a measureable set and $f: E\rightarrow \bar{\mathbb{R}}$.
+\begin{equation}
+\int_{\phi(E)} f\circ \phi |Jac(\phi)| d\mu = \int_E f d\nu
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces.
+Say the product measure space is $(X\times Y, \Omega \otimes \Sigma, \eta)$ with
+\begin{align}
+\Omega \otimes \Sigma &= \mathscr{M}\left( \left\{ A \times B \mid A\in \Omega, B \in \Sigma \right\} \right) \\
+\eta(A\times B) &= \mu(A) \nu(B) 
+\end{align}
+\end{definition}
+
+\begin{theorem}\label{fubini}
+\textbf{Fubini's Theorem: }
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $(X\times Y, \Omega \otimes \Sigma, \eta)$ be the product measure.
+Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$ be in $L^1(\eta)$.
+\begin{equation}
+\int_{A\times B} f d\eta = \int_A \int_B f d\nu d\mu = \int_B \int_A f d\mu d\nu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{tonelli}
+\textbf{Tonelli's Theorem: }
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $(X\times Y, \Omega \otimes \Sigma, \eta)$ be the product measure.
+Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$ be non-negative.
+\begin{equation}
+\int_{A\times B} f d\eta = \int_A \int_B f d\nu d\mu = \int_B \int_A f d\mu d\nu
+\end{equation}
+\end{theorem}
 
 \end{document}
