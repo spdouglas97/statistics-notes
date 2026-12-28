@@ -193,4 +193,191 @@ $H$ is a group if and only if for every $a,b\in H$, $a.b^{-1}\in H$.
 Cyclic groups (and subgroups) are abelian.
 \end{lemma}
 
+\begin{definition}
+Let $G$ be a group and $a,b\in G$.
+Say the commutator of $a$ and $b$ is
+\begin{equation}
+aba^{-1}b^{-1}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+All commutators of an abelian group are trivial.
+\end{lemma}
+
+\begin{definition}
+Let $B_n=\{1, 2, ..., n\}$.
+Say a bijection $\alpha: B_n \rightarrow B_n$ is a permutation.
+\end{definition}
+
+\begin{definition}
+Let $A_n=\{\alpha: B_n \rightarrow B_n\}$ be the set of permutations. Say $(A_n, \circ)$ is the $n^{th}$ permutation group where $\circ$ is function composition.
+\end{definition}
+
+\begin{definition}
+Say a transposition is a permutation $(i\ j)=\alpha$ such that there are $i, j$ such that
+\begin{equation}
+\alpha (k) = 
+\begin{cases}
+i & k=j \\
+j & k=i \\
+k & k\neq i,j
+\end{cases}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Every permutation is the compositionof transpositions.
+\end{definition}
+
+\begin{definition}
+Let $G, G^*$ be groups and $\phi: G\rightarrow G^*$.
+Say $\phi$ is a group homomorphism whenever, for all $a, b\in G$,
+\begin{equation}
+\phi(ab)=\phi(a)\phi(b)
+\end{equation}
+Say two groups are homomorphic whenever there is a homomorphism between them.
+\end{definition}
+
+\begin{theorem}
+Let $G, G^*$ be groups and $\phi: G\rightarrow G^*$ a homomorphism.
+Also let $e_G\in G$ and $e_{G^*}\in G^*$ be the identity elements.
+\begin{equation}
+\phi(e_G)=e_{G^*}
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Let $G, G^*$ be groups and $\phi$ a homomorphism.
+Say the kernel of $\phi$ is
+\begin{equation}
+ker(\phi) = \{g\in G | \phi(g)=e_{G^*}\}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $G, g^*$ be groups and $\phi: G\rightarrow G^*$ a homomorphism.
+\begin{equation}
+e_G \in ker(\phi)
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $G, G^*$ be groups and $\phi: G\rightarrow G^*$ a bijection.
+Say $\phi$ is an isomorphism whenever for all $a, b\in G$,
+\begin{equation}
+\phi(ab)=\phi(a)\phi(b)
+\end{equation}
+Say two groups are isomorphic, $G\cong G^*$ whenever there is an isomorphism between them.
+\end{definition}
+
+\begin{example}
+$(\mathbb{R}^2, +) \cong (\mathbb{C}, +)$ whith $\phi(x, y)=x+iy$
+\end{example}
+
+\begin{example}
+Let $\mathbb{R}^*=\mathbb{R}\ \{0\}$.
+Notice $(\mathbb{R}, +)$ and $(\mathbb{R}^*, .)$ are both groups but they are not isomorphic.
+Suppose there is some isomorphism $\phi: \mathbb{R}^* \rightarrow \mathbb{R}$.
+Then $\phi(1)=0$ and $(-1)(-1)=1$.
+Thus,
+\begin{align*}
+2\phi(-1)
+&= \phi(-1) + \phi(-1) \\
+&= \phi((-1)(-1)) \\
+&= \phi(1) \\
+&= 0
+\end{align*}
+There is no real number $r\neq 0$ such that $2r=0$.
+Thus, there can not be a bijection $\phi$ which preserves group operations.
+\end{example}
+
+\begin{theorem}
+\textbf{Cayley's Theorem: }
+For any finite group $G$ there is a $n\in \mathbb{N}$ such that $G$ is isomorphic to a subgroup of $A_n$.
+\end{theorem}
+
+\begin{definition}
+Let $G$ be a group, $a\in G$, and $H\leq G$.
+Say the left coset of $H$ is
+\begin{equation}
+aH = \{ah\in G | h\in H\}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $G$ be a group, $a, b\in G$, and $H\leq G$.
+$b\in aH$ if and only if $aH=bH$.
+\end{lemma}
+\begin{corrolary}
+If $h\in H$, $hH=H$.
+\end{corrolary}
+
+\begin{definition}
+Let $G$ be a group, $a\in G$, and $H\leq G$.
+Say the right coset is
+\begin{equation}
+Ha=\{ha\in G | h\in H\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $G$ be a group and $N \leq G$.
+Say $N$ is a normal subgroup of $G$, $N\unlhd G$, whenever for all $a\in G$, $aN=Na$.
+\end{definition}
+
+\begin{lemma}
+Every subgroup of an abelian group is normal.
+\end{lemma}
+
+\begin{theorem}
+Let $G$ be a group and $N\unlhd G$.
+For all $a, b\in G$, if $u\in aN$ and $v\in bN$, $uv\in (ab)N$.
+\end{theorem}
+
+\begin{definition}
+Let $G$ be a group and $N\unlhd G$.
+Let $(G/N)=\{aN | a\in G\}$ and let $.: (G/N)^2 \rightarrow (G/N)$ be the operation $(aN)(bN)=(ab)N$.
+Say $(G/N, .)$ is the quotient group.
+\end{definition}
+
+\begin{example}
+Notice $2\mathbb{Z}\unlhd 2\mathbb{Z}$. The quotient group is $\mathbb{Z}_2 = \mathbb{Z}/2\mathbb{Z}$, which is addition modulo 2.
+\end{example}
+
+\begin{theorem}
+\textbf{$1^{st}$ Isomorphism Theorem: }
+Let $G, G^*$ be groups and $\phi$ a homomorphism.
+Then $ker(\phi)\unlhd G$ and
+\begin{equation}
+G/ker(\phi) \cong G^*
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Let $G$ be a group, $H, N\leq G$.
+Say
+\begin{equation}
+HN = \{an\in G | a\in H n \in N\}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{$2^{nd}$ Isomorphism Theorem: }
+Let $G$ be a group, $H\leq G$, and $N\unlhd G$.
+Then $HN\unlhd G$, $H\cap N\unlhd H$, and
+\begin{equation}
+G/(HN) \cong H/(H\cap N)
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+\textbf{$3^{rd}$ Isomorphism Theorem: }
+Let $G$ be a group and $N\unlhd K \unlhd G$.
+Then $K/N$ is isomorphic to a normal subgroup of $G/N$ and
+\begin{equation}
+(G/N)/(K/N)\cong G/K
+\end{equation}
+\end{theorem}
+
 \end{document}
