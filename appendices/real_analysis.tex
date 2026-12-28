@@ -715,4 +715,106 @@ Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$
 \end{equation}
 \end{theorem}
 
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ measureable.
+Let $\{F_k\}$ be a sequence of functions on $E$ and $f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ pointwise, $f_k {pt \atop \rightarrow} f$ whenever $f_k(x)\rightarrow f(x)$ for all $x\in E$.
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ be measureable.
+Aloso let $\{f_k \}, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ uniformly, $f_k {Unif \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$ and all $x\in E$, $|f_n(x)-f(x)|<\epsilon$.
+\end{definition}
+
+\begin{lemma}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$.
+Let $\{f_k\}, f: E\rightarrow \mathbb{R}$.
+$f_k {Unif \atop \rightarrow} f$ if and only if $f_k \rightarrow f$ with the $L^\infty$ ($\sup$) metric.
+\end{lemma}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+If $f_k {Unif \atop \rightarrow} f$,
+\begin{equation}
+\lim_{k\to \infty} \int_E f_k d\mu = \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+If $f_k {Unif \atop \rightarrow} f$ and all $f_k$ are continuous, $f$ is continuous.
+\end{theorem}
+
+\begin{definition}
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measureable, $f_k, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ in measure, $f_k {\mu \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$,
+\begin{equation}
+\mu\left( \left\{ x\in E \mid |f_n(x)-f(x)|<\epsilon \right\} \right) < \epsilon
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measureable, $f_k, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ almost everywhere, $f_k {a.e. \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$,
+\begin{equation}
+\mu\left( \left\{ x\in E \mid |f_n(x)-f(x)|<\epsilon \right\} \right) =0
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ be measureable, and $f_k, f: E\rightarrow \mathbb{R}$.
+Then the following implications hod:
+\begin{enumerate}
+\item If $f_k {Unif \atop \rightarrow} f$, $f_k {pt \atop \rightarrow} f$.
+\item If $f_k {pt \atop \rightarrow} f$, $f_k {a.e. \atop \rightarrow} f$.
+\item If $f_k {a.e. \atop \rightarrow} f$, $f_k {\mu \atop \rightarrow} f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}
+\textbf{Riecz's Representation Theorem: }
+Let $X$ be a Hilbert space and $C(X)=\{f: X\rightarrow \mathbb{R} | \text{f is linear}\}$ its continuous dual space.
+Then for each $\phi \in C(X)$ there is a $f_\phi \in X$ such that for all $x\in X$, $\phi(x)=\langle f_\phi, x\rangle$ and $|f_\phi|=|\phi|$.
+\end{theorem}
+
+\begin{example}
+First, consider $X=\mathbb{R}^n$.
+Then we know any linear transformation $T$ can be defined as $T(x)=a^T x$ for some $a\in \mathbb{R}^n$ (Thm \ref{linear}).
+Now consider the set of smooth $\{f: \mathbb{R} \rightarrow \mathbb{R}\}$, which is a vector space.
+It is not clear how to take the derivative of a function at 0 without simply taking the derivative.
+However, the derivative is a linear operator, so there must be some function $f$ such that for any smooth function $g$,
+\begin{equation}
+\frac{dg}{dx}\Large|_0 = \int_\mathbb{R} fg dx
+\end{equation}
+\end{example}
+
+\begin{definition}
+Let $(X, d)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(X)$.
+Say a measure $\mu: \mathcal{B}(X) \rightarrow \mathbb{R}$ is a Radon measure whenever for all $x\in X$ there is an open $U\subseteq X$ such that $x\in U$ and $\mu(U)<\infty$, and for any open $u\subseteq X$, 
+\begin{equation}
+\mu(U) = \sup\{ \mu(K) | K\subseteq U, K \text{is compact}\}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Radon-Nikodym Theorem:}
+Let $(X, d)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(X)$ and let $\mu, \nu: \mathcal{B}(X) \rightarrow \mathbb{R}$ be two measures such that if $\nu(E)=0$, $\mu(E)=0$.
+Then there is a unique measureable function, $\frac{d\mu}{d\nu}$, called the Radon-Nikodym derivative, such that
+\begin{equation}
+\mu(E) = \int_E \frac{d\mu}{d\nu} d\nu
+\end{equation}
+\end{theorem}
+
+Typically we take the Radon-Nikodym derivative with respect to the Lebesgue measure, $\frac{d\mu}{dx}$.
+
+\begin{theorem}
+\textbf{Riecz-Markov Theorem: }
+Let $X$ be a Hilbert space and $C(X)$ its continuous dual space.
+For each linear $\phi$ on $C(X)$, there is a unique Radon measure $\mu$ such that
+\begin{equation}
+\phi(f) = \int_X fd\mu
+\end{equation}
+\end{theorem}
+
 \end{document}
