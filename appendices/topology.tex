@@ -1,7 +1,114 @@
 \documentclass{article}
 
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{upgreek}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
 \begin{document}
 
-This is where the chapter goes
+\begin{definition}
+Let $X$ be a set and $\uptau \subseteq \mathcal{P}(X)$.
+Say $\uptau$ is a topology and $(X, \uptau)$ is a topological space whenever
+\begin{enumerate}
+\item $X, \emptyset \in \uptau$
+\item  If $U\in \uptau$, $U^C \in \uptau$.
+\item If $\{U_\lambda \}$ is a collection of sets in $\uptau$, 
+\begin{equation}
+\cup_\lambda U_\lambda \in \uptau
+\end{equation}
+\item If $\{U_k\}$ is a finite collection of sets in $\uptau$,
+\begin{equation}
+\cap_k U_k \in \uptau
+\end{equation}
+\end{enumerate}
+In this case, say $U\in \uptau$ is an open set.
+\end{definition}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and let $\uptau$ be the set of open subsets of $X$.
+Then $\uptau$ is a topology on $X$.
+\end{lemma}
+
+The main idea of topology is to generalize the concept of open, closed, compact, etc. sets and continuous functions to sets where there is no clear concept of a metric.
+
+\begin{definition}
+Given a set $X$, say $\mathcal{P}(X)$ is the discrete topology.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a set and $\uptau=\{\emptyset, X\}$.
+Say $\uptau$ is the indiscrete topology.
+\end{definition}
+
+\begin{definition}
+Let $(X, \uptau)$ be a topological space and $S\subseteq X$.
+Say the interior of $S$ is
+\begin{equation}
+S^\circ = \{\cup U | U \in \uptau, U \subseteq S\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, \uptau)$ be a topological space and $C\subseteq X$.
+Say $C$ is closed whenever
+\begin{equation}
+C^C \in \uptau
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, \uptau)$ be a topological space and $A\subseteq X$.
+Say the closure of $S$ is
+\begin{equation}
+\bar{S} = \{\cup C | C^C \in \uptau, S\subseteq C\}
+\end{equation}
+\end{definition}
 
 \end{document}
