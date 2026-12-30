@@ -94,7 +94,7 @@ Say $\{x_n\}$ converges to $x_0\in X$ ($\{x_n\}\rightarrow x_0$) whenever, for a
 d(x_n , x_0) < \epsilon
 \end{equation}
 In this case, say $\{x_n\}$ is a convergent sequence.
-Otherways, say $\{x_n\}$ is a divergent sequence.
+Otherwise, say $\{x_n\}$ is a divergent sequence.
 \end{definition}
 
 \begin{example}
@@ -103,7 +103,7 @@ Let $\epsilon >0$.
 Then there is some $N\in \mathbb{N}$ such that $N-1\leq \frac{1}{\epsilon} < N$.
 Thus, for all $n\geq N$, $\frac{1}{n}<\epsilon$.
 Thus, $|\frac{1}{n}-0|=\frac{1}{n}<\epsilon$.
-Therefore, teh sequence converges.
+Therefore, the sequence converges.
 \end{example}
 
 \begin{example}
@@ -140,7 +140,7 @@ Given $\{x_n\}$ a sequence in $X$ and $\{n_k\}$ an increasing sequence in $\math
 
 \begin{definition}
 Let $(x,d)$ be a metric space and $A\subseteq X$.
-Say $x_0\in X$ is a limit point of $A$ whenever there is a sequence in $A$ that doverges to $x_0$.
+Say $x_0\in X$ is a limit point of $A$ whenever there is a sequence in $A$ that converges to $x_0$.
 \end{definition}
 
 \begin{example}
@@ -161,7 +161,7 @@ Say the infimum of $A$ is the greatest lower bound of $A$,
 \end{definition}
 
 \begin{lemma}
-For any $A\subseteq \mathbb{R}$, $\sup(A)$ and $\inf(A)$ are limit points of $A$.
+For any non-empty $A\subseteq \mathbb{R}$, if the supremum and infimum are finite, $\sup(A)$ and $\inf(A)$ are limit points of $A$.
 \end{lemma}
 
 \begin{example}
@@ -189,12 +189,25 @@ Say $U$ is open whenever for all $x\in U$, there is an $\epsilon>0$ such that
 \end{definition}
 
 \begin{definition}
-Let $(X, d))$ be a metric space and $b\subseteq X$.
-Say $B$ is bounded whenever there is an $r>0$ such that
+Let $(X, d))$ be a metric space and $B\subseteq X$.
+Say $B$ is bounded whenever there is an $x\in X$ and $r>0$ such that
 \begin{equation}
-B\subseteq \mathbb{B}(0,r)
+B\subseteq \mathbb{B}(x,r)
 \end{equation}
 \end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+Say the diameter of $U$ is
+\begin{equation}
+diam U = \sup \{ d(x, y) \in \mathbb{R} | x, y\in X\}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and $B\subseteq X$ bounded.
+If $diam B = r$, there is an $x\in X$ such taht $B\subseteq \mathbb{B}_C (x, r)$.
+\end{lemma}
 
 \begin{definition}
 Let $(X, d)$ be a metric space and $C\subseteq X$.
@@ -216,7 +229,7 @@ $U$ is open if and only if $U^C$ is closed.
 
 \begin{definition}
 Let $(X, d)$ be a metric space and $B\subseteq X$.
-Say $B$ is totally bounded whenever for all $\epsilon>0$, there is a finite subset $\{x_k\}$ of $B$ such that $\{\mathbb{B}(x_n, \epsilon)\}$ is a cover of $B$.
+Say $B$ is totally bounded whenever for all $\epsilon>0$, there is a finite subset $\{x_k\}$ of $B$ such that $\{\mathbb{B}(x_k, \epsilon)\}$ is a cover of $B$.
 \end{definition}
 
 \begin{lemma}
@@ -248,7 +261,7 @@ $\mathbb{R}$ is complete but $\mathbb{Q}$ is not.
 For example, consider the sequence $\{3, 3.1, 3.14, 3.141, 3.1415, ...
 \}$.
 This converges in $\mathbb{R}$ to $\pi$ but does not converge in $\mathbb{Q}$.
-Despite this, it is a Caucy sequence in both metric spaces.
+Despite this, it is a Cauchy sequence in both metric spaces.
 \end{example}
 
 \begin{definition}
@@ -264,14 +277,14 @@ If $K\subseteq X$ is compact, every sequence $\{x_n\}$ in $K$ has a convergent s
 \end{theorem}
 
 \begin{theorem}
-\textbf{Bolzano-Weierstraus Thoerem:}
-$K\subseteq X$ is compact if and only if $K$ is totally bounded and $X$ is complete.
+\textbf{Bolzano-Weierstrass Theorem:}
+$K\subseteq X$ is compact if and only if $K$ is totally bounded and complete.
 \end{theorem}
 
 \begin{theorem}
 \textbf{Heine-Borel Theorem:}
-Let $(X, d)$ be a finite dimensinoal, complete metric space.
-Say $K\subseteq X$ is comact if and only if it is closed and bounded.
+Let $(X, d)$ be a finite dimensional, complete metric space induced by a normed vector space.
+Say $K\subseteq X$ is compact if and only if it is closed and bounded.
 \end{theorem}
 
 \begin{theorem}
@@ -285,10 +298,10 @@ Say
 \begin{equation}
 \lim_{x\to x_0} f(x) = L
 \end{equation}
-whenever, for all $\epsilon > 0$ there is a $\delta>0$ such that for all $x\in E$ such that $d(x,x_0)<\delta$, $\rho(f(x), L)<\epsilon$.
+whenever, for all $\epsilon > 0$ there is a $\delta>0$ such that for all $x\in E$ such that $0<d(x,x_0)<\delta$, $\rho(f(x), L)<\epsilon$.
 That is,
 \begin{equation}
-f(\mathbb{B}(x_0, \delta)\cap E) \subseteq \mathbb{B}(L, \epsilon)
+f(\mathbb{B}(x_0, \delta)\cap E\backslash \{x_0\}) \subseteq \mathbb{B}(L, \epsilon)
 \end{equation}
 We say $f$ is continuous at $x_0$ whenever
 \begin{equation}
@@ -300,7 +313,7 @@ Say $f$ is continuous if it is continuous at every point in its domain.
 \begin{lemma}
 Let $(X, d), (Y, \rho)$ be metric spaces and $f: E\rightarrow Y$.
 Also let $x_0\in X$ be a limit point of $E$ and $L\in Y$.
-$\lim_{x\to x_0}f(x)=L$ if and only if every cnovergent sequence $\{x_n\}\rightarrow x_0$ in $E$ induces a sequence $\{f(x_n)\}\rightarrow L$.
+$\lim_{x\to x_0}f(x)=L$ if and only if every convergent sequence $\{x_n\}\rightarrow x_0$ in $E$ induces a sequence $\{f(x_n)\}\rightarrow L$.
 \end{lemma}
 
 \begin{theorem}
@@ -315,14 +328,14 @@ If $F: X\rightarrow Y$ is continuous and $K\subseteq X$ is compact then $f(K)\su
 
 \begin{theorem}
 \textbf{Intermediate Value Theorem:}
-Let $(X, d)$ be a metric space, $E\subseteq X$ compact, and $f: E\rightarrow \mathbb{R}$ continuous.
+Let $(X, d)$ be a metric space, $E\subseteq X$ compact and connected, and $f: E\rightarrow \mathbb{R}$ continuous.
 Also, let $a, b\in X$ such that $f(a) < f(b)$.
 Then for $y\in \mathbb{R}$ such that $f(a)<y<f(b)$, there is an $x\in E$ such that $f(x)=y$.
 \end{theorem}
 
 \begin{theorem}
 \textbf{Extreme Value Theorem:}
-Let $(X, d)$ be a metric space, $E\subseteq X$ compact, and $f: E\rightarrow \mathbb{R}$ continuous.
+Let $(X, d)$ be a metric space, $K\subseteq X$ compact, and $f: K\rightarrow \mathbb{R}$ continuous.
 Then there are $m, M\in K$ such that
 \begin{align}
 f(m)&=\inf\{f(x) \in\mathbb{R}|x\in K\} \\
@@ -344,7 +357,7 @@ If $f$ is an isometry, it is continuous.
 
 \begin{definition}
 Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
-Also let $x_0$ be a limit point of $R$.
+Also let $x_0$ be a limit point of $E$.
 Say the partial derivative of $f$ with respect to $x_k$ at $x_0$ is
 \begin{equation}
 \frac{\partial f}{\partial x_k} = \lim_{h\to 0} \frac{f(x_0+he_k)-f(x_0)}{h}
@@ -365,24 +378,24 @@ We say the gradient, $\nabla f$, is the vector of partial derivatives.
 
 \begin{definition}
 Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
-Also let $x_0$ be a limit point of $R$.
+Also let $x_0$ be a limit point of $E$.
 Say the second partial derivative of $f$ with respect to $x_k$ is
 \begin{equation}
 \frac{\partial^2 f}{\partial x_k^2} = \lim_{h\to 0} \frac{f(x_0+he_k) + f(x_0 - he_k) - 2f(x_0)}{h^2}
 \end{equation}
 Say the mixed second partial derivative of $f$ with respect to $x_i$ and $x_j$ is
 \begin{equation}
-\frac{\partial^2 f}{\partial x_i \partial x_j} = \lim_{h\to 0} \frac{f(x_0 + he_i) + f(x_0 - he_j) - 2f(x_0)}{h^2}
+\frac{\partial^2 f}{\partial x_i \partial x_j} = \lim_{h\to 0} \frac{\frac{\partial f}{\partial x_j} \Large|_{x_i + he_i} - \frac{\partial f}{\partial x_j}\Large|_{x_i}}{h}
 \end{equation}
 Say the Hessian is the matrix of second and mixed partial derivatives.
 \begin{equation}
 H =
 \begin{bmatrix}
-\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \frac{\partial^2 f}{\partial x_1 \partial x_3} & ... & \frac{\partial f}{\partial x_1 \partial x_n} \\
-\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \frac{\partial^2 f}{\partial x_2 \partial x_3} & ... & \frac{\partial f}{\partial x_2 \partial x_n} \\
-\frac{\partial^2 f}{\partial x_3 \partial x_1} & \frac{\partial^2 f}{\partial x_3 \partial x_2} & \frac{\partial^2 f}{\partial x_3^2} & ... & \frac{\partial f}{\partial x_3 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \frac{\partial^2 f}{\partial x_1 \partial x_3} & ... & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \frac{\partial^2 f}{\partial x_2 \partial x_3} & ... & \frac{\partial^2 f}{\partial x_2 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_3 \partial x_1} & \frac{\partial^2 f}{\partial x_3 \partial x_2} & \frac{\partial^2 f}{\partial x_3^2} & ... & \frac{\partial^2 f}{\partial x_3 \partial x_n} \\
 \vdots & \vdots & \vdots & \ddots & \vdots \\
-\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \frac{\partial^2 f}{\partial x_n \partial x_3} & ... & \frac{\partial f}{\partial x_n^2} \\
+\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \frac{\partial^2 f}{\partial x_n \partial x_3} & ... & \frac{\partial^2 f}{\partial^2 x_n^2} \\
 \end{bmatrix}
 \end{equation}
 \end{definition}
@@ -406,6 +419,7 @@ Say the Lebesgue outer measure of $E$ is
 \begin{equation}
 |E|_e = \inf \left\{ \sum_k V(I_k) \mid \bigcup_k I_k \supseteq E\right\}
 \end{equation}
+Here we are restricting $I_k$ to be boxes and taking the volume of these boxes.
 \end{definition}
 
 \begin{lemma}
@@ -421,7 +435,7 @@ For all $E\subset \mathbb{R}^n$, $|E|_e \in [0, \infty]$.
 \end{lemma}
 
 \begin{definition}
-Say $E\subseteq \mathbb{R}^n$ is Lebesgue measureable whenever, for all $\epsilon > 0$, there is an open $U\subseteq \mathbb{R}^n$ such that $E\subseteq U$ and  $|U/E|_e<\epsilon$.
+Say $E\subseteq \mathbb{R}^n$ is Lebesgue measurable whenever, for all $\epsilon > 0$, there is an open $U\subseteq \mathbb{R}^n$ such that $E\subseteq U$ and  $|U\backslash E|_e<\epsilon$.
 In this case, say the Lebesgue measure is
 \begin{equation}
 |E|=|E|_e
@@ -429,11 +443,11 @@ In this case, say the Lebesgue measure is
 \end{definition}
 
 \begin{theorem}
-\textbf{Catheadory Criterion: }
+\textbf{Carath\'eodory Criterion: }
 Let $E\subseteq \mathbb{R}^n$.
-$E$ is Lebesgue measureable if and only if for every $F\subseteq \mathbb{R}^n$,
+$E$ is Lebesgue measurable if and only if for every $F\subseteq \mathbb{R}^n$,
 \begin{equation}
-|E|_e = |E\cap F|_e + |E \cap F^C|_e
+|F|_e = |E\cap F|_e + |E^C \cap F|_e
 \end{equation}
 \end{theorem}
 
@@ -492,13 +506,13 @@ There is a non-measurable set.
 \end{theorem}
 \begin{corrolary}
 \begin{equation}
-\mathscr{L} \subset \mathcal{B} \subset \mathcal{P}(\mathbb{R})
+\mathcal{B} \subset \mathscr{L} \subset \mathcal{P}(\mathbb{R})
 \end{equation}
 \end{corrolary}
 
 \begin{definition}
 Let $X$ be a set with $\sigma$-field $\Omega$.
-Say a function $\mu: \Omega \rightarrow \mathbb{R}$ is a measure function whenever
+Say a function $\mu: \Omega \rightarrow [0, \infty]$ is a measure function whenever
 \begin{enumerate}
 \item \begin{equation}
 \forall E \in \Omega, \mu(E) \geq 0
@@ -516,7 +530,7 @@ Also say $E\in \Omega$ is a measurable set.
 \end{definition}
 
 \begin{definition}
-Let $(X, \Omega, \mu)$ be a measure sapce.
+Let $(X, \Omega, \mu)$ be a measure space.
 Say $\mu(X)$ is the total measure.
 Say $\mu$ has finite measure whenever $\mu(X)<\infty$.
 \end{definition}
@@ -526,17 +540,23 @@ $(\mathbb{R}^n, \mathscr{L}, |.|)$ is a measure space with infinite measure.
 \end{lemma}
 
 \begin{definition}
-Let $(X, d)$ be a metric space and $V(\mathbb{B}(x, r)) = 2^n r^n$.
-Also, for $E\subseteq \mathbb{R}^n$, let $\mu^*(E)=\inf\{\sum_k 2^n r_k^n | \cup_k \mathbb{B}(x_k, r_k) \supseteq E\}$.
-Let $\mathcal{B}$ be the $\sigma$-field generated by the set of open balls.
-Say $\mu: \mathcal{B}\rightarrow [0,\infty]$ such thatn $\mu^*(E)=\mu(E)$ is the Hausdorf measure on $X$.
+Let $(X, d)$ be a metric space and let $n\geq 1$.
+For $E\subseteq X$, let
+\begin{equation}
+\mathcal{H}^n_\delta (E) = \left\{ \sum_k \left( diam U_k \right)^n \mid diam U_k \leq \delta, E \subseteq \cup_k U_k \right\}
+\end{equation}
+Say the Hausdorff metric is
+\begin{equation}
+\mathcal{H}^n (E) = \lim_{\delta \to 0^+} \mathcal{H}^n_\delta (E)
+\end{equation}
 \end{definition}
 
-The function $\mu^*$ is often called the "pre-measre," as it is similar to a measure, and has the properties of a measure on a restricted domain, but does not meet the full definition of a measure.
-The Lebesgue outer measure, $|.|_e$ is an example of a pre-measure.
-
 \begin{lemma}
-$(\mathbb{R}^n, \mathcal{B}, |.|)$ is the Hausdorf space induced by the $L^2$ metric.
+Let $\omega_n = |\mathbb{B}(0, 1)|$ in $\mathbb{R}^n$.
+For any Lebsgue measurable set $E$, the Hausdorff measure is
+\begin{equation}
+\mathcal{H}^n (E) = \frac{\omega_n |E|}{2^n}
+\end{equation}
 \end{lemma}
 
 \begin{definition}
@@ -566,7 +586,7 @@ Say the characteristic function $\mbox{\Large$\chi$}_A: X\rightarrow \mathbb{R}$
 \end{definition}
 
 \begin{lemma}
-$\mbox{\Large$\chi$}_A$ is measureable if and only if $A$ is measurable.
+$\mbox{\Large$\chi$}_A$ is measurable if and only if $A$ is measurable.
 \end{lemma}
 
 \begin{definition}
@@ -597,7 +617,7 @@ Then $v_i$ and $v_i^*$ either both converge to the same value or they both diver
 
 \begin{definition}
 Let $E\subseteq X$ be measurable and let $f: E\rightarrow [0,\infty]$.
-Let $\{s_i\}$ be a sequence of measurable non-negative simple functions wuch that $s_i \nearrow f$.
+Let $\{s_i\}$ be a sequence of measurable non-negative simple functions such that $s_i \nearrow f$.
 Say
 \begin{equation}
 \int_E f d\mu = \lim_{n\to \infty} \sum_k a_{k,i} \mu(E_{k,i})
@@ -624,7 +644,7 @@ f(x) &= f^+(x) - f^-(x) \\
 
 \begin{lemma}
 Let $f: E\rightarrow \bar{\mathbb{R}}$.
-Then $f^+, f^-$ and $|f|$ are measurable if and noly if $f$ is measurable.
+Then $f^+, f^-$ and $|f|$ are measurable if and only if $f$ is measurable.
 \end{lemma}
 
 \begin{definition}
@@ -682,7 +702,7 @@ $\int_E fd\mu = 0$ if and only if $f(x)=0$ a.e.
 \begin{theorem}
 \textbf{Change of Variables: }
 Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $\phi: X\rightarrow Y$ be continuous.
-Also let $E$ be a measureable set and $f: E\rightarrow \bar{\mathbb{R}}$.
+Also let $E$ be a measurable set and $f: E\rightarrow \bar{\mathbb{R}}$.
 \begin{equation}
 \int_{\phi(E)} f\circ \phi |Jac(\phi)| d\mu = \int_E f d\nu
 \end{equation}
@@ -716,14 +736,14 @@ Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$
 \end{theorem}
 
 \begin{definition}
-Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ measureable.
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ measurable.
 Let $\{F_k\}$ be a sequence of functions on $E$ and $f: E\rightarrow \mathbb{R}$.
 Say $f_k$ converges to $f$ pointwise, $f_k {pt \atop \rightarrow} f$ whenever $f_k(x)\rightarrow f(x)$ for all $x\in E$.
 \end{definition}
 
 \begin{definition}
-Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ be measureable.
-Aloso let $\{f_k \}, f: E\rightarrow \mathbb{R}$.
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ be measurable.
+Also let $\{f_k \}, f: E\rightarrow \mathbb{R}$.
 Say $f_k$ converges to $f$ uniformly, $f_k {Unif \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$ and all $x\in E$, $|f_n(x)-f(x)|<\epsilon$.
 \end{definition}
 
@@ -747,7 +767,7 @@ If $f_k {Unif \atop \rightarrow} f$ and all $f_k$ are continuous, $f$ is continu
 \end{theorem}
 
 \begin{definition}
-Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measureable, $f_k, f: E\rightarrow \mathbb{R}$.
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measurable, $f_k, f: E\rightarrow \mathbb{R}$.
 Say $f_k$ converges to $f$ in measure, $f_k {\mu \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$,
 \begin{equation}
 \mu\left( \left\{ x\in E \mid |f_n(x)-f(x)|<\epsilon \right\} \right) < \epsilon
@@ -755,7 +775,7 @@ Say $f_k$ converges to $f$ in measure, $f_k {\mu \atop \rightarrow} f$, whenever
 \end{definition}
 
 \begin{definition}
-Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measureable, $f_k, f: E\rightarrow \mathbb{R}$.
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measurable, $f_k, f: E\rightarrow \mathbb{R}$.
 Say $f_k$ converges to $f$ almost everywhere, $f_k {a.e. \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$,
 \begin{equation}
 \mu\left( \left\{ x\in E \mid |f_n(x)-f(x)|<\epsilon \right\} \right) =0
@@ -763,8 +783,8 @@ Say $f_k$ converges to $f$ almost everywhere, $f_k {a.e. \atop \rightarrow} f$, 
 \end{definition}
 
 \begin{lemma}
-Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ be measureable, and $f_k, f: E\rightarrow \mathbb{R}$.
-Then the following implications hod:
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ be measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+Then the following implications hold:
 \begin{enumerate}
 \item If $f_k {Unif \atop \rightarrow} f$, $f_k {pt \atop \rightarrow} f$.
 \item If $f_k {pt \atop \rightarrow} f$, $f_k {a.e. \atop \rightarrow} f$.
@@ -773,7 +793,7 @@ Then the following implications hod:
 \end{lemma}
 
 \begin{theorem}
-\textbf{Riecz's Representation Theorem: }
+\textbf{Riesz's Representation Theorem: }
 Let $X$ be a Hilbert space and $C(X)=\{f: X\rightarrow \mathbb{R} | \text{f is linear}\}$ its continuous dual space.
 Then for each $\phi \in C(X)$ there is a $f_\phi \in X$ such that for all $x\in X$, $\phi(x)=\langle f_\phi, x\rangle$ and $|f_\phi|=|\phi|$.
 \end{theorem}
@@ -800,7 +820,7 @@ Say a measure $\mu: \mathcal{B}(X) \rightarrow \mathbb{R}$ is a Radon measure wh
 \begin{theorem}
 \textbf{Radon-Nikodym Theorem:}
 Let $(X, d)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(X)$ and let $\mu, \nu: \mathcal{B}(X) \rightarrow \mathbb{R}$ be two measures such that if $\nu(E)=0$, $\mu(E)=0$.
-Then there is a unique measureable function, $\frac{d\mu}{d\nu}$, called the Radon-Nikodym derivative, such that
+Then there is a unique measurable function, $\frac{d\mu}{d\nu}$, called the Radon-Nikodym derivative, such that
 \begin{equation}
 \mu(E) = \int_E \frac{d\mu}{d\nu} d\nu
 \end{equation}
@@ -809,7 +829,7 @@ Then there is a unique measureable function, $\frac{d\mu}{d\nu}$, called the Rad
 Typically we take the Radon-Nikodym derivative with respect to the Lebesgue measure, $\frac{d\mu}{dx}$.
 
 \begin{theorem}
-\textbf{Riecz-Markov Theorem: }
+\textbf{Riesz-Markov Theorem: }
 Let $X$ be a Hilbert space and $C(X)$ its continuous dual space.
 For each linear $\phi$ on $C(X)$, there is a unique Radon measure $\mu$ such that
 \begin{equation}
