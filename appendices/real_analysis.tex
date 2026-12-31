@@ -1,13 +1,1003 @@
 \documentclass{article}
 
-\include{hyperref}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{stackengine}
+\usepackage[mathscr]{eucal}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}\newtheorem{definition}{DEF}
+\theoremstyle{definition}\newtheorem{example}{Ex}
+\theoremstyle{lemma}\newtheorem{lemma}{Lemma}
+\theoremstyle{corrolary}\newtheorem{corrolary}{Cor}
+\setlength{\parindent}{0pt}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codekeyword}{RGB}{0,76,153}
+\definecolor{codecomment}{RGB}{0,128,96}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{codenumber}{RGB}{102,102,102}
+\lstdefinestyle{pythoncode}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numberstyle=\scriptsize\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    stepnumber=1,
+    showstringspaces=false,
+    breaklines=true,
+    keepspaces=true,
+    columns=fullflexible,
+    tabsize=4,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{codebg},
+    backgroundcolor=\color{codebg}
+}
+\lstset{style=pythoncode}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
 
 \begin{document}
 
-\textbf{Fubini's theorem}\label{fubini}
+\begin{definition}
+Let $X$ be a set and $d: X^2 \rightarrow \mathbb{R}$.
+Say $(x, d)$ is a metric space whenever
+\begin{enumerate}
+\item For all $x, y\in X$, $x\neq y$,
+\begin{equation}
+d(x,y)>0
+\end{equation}
+\item For all $x \in X$,
+\begin{equation}
+d(x,x)=0
+\end{equation}
+\item For all $x, y \in X$,
+\begin{equation}
+d(x,y)=d(y,x)
+\end{equation}
+\item \textbf{Triangle Inequality:} For all $x, y, z\in X$,
+\begin{equation}
+d(x,y)\leq d(x,z) + d(y,z)
+\end{equation}
+\end{enumerate}
+In this case, say $d$ is a metric.
+\end{definition}
 
-\textbf{Toneli's THeorem}\label{tonelli}
+\begin{lemma}
+If $V$ is a normed vector space $|x-y|_V$ is a metric.
+\end{lemma}
 
-\textbf{Fourier Transform}\label{Fourier}
+A metric is a generalization of a distance, which measures distance in an arbitrary space.
+Metric spaces are useful because we can generalize ideas about geometry to more abstract settings like function spaces.
+Notice that every normed vector space is a metric space, so this is a very broad concept.
+
+\begin{definition}
+For $p\geq 1$, say the $\ell^p$ metric on $\mathbb{R}^n$ is
+\begin{equation}
+d_p(x,y)=\left( \sum_{k=1}^n \mid x_k - y_k \mid^p \right)^{1/p}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $X$ be a set.
+Say the discrete metric is
+\begin{equation}
+d(x, y) =
+\begin{cases}
+0 & x=y \\
+1 & x\neq y
+\end{cases}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X,d)$ be a metric space and let $\{x_n\}_{n=1}^\infty$ be a sequence in $X$.
+Say $\{x_n\}$ converges to $x_0\in X$ ($\{x_n\}\rightarrow x_0$) whenever, for all $\epsilon>0$, there is a $N\in \mathbb{N}$ such that for all $n\geq N$,
+\begin{equation}
+d(x_n , x_0) < \epsilon
+\end{equation}
+In this case, say $\{x_n\}$ is a convergent sequence.
+Otherwise, say $\{x_n\}$ is a divergent sequence.
+\end{definition}
+
+\begin{example}
+$\frac{1}{n}\rightarrow 0$.
+Let $\epsilon >0$.
+Then there is some $N\in \mathbb{N}$ such that $N-1\leq \frac{1}{\epsilon} < N$.
+Thus, for all $n\geq N$, $\frac{1}{n}<\epsilon$.
+Thus, $|\frac{1}{n}-0|=\frac{1}{n}<\epsilon$.
+Therefore, the sequence converges.
+\end{example}
+
+\begin{example}
+$(-1)^n$ is a divergent sequence.
+Let $\epsilon=\frac{1}{2}$ and $N\in \mathbb{N}$.
+Suppose the sequence converges to some number $L$.
+Then for even $n\geq N$,
+\begin{align*}
+|(-1)^n - L|
+&=|1-L| \\
+&<\frac{1}{2}
+\end{align*}
+Similarly, for odd $n\geq N$, 
+\begin{align*}
+|(-1)^n -L|
+&=|-1-L| \\
+&<\frac{1}{2}
+\end{align*}
+Thus, for any even $n\geq N$, by the triangle inequality,
+\begin{align*}
+2
+&= |-1-1| \\
+&= |(-1)^{n+1}-(-1)^n| \\
+&\leq |(-1)^{n+1}-L|+|(-1)^n-L| \\
+&\leq \frac{1}{2} + \frac{1}{2} \\
+&= 1
+\end{align*}
+This is a contradiction, so the sequence can not converge to any $L\in \mathbb{R}$.
+\end{example}
+
+A sequence converging can be understood as the points getting closer and closer to a single point.
+When a sequence diverges, it either is getting closer to multiple popints, like $(-1)^n$, or is going off to $\infty$ or $-\infty$.
+In a more generic metric space there are some other options, which we will explore.
+
+\begin{definition}
+Say a sequence $\{x_n\}$ is increasing whenever $x_i < x_j$ for all $i<j$.
+If the sequence converges, say it converges upwards, $x_k \nearrow x_0$.
+\end{definition}
+
+\begin{definition}
+Say a sequence $\{x_n\}$ is decreasing whenever $x_i > x_j$ for all $i<j$.
+If the sequence converges, say it converges downwards, $x_k \searrow x_0$.
+\end{definition}
+
+\begin{lemma}
+Let $x_n \to x_0$ and $y_n \to y_0$.
+\begin{enumerate}
+\item
+\begin{equation}
+x_n + y_n \rightarrow x_0 + y_0
+\end{equation}
+\item
+\begin{equation}
+x_n y_n \rightarrow x_0 y_0
+\end{equation}
+\item If $y_n, y_0 \neq 0$,
+\begin{equation}
+\frac{x_n}{y_n} \rightarrow \frac{x_0}{y_0}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{definition}
+Given $\{x_n\}$ a sequence in $X$ and $\{n_k\}$ an increasing sequence in $\mathbb{N}$, say $\{x_{n_k}\}$ is a subsequence.
+\end{definition}
+
+\begin{definition}
+Let $(X,d)$ be a metric space and $A\subseteq X$.
+Say $x_0\in X$ is a limit point of $A$ whenever there is a sequence in $A$ that converges to $x_0$.
+\end{definition}
+
+\begin{example}
+0 is a limit point of $(0,\infty)$.
+Notice that 0 is not in the set, as limit points of a set $A$ do not have to be in $A$ themselves.
+\end{example}
+
+\begin{definition}
+Let $A\subseteq \mathbb{R}$.
+Say the supremum of $A$ is the least upper bound of $A$,
+\begin{equation}
+\sup (A) = \min\{L\in \mathbb{R} | \forall x \in A, L \geq x \}
+\end{equation}
+Say the infimum of $A$ is the greatest lower bound of $A$,
+\begin{equation}
+\inf (A) = \max\{L\in \mathbb{R} | \forall x \in A, L \leq x \}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+For any non-empty $A\subseteq \mathbb{R}$, if the supremum and infimum are finite, $\sup(A)$ and $\inf(A)$ are limit points of $A$.
+\end{lemma}
+
+This property is the key differnece between $\mathbb{Q}$ and $\mathbb{R}$.
+Both are ordered rings, giving them the same algebraic structure, but the supremum and infimum of the rational numbers are not always well-defined (Ex \ref{cauchy-counterexample})
+
+\begin{example}
+$\sup((0,\infty))=\infty$ and $\inf((0,\infty))=0$.
+\end{example}
+
+\begin{definition}
+Let $(x,d)$ be a metric space, $x_0\in X$, and $r>0$.
+Say the open ball centered at $x_0$ with radius $r$ is
+\begin{equation}
+\mathbb{B}(x_0, r) = \{x \in X | d(x, x_0)< r\}
+\end{equation}
+Say the closed ball centered at $x_0$ with radius $r$ is
+\begin{equation}
+\mathbb{D}(x_0, r) = \{x \in X | d(x, x_0)\leq r\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+Say $U$ is open whenever for all $x\in U$, there is an $\epsilon>0$ such that
+\begin{equation}
+\mathbb{B}(x,\epsilon)\subseteq U
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d))$ be a metric space and $B\subseteq X$.
+Say $B$ is bounded whenever there is an $x\in X$ and $r>0$ such that
+\begin{equation}
+B\subseteq \mathbb{B}(x,r)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+Say the diameter of $U$ is
+\begin{equation}
+\text{diam}( U )= \sup \{ d(x, y) \in \mathbb{R} | x, y\in X\}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and $B\subseteq X$ bounded.
+If $diam B = r$, there is an $x\in X$ such taht $B\subseteq \mathbb{D} (x, r)$.
+\end{lemma}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $C\subseteq X$.
+Say $C$ is closed whenever it contains all its limit points.
+\end{definition}
+
+\begin{definition}
+Say $U\subseteq X$ is clopen whenever it is both open and closed.
+\end{definition}
+
+\begin{example}
+$\mathbb{R}$ is clopen.
+\end{example}
+
+\begin{lemma}
+Let $(X, d)$ be a metric space and $U\subseteq X$.
+$U$ is open if and only if $U^C$ is closed.
+\end{lemma}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $B\subseteq X$.
+Say $B$ is totally bounded whenever for all $\epsilon>0$, there is a finite subset $\{x_k\}$ of $B$ such that $\{\mathbb{B}(x_k, \epsilon)\}$ is a cover of $B$.
+\end{definition}
+
+\begin{lemma}
+If $B$ is totally bounded, it is bounded.
+\end{lemma}
+
+\begin{theorem}
+If $X$ is finite dimensional and $B\subseteq X$ is bounded then $B$ is totally bounded.
+\end{theorem}
+
+The concepts of open, closed, compact, and bounded setsa re all generalizing concepts from $\mathbb{R}^n$.
+Totally bounded sets are an important concept when we move into a general metric space because of the possibility of infinite dimensional spaces.
+For example, consider the set of real sequences $\{x_k\}$ with the sup norm, $d(x, y) = \sup_k |x_k - y_k|$.
+The unit ball in this is a bounded set, but it is not totally bounded.
+Indeed, we can consider the set of sequences where $x_k = 1$ for some $k$ and $x_n = 0$ for all $n\neq k$.
+There is no finite set of balls of radius $\frac{1}{2}$ which covers this set, showing it is bounded but not totally bounded.
+This has implications for compactness and computing limits within the space.
+
+\begin{definition}
+Let $(x, d)$ be a metric space and $\{x_k\}$ a sequence in $X$.
+Say $\{x_k\}$ is Cauchy whenever for all $\epsilon > 0$ there is an $N\in \mathbb{N}$ such that for all $n, m\geq N$,\
+\begin{equation}
+d(x_n, x_m)<\epsilon
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+If $\{x_k\}$ is convergent then it is Cauchy.
+\end{lemma}
+
+\begin{definition}
+Say a metric space $(x, d)$ is complete whenever every Cauchy sequence is convergent.
+\end{definition}
+
+\begin{example}\label{cauchy-counterexample}
+$\mathbb{R}$ is complete but $\mathbb{Q}$ is not.
+For example, consider the sequence $\{3, 3.1, 3.14, 3.141, 3.1415, ...
+\}$.
+This converges in $\mathbb{R}$ to $\pi$ but does not converge in $\mathbb{Q}$.
+Despite this, it is a Cauchy sequence in both metric spaces.
+\end{example}
+
+\begin{definition}
+Say $X$ is a Hilbert space whenever it is an inner product space and is a complete metric space with respect to the metric induced by the inner product.
+\end{definition}
+
+\begin{example}
+Consider the set of real sequences $\{x_n\}$ such that $\sum_n x_n^2 < \infty$.
+This is called $\ell^2$ and is an infinite dimensional generalization of $\mathbb{R}^n$.
+This is a simple example of a Hilbert space.
+\end{example}
+
+\begin{definition}
+Say $K\subseteq X$ is compact whenever every open cover $\{U_\lambda \}$ induces a finite open subcover $\{U_{\lambda_i}\}_{i=1}^n$.
+\end{definition}
+
+\begin{theorem}
+If $K\subseteq X$ is compact, every sequence $\{x_n\}$ in $K$ has a convergent subsequence $\{x_{n_k}\}$.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Bolzano-Weierstrass Theorem:}
+$K\subseteq X$ is compact if and only if $K$ is totally bounded and complete.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Heine-Borel Theorem:}
+Let $(X, d)$ be a finite dimensional, complete metric space induced by a normed vector space.
+Say $K\subseteq X$ is compact if and only if it is closed and bounded.
+\end{theorem}
+
+On the real numbers, we can take an infinite sequence in a closed interval $[a, b]$.
+This can be partitioned into two sub intervals, at least one of which has infinitely many terms in the sequence. 
+We can then take the first term from this partition as the first term in a subsequence, and repeat the process with the remaining terms in that side of the interval.
+Repeating this process gives an infinite sequence that must converge.
+In a general case this does not work because you could partition the sequence into infinitely many subsets containing finitely many terms each along infinite dimensions or the terms could "converge" to a hole in the space.
+This is why completenes and totally boundedness are required for the general theorems.
+
+\begin{theorem}
+If $K\subseteq X$ is compact and $C\subseteq K$ is closed, then $C$ is compact.
+\end{theorem}
+
+\begin{definition}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces, $E\subseteq X$, and $f: E \rightarrow Y$.
+Let $x_0 \in X$ be a limit point of $E$ and $L\in Y$.
+Say
+\begin{equation}
+\lim_{x\to x_0} f(x) = L
+\end{equation}
+whenever, for all $\epsilon > 0$ there is a $\delta>0$ such that for all $x\in E$ such that $0<d(x,x_0)<\delta$, $\rho(f(x), L)<\epsilon$.
+That is,
+\begin{equation}
+f(\mathbb{B}(x_0, \delta)\cap E\backslash \{x_0\}) \subseteq \mathbb{B}(L, \epsilon)
+\end{equation}
+We say $f$ is continuous at $x_0$ whenever
+\begin{equation}
+\lim_{x\to x_0}f(x)=f(x_0)
+\end{equation}
+Say $f$ is continuous if it is continuous at every point in its domain.
+\end{definition}
+
+\begin{lemma}
+Let $(X, d), (Y, \rho)$ be metric spaces and $f: E\rightarrow Y$.
+Also let $x_0\in X$ be a limit point of $E$ and $L\in Y$.
+$\lim_{x\to x_0}f(x)=L$ if and only if every convergent sequence $\{x_n\}\rightarrow x_0$ in $E$ induces a sequence $\{f(x_n)\}\rightarrow L$.
+\end{lemma}
+
+A limit is the idea that the functions value gets closer and closer to a certain point as you approach a point in the domain.
+Continuity tells us that the value it is approaching is equal to the value of hte function.
+In practice, we rarely use the definition of a limit to proove liits, as the sequential property is much more workable.
+For exxample, if we want to compute $\lim_{x\to 0} x^2$, it is easier to use properties of a general sequence $x_n \to 0$ than to work with the delta-epsilon definition.
+
+\begin{theorem}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces and let $f: X\rightarrow Y$ be continuous.
+If $U\subseteq Y$ is open, $f^{-1}(U)\subseteq X$ is open.
+If $C\subseteq Y$ is closed, $f^{-1}(C)\subseteq X$ is closed.
+\end{theorem}
+
+\begin{theorem}
+If $F: X\rightarrow Y$ is continuous and $K\subseteq X$ is compact then $f(K)\subseteq Y$ is compact.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Intermediate Value Theorem:}
+Let $(X, d)$ be a metric space, $E\subseteq X$ compact and connected, and $f: E\rightarrow \mathbb{R}$ continuous.
+Also, let $a, b\in X$ such that $f(a) < f(b)$.
+Then for $y\in \mathbb{R}$ such that $f(a)<y<f(b)$, there is an $x\in E$ such that $f(x)=y$.
+\end{theorem}
+
+\begin{theorem}
+\textbf{Extreme Value Theorem:}
+Let $(X, d)$ be a metric space, $K\subseteq X$ compact, and $f: K\rightarrow \mathbb{R}$ continuous.
+Then there are $m, M\in K$ such that
+\begin{align}
+f(m)&=\inf\{f(x) \in\mathbb{R}|x\in K\} \\
+f(M) &= \sup\{f(x)\in \mathbb{R}|x\in K\}
+\end{align}
+\end{theorem}
+
+\begin{definition}
+Let $(X, d)$ and $(Y, \rho)$ be metric spaces and $f: X\rightarrow Y$.
+Say $f$ is an isometry whenever, for all $x, y\in X$,
+\begin{equation}
+\rho(f(x), f(y)) = d(x, y)
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+If $f$ is an isometry, it is continuous.
+\end{theorem}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
+Also let $x_0$ be a limit point of $E$.
+Say the partial derivative of $f$ with respect to $x_k$ at $x_0$ is
+\begin{equation}
+\frac{\partial f}{\partial x_k} = \lim_{h\to 0} \frac{f(x_0+he_k)-f(x_0)}{h}
+\end{equation}
+When this limit is defined we say the function is differentiable at $x_0$.
+We say the gradient, $\nabla f$, is the vector of partial derivatives.
+\begin{equation}
+\nabla f =
+\begin{bmatrix}
+\frac{\partial f}{\partial x_1} \\
+\frac{\partial f}{\partial x_2} \\
+\frac{\partial f}{\partial x_3} \\
+\vdots \\
+\frac{\partial f}{\partial x_n}
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$, $f: E \rightarrow \mathbb{R}$ and let $e_k$ be the $k^{th}$ standard basis vector of $\mathbb{R}^n$.
+Also let $x_0$ be a limit point of $E$.
+Say the second partial derivative of $f$ with respect to $x_k$ is
+\begin{equation}
+\frac{\partial^2 f}{\partial x_k^2} = \lim_{h\to 0} \frac{f(x_0+he_k) + f(x_0 - he_k) - 2f(x_0)}{h^2}
+\end{equation}
+Say the mixed second partial derivative of $f$ with respect to $x_i$ and $x_j$ is
+\begin{equation}
+\frac{\partial^2 f}{\partial x_i \partial x_j} = \lim_{h\to 0} \frac{\frac{\partial f}{\partial x_j} \Large|_{x_i + he_i} - \frac{\partial f}{\partial x_j}\Large|_{x_i}}{h}
+\end{equation}
+Say the Hessian is the matrix of second and mixed partial derivatives.
+\begin{equation}
+H =
+\begin{bmatrix}
+\frac{\partial^2 f}{\partial x_1^2} & \frac{\partial^2 f}{\partial x_1 \partial x_2} & \frac{\partial^2 f}{\partial x_1 \partial x_3} & ... & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_2 \partial x_1} & \frac{\partial^2 f}{\partial x_2^2} & \frac{\partial^2 f}{\partial x_2 \partial x_3} & ... & \frac{\partial^2 f}{\partial x_2 \partial x_n} \\
+\frac{\partial^2 f}{\partial x_3 \partial x_1} & \frac{\partial^2 f}{\partial x_3 \partial x_2} & \frac{\partial^2 f}{\partial x_3^2} & ... & \frac{\partial^2 f}{\partial x_3 \partial x_n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\frac{\partial^2 f}{\partial x_n \partial x_1} & \frac{\partial^2 f}{\partial x_n \partial x_2} & \frac{\partial^2 f}{\partial x_n \partial x_3} & ... & \frac{\partial^2 f}{\partial^2 x_n^2} \\
+\end{bmatrix}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $f: \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a bijection.
+Say a $f$ is a diffeomorphism whenever $f$ and $f^{-1}$ are both differentiable.
+\end{definition}
+
+\begin{definition}
+Say the extended real numbers are $\bar{\mathbb{R}}=[-\infty, \infty] = \mathbb{R}\cup \{-\infty, \infty\}$.
+Say the extended positive numbers are $[0,\infty]=[0,\infty)\cup \{\infty\}$.
+\end{definition}
+
+\begin{definition}
+Let $I=\bigtimes_{k=1}^n [a_k, b_k] \subseteq \mathbb{R}^n$.
+Say the volume of $I$ is
+\begin{equation}
+V(I)=\prod_{k=1}^n (b_k -a_k)
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $E\subseteq \mathbb{R}^n$.
+Say the Lebesgue outer measure of $E$ is
+\begin{equation}
+|E|_e = \inf \left\{ \sum_k V(I_k) \mid \bigcup_k I_k \supseteq E\right\}
+\end{equation}
+Here we are restricting $I_k$ to be boxes and taking the volume of these boxes.
+\end{definition}
+
+\begin{lemma}
+If $I$ is the product of intervals, $|I|_e=V(I)$.
+\end{lemma}
+
+\begin{lemma}
+If $E\subseteq F\subseteq \mathbb{R}^n$, then $|E|_e\leq |F|_e$.
+\end{lemma}
+
+\begin{lemma}
+For all $E\subset \mathbb{R}^n$, $|E|_e \in [0, \infty]$.
+\end{lemma}
+
+\begin{definition}
+Say $E\subseteq \mathbb{R}^n$ is Lebesgue measurable whenever, for all $\epsilon > 0$, there is an open $U\subseteq \mathbb{R}^n$ such that $E\subseteq U$ and  $|U\backslash E|_e<\epsilon$.
+In this case, say the Lebesgue measure is
+\begin{equation}
+|E|=|E|_e
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Carath\'eodory Criterion: }
+Let $E\subseteq \mathbb{R}^n$.
+$E$ is Lebesgue measurable if and only if for every $F\subseteq \mathbb{R}^n$,
+\begin{equation}
+|F|_e = |E\cap F|_e + |E^C \cap F|_e
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $E\subseteq \mathbb{R}^n$ be Lebesgue measurable, $A\in \mathbb{R}^{n\times n}$, $x\in \mathbb{R}^n$, and $r>0$.
+Then
+\begin{align}
+|rE+x| &= r^n |E| \\
+|AE| &= |A||E|
+\end{align}
+\end{theorem}
+
+\begin{definition}
+Let $X$ be a set. Say $\Omega \subseteq \mathcal{P}(X)$ is a $\sigma$-field whenever:
+\begin{enumerate}
+\item \begin{equation}
+\emptyset \in \Omega
+\end{equation}
+\item \begin{equation} 
+ \forall E \in \Omega, E^C \in \Omega
+ \end{equation}
+\item If $\{E_n\}$ is a countable collection in $\Omega$, 
+\begin{equation}
+\cup_n E_n \in \Omega
+\end{equation}
+\item If $\{E_n\}$ is a countable collection in $\Omega$, 
+\begin{equation}
+\cap_n E_n \in \Omega
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}
+The collection of measurable subsets of $\mathbb{R}^n$ is a $\sigma$-field.
+\end{lemma}
+
+\begin{definition}
+The Lebesgue $\sigma$-field, $\mathscr{L}$, is the collection of Lebesgue measurable sets.
+\end{definition}
+
+\begin{definition}
+Let $X$ be a set and $U \subseteq \mathcal{P}(X)$ be any collection of subsets of $X$.
+Say the $\sigma$-field generated by $U$, $\mathscr{M}(U)$ is the intersection of all $\sigma$-fields on $X$ which contain $U$.
+\end{definition}
+
+\begin{definition}
+Let $(X, \mathscr{T})$ be a topological space.
+Say the Borel $\sigma$-field is 
+\begin{equation}
+\mathcal{B}(X) = \mathscr{M}(\mathscr{T})
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{non-measurable}
+There is a non-measurable set.
+\end{theorem}
+\begin{corrolary}
+\begin{equation}
+\mathcal{B} \subset \mathscr{L} \subset \mathcal{P}(\mathbb{R})
+\end{equation}
+\end{corrolary}
+
+\begin{example}
+The standard example of a non-measurable set is to partition $[0, 1]$.
+We can define an equivalence relation so $x\sim y$ whenever $x-y\in \mathbb{Q}$.
+We then construct a set $V$ that consists of one element from each equivalence class.
+Notice that if $q\in \mathbb{Q}$, $V$ and $V+q$ are disjoint.
+Thus, we can look at $[0, 1] \subseteq \cup_q (V+q)\subseteq [-1, 2]$.
+Finally, let $|V|=c$.
+By properties of measure, $1 \leq \sum_q c \leq 3$.
+If $c=0$, the sum is 0, but if $c>0$, the sum is $\infty$.
+This is a contradiction, so $V$ must be non-measurable.
+\end{example}
+
+\begin{definition}
+Let $X$ be a set with $\sigma$-field $\Omega$.
+Say a function $\mu: \Omega \rightarrow [0, \infty]$ is a measure function whenever
+\begin{enumerate}
+\item \begin{equation}
+\forall E \in \Omega, \mu(E) \geq 0
+\end{equation}
+\item \begin{equation}
+\mu(\emptyset) = 0
+\end{equation}
+\item For any countable collection of pairwise disjoint events $\{ E_n \}$, 
+\begin{equation}
+\mu(\cup_n E_n ) = \sum_n \mu(E_n )
+\end{equation}
+\end{enumerate}
+In this example, say $(X, \Omega)$ is a measurable space and say $(X, \Omega, \mu)$ is a measure space.
+Also say $E\in \Omega$ is a measurable set.
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space.
+Say $\mu(X)$ is the total measure.
+Say $\mu$ has finite measure whenever $\mu(X)<\infty$.
+\end{definition}
+
+\begin{lemma}
+$(\mathbb{R}^n, \mathscr{L}, |.|)$ is a measure space with infinite measure.
+\end{lemma}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and let $n\geq 1$.
+For $E\subseteq X$, let
+\begin{equation}
+\mathcal{H}^n_\delta (E) = \left\{ \sum_k \left( \text{diam}( U_k) \right)^n \mid \text{diam}( U_k )\leq \delta, E \subseteq \cup_k U_k \right\}
+\end{equation}
+Say the Hausdorff metric is
+\begin{equation}
+\mathcal{H}^n (E) = \lim_{\delta \to 0^+} \mathcal{H}^n_\delta (E)
+\end{equation}
+\end{definition}
+
+Notice that the Hausdorf measure has a dimension but it does not rely on the dimension of the underlyinhg space.
+It is entirely possible to have a 4 dimensional metric on $\mathbb{R}$ or a 1 dimensinoal metric on $\mathbb{R}^{200}$.
+Furthermore, the dimension does not need to be an integer, so we can have a 1.4 dimensional metric.
+This is a motiviation for a more general idea of fractional dimensions that helps us understand fractals.
+
+\begin{lemma}
+Let $\omega_n = |\mathbb{B}(0, 1)|$ in $\mathbb{R}^n$.
+For any Lebsgue measurable set $E$, the Hausdorff measure is
+\begin{equation}
+\mathcal{H}^n (E) = \frac{\omega_n |E|}{2^n}
+\end{equation}
+\end{lemma}
+
+\begin{definition}
+Let $(X, d)$ be a metric space and $D\subseteq X$.
+Say $D$ is dense in $X$ whenever, for all $x_0 \in X$, there is a sequence $\{x_n\}$ in $D$ that converges to $x_0$.
+\end{definition}
+
+\begin{example}
+$\mathbb{Q}$ is dense in $\mathbb{R}$.
+\end{example}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$, and $f: E\rightarrow \mathbb{R}$.
+Say $f$ is measurable whenever, for every $B\in \mathcal{B}$, $f^{-1}(B)\in \Omega$.
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $A\subseteq X$.
+Say the characteristic function $\mbox{\Large$\chi$}_A: X\rightarrow \mathbb{R}$, is the function
+\begin{equation}
+\mbox{\Large$\chi$}_A(x)=
+\begin{cases*}
+1 & $x\in A$ \\
+0 & $x\not\in A$
+\end{cases*}
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+$\mbox{\Large$\chi$}_A$ is measurable if and only if $A$ is measurable.
+\end{lemma}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $s: X\rightarrow \mathbb{R}$.
+Say $s$ is a simple function whenever there are finitely many sets $\{E_k\}$ and real numbers $\{a_k\}$ such that
+\begin{equation}
+s(x) = \sum_k a_k \mbox{\Large$\chi$}_{E_k}(x)
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $(X, d)$ be a metric space and $Y=\{f: X\rightarrow \mathbb{R}\}$ be the set of bounded functions.
+Also let $\rho: Y^2 \rightarrow \mathbb{R}$ be the function $\rho(f, g)=\sup \{|f(x) - g(x)||x\in X\}$.
+Then $(Y, \rho)$ is a metric space and the set of simple functions is dense in $Y$.
+\end{theorem}
+
+If we extend $(Y, \rho)$ to all functions, not just bounded function, the result is an extended metric space where the metric is allowed to be infinite.
+In this case, teh simple functions are not dens in the set of all functions, because we can have an unbounded function $f$ and every simple function $s$ satisfies $\rho(s, f)=\infty$.
+Thus, we cdan not have a sequence of simple functions which converge to the unbounded function.
+However, we can get a sequence fo simple functions $s_k$ such taht $s_k(x) \rightarrow f(x)$ for all $x$.
+Thus, we can extend the idea of a sequence of simple functions for any function.
+
+\begin{lemma}
+Let $(X, \Omega, \mu)$ be a measure space and $s: X\rightarrow \mathbb{R}$ be a simple function such that $s(x)=\sum_k a_k \mbox{\Large$\chi$}_{E_K}(x)$.
+$s$ is measurable if and only if $E_k\in \Omega$ for all $k$.
+\end{lemma}
+\begin{corrolary}
+If $f: E\rightarrow \mathbb{R}$ is a bounded measurable function, there is a sequence of measurable simple functions $\{s_k\}$ such that $s_k \rightarrow f$.
+\end{corrolary}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$, and $f:E\rightarrow \mathbb{R}$.
+Also let $\{s_i\}, \{s_i^*\} \rightarrow f$ be two sequences of simple functions.
+If $s_i(x) = \sum_k a_k \mbox{\Large$\chi$}_{E_k}(x)$ and $s_i^*(x) = \sum_k a_k^* \mbox{\Large$\chi$}_{E_k^*}(x)$, let $v_i=\sum_k |a_k|\mu(E_k)$ and $v_i^* = \sum_k |a_k^*|\mu(E_k^*)$.
+Then $v_i$ and $v_i^*$ either both converge to the same value or they both diverge.
+\end{theorem}
+
+\begin{definition}
+Let $E\subseteq X$ be measurable and let $f: E\rightarrow [0,\infty]$.
+Let $\{s_n\}$ be a sequence of measurable non-negative simple functions such that $s_n \nearrow f$.
+Say
+\begin{equation}
+\int_E f d\mu = \lim_{n\to \infty} \sum_k a_{k,n} \mu(E_{k,n})
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $E\subseteq X$ and $f: E\rightarrow \bar{\mathbb{R}}$.
+Say the positive part and negative part are the functions $f^+, f^-: E \rightarrow [0, \infty]$ such that
+\begin{align}
+f^+(x) &= \max\{f(x), 0\} \\
+f^-(x) &= \max\{-f(x), 0\}
+\end{align}
+\end{definition}
+
+\begin{lemma}
+Let $f: E\rightarrow \bar{\mathbb{R}}$.
+The positive and negative portions of the function satisfy
+\begin{align}
+f(x) &= f^+(x) - f^-(x) \\
+|f(x)| &= f^+(x) + f^-(x)
+\end{align}
+\end{lemma}
+
+\begin{lemma}
+Let $f: E\rightarrow \bar{\mathbb{R}}$.
+Then $f^+, f^-$ and $|f|$ are measurable if and only if $f$ is measurable.
+\end{lemma}
+
+\begin{definition}
+Say a measurable function $f: E\rightarrow \bar{\mathbb{R}}$ is Lebesgue integrable, $f\in L^1(\mu)$, whenever
+\begin{equation}
+\int_E |f| d\mu < \infty
+\end{equation}
+In this case, say the Lebesgue integral of $f$ with respect to $\mu$ is
+\begin{equation}
+\int_E fd\mu = \int_E f^+ d\mu - \int_E f^- d\mu
+\end{equation}
+\end{definition}
+
+We can't define the Lebesgue integral directly because there are 2 different issues: existence and cancellation.
+Restricting outselves to only non-negative functions we are sure the limit exists for the integral of a non-negative function.
+Then, we can decompose a general function to avoid any indeterminate integrals of the form $\infty - \infty$.
+This also allows us to develop the three main theorems of integration theory: the Monotonic Convergence Theorem, Dominated Convergence Theorem, and Fatou's Lemma.
+
+\begin{definition}
+Say a measurabel function $f: E\rightarrow \bar{\mathbb{R}}$ is $L^p(\mu)$ whenever
+\begin{equation}
+\int_E |f|^p d\mu < \infty
+\end{equation}
+In this case, say the $L^p$ norm of $f$ is
+\begin{equation}
+||f||_p = \left( \int_E |f|^p d\mu \right)^{1/p}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space and $E, F\in \Omega$ be disjoint sets.
+Also, let $f: E\cup F\rightarrow \bar{\mathbb{R}}$ be Lebesgue integrable.
+Then
+\begin{equation}
+\int_{E\cup F} fd\mu = \int_E f d\mu + \int_F f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space.
+$L^1(\mu)$ is a vector space and the Lebesgue integral is a linear operator.
+\end{theorem}
+
+
+\begin{theorem}
+\textbf{Fatou's Lemma:}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$, and $f_k: E \rightarrow \mathbb{R}$ be a sequence of non-negative measurable functions.
+Then
+\begin{equation}
+\int_E \liminf_n f_n d\mu \leq \liminf_n \int_E f_n d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+\textbf{Monotonic Convergence Theorem: }
+Let $\{f_k\}$ be an increasing sequence of measurable functions such that $f_k \nearrow f$.
+Then all $f_k$ and $f$ are Lebesgue integrable and
+\begin{equation}
+\int_E f_k d\mu \nearrow \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+\textbf{Dominated Convergence Theorem: }
+Let $\{f_k\}$ be a sequence of measurable functions such that $f_k \rightarrow f$ and let there be some $g\in L^1(\mu)$ such that $|f_k(x)|\leq g(x)$ for all $k, x$.
+Then all $f_n$ and $f$ are Lebesgue integrable and
+\begin{equation}
+\int_E f_k d\mu \rightarrow \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+Fatous's Lemma, the Monotonic Convergence Theorem, and the Dominated Convergence Theorem are all roughly equivalent statements.
+Proving any one of them is quite long and complicated, but the other 2 are then simple consequences of the first one proved.
+Because they are all equivalent, different texts will choose a different one to be developed first, but Fatou's Lemma is the most common choice.
+
+\begin{definition}
+Say a property holds almost everywhere (a.e.) whenever it is false for a set of points with zero measure.
+\end{definition}
+
+\begin{lemma}
+\textbf{Zero integral lemma: }
+Let $(X, \Omega, \mu)$ be a measure space, $E$ a measurable set, and $f: E\rightarrow \bar{\mathbb{R}}$ in $L^1(\mu)$.
+$\int_E fd\mu = 0$ if and only if $f(x)=0$ a.e.
+\end{lemma}
+
+\begin{definition}
+Let $U,V\subseteq \mathbb{R}^n$ be open sets and $\phi: U\rightarrow V$ be a differentiable bijection.
+Say the Jacobian of $\phi$ is
+\begin{equation}
+\text{Jac}( \phi ) =
+\begin{vmatrix}
+\frac{\partial \phi_1}{\partial x_1} & \frac{\partial \phi_1 }{\partial x_2} & \frac{\partial \phi_1}{\partial x_3} & ... & \frac{\partial \phi_1}{\partial x_n} \\
+\frac{\partial \phi_2}{\partial x_1} & \frac{\partial \phi_2 }{\partial x_2} & \frac{\partial \phi_2}{\partial x_3} & ... & \frac{\partial \phi_2}{\partial x_n} \\
+\frac{\partial \phi_3}{\partial x_1} & \frac{\partial \phi_3}{\partial x_2} & \frac{\partial \phi_3}{\partial x_3} & ... & \frac{\partial \phi_3}{\partial x_n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\frac{\partial \phi_n}{\partial x_1} & \frac{\partial \phi_n }{\partial x_2} & \frac{\partial \phi_n}{\partial x_3} & ... & \frac{\partial \phi_n}{\partial x_n} \\
+\end{vmatrix}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Change of Variables: }
+Let $U, V \subseteq \mathbb{R}^n$ be open sets, and let $\phi: U \to V$ be a diffeomorphism.
+Let $E \subseteq U$ be a Lebesgue measurable set, and let $f: \phi(E) \to \bar{\mathbb{R}}$ be a Lebesgue measurable function that is either non-negative or integrable on $\phi(E)$. If $\mu$ and $\nu$ denote the $n$-dimensional Lebesgue measures on $U$ and $V$ respectively, then
+\begin{equation}
+\int_E (f \circ \phi) \vert Jac(\phi) \vert \, d\mu = \int_{\phi(E)} f \, d\nu.
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces.
+Say the product measure space is $(X\times Y, \Omega \otimes \Sigma, \eta)$ with
+\begin{align}
+\Omega \otimes \Sigma &= \mathscr{M}\left( \left\{ A \times B \mid A\in \Omega, B \in \Sigma \right\} \right) \\
+\eta(A\times B) &= \mu(A) \nu(B) 
+\end{align}
+\end{definition}
+
+\begin{theorem}\label{fubini}
+\textbf{Fubini's Theorem: }
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $(X\times Y, \Omega \otimes \Sigma, \eta)$ be the product measure.
+Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$ be in $L^1(\eta)$.
+\begin{equation}
+\int_{A\times B} f d\eta = \int_A \int_B f d\nu d\mu = \int_B \int_A f d\mu d\nu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{tonelli}
+\textbf{Tonelli's Theorem: }
+Let $(X, \Omega, \mu)$ and $(Y, \Sigma, \nu)$ be measure spaces and $(X\times Y, \Omega \otimes \Sigma, \eta)$ be the product measure.
+Also, let $A\in \Omega$, $B\in \Sigma$, and $f: A\times B\rightarrow \mathbb{R}$ be non-negative.
+\begin{equation}
+\int_{A\times B} f d\eta = \int_A \int_B f d\nu d\mu = \int_B \int_A f d\mu d\nu
+\end{equation}
+\end{theorem}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ measurable.
+Let $\{f_k\}$ be a sequence of functions on $E$ and $f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ pointwise, $f_k {pt \atop \rightarrow} f$ whenever $f_k(x)\rightarrow f(x)$ for all $x\in E$.
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$ be measurable.
+Also let $\{f_k \}, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ uniformly, $f_k {Unif \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$ and all $x\in E$, $|f_n(x)-f(x)|<\epsilon$.
+\end{definition}
+
+\begin{lemma}
+Let $(X, \Omega, \mu)$ be a measure space and $E\subseteq X$.
+Let $\{f_k\}, f: E\rightarrow \mathbb{R}$.
+$f_k {Unif \atop \rightarrow} f$ if and only if $f_k \rightarrow f$ with the $L^\infty$ ($\sup$) metric.
+\end{lemma}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+If $f_k {Unif \atop \rightarrow} f$,
+\begin{equation}
+\lim_{k\to \infty} \int_E f_k d\mu = \int_E f d\mu
+\end{equation}
+\end{theorem}
+
+\begin{theorem}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+If $f_k {Unif \atop \rightarrow} f$ and all $f_k$ are continuous, $f$ is continuous.
+\end{theorem}
+
+\begin{definition}
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measurable, $f_k, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ in measure, $f_k {\mu \atop \rightarrow} f$, whenever for all $\epsilon>0$ there is an $N\in \mathbb{N}$ such that for all $n\geq N$,
+\begin{equation}
+\mu\left( \left\{ x\in E \mid |f_n(x)-f(x)|>\epsilon \right\} \right) < \epsilon
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $(X, \Omega, mu)$ be a measure space, $E\subseteq X$ measurable, $f_k, f: E\rightarrow \mathbb{R}$.
+Say $f_k$ converges to $f$ almost everywhere, $f_k {a.e. \atop \rightarrow} f$, whenever
+\begin{equation}
+\mu\left( \left\{ x\in E \mid \lim_{n\to \infty} f_n(x) = f(x) \right\} \right) =0
+\end{equation}
+\end{definition}
+
+\begin{lemma}
+Let $(X, \Omega, \mu)$ be a measure space, $E\subseteq X$ be measurable, and $f_k, f: E\rightarrow \mathbb{R}$.
+Then the following implications hold:
+\begin{enumerate}
+\item If $f_k {Unif \atop \rightarrow} f$, $f_k {pt \atop \rightarrow} f$.
+\item If $f_k {pt \atop \rightarrow} f$, $f_k {a.e. \atop \rightarrow} f$.
+\item If $f_k {a.e. \atop \rightarrow} f$ and $\mu$ has finite measure, $f_k {\mu \atop \rightarrow} f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}
+\textbf{Riesz Representation Theorem: }
+Let $X$ be a Hilbert space and $C(X)=\{f: X\rightarrow \mathbb{R} | \text{f is linear}\}$ its continuous dual space.
+Then for each $\phi \in C(X)$ there is a $f_\phi \in X$ such that for all $x\in X$, $\phi(x)=\langle f_\phi, x\rangle$ and $|f_\phi|=|\phi|$.
+\end{theorem}
+
+\begin{example}
+First, consider $X=\mathbb{R}^n$.
+Then we know any linear transformation $T$ can be defined as $T(x)=a^T x$ for some $a\in \mathbb{R}^n$ (Thm \ref{linear}).
+Now consider the set of smooth $\{f: \mathbb{R} \rightarrow \mathbb{R}\}$, which is a vector space.
+It is not clear how to take the derivative of a function at 0 without simply taking the derivative.
+However, the derivative is a linear operator, so there must be some function $f$ such that for any smooth function $g$,
+\begin{equation}
+\frac{dg}{dx}\Large|_0 = \int_\mathbb{R} fg dx
+\end{equation}
+\end{example}
+
+\begin{definition}
+Let $(X, d)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(X)$.
+Say a measure $\mu: \mathcal{B}(X) \rightarrow \mathbb{R}$ is a Radon measure whenever for all $x\in X$ there is an open $U\subseteq X$ such that $x\in U$ and $\mu(U)<\infty$, and for any open $U\subseteq X$, 
+\begin{equation}
+\mu(U) = \sup\{ \mu(K) | K\subseteq U, K \text{is compact}\}
+\end{equation}
+\end{definition}
+
+\begin{theorem}
+\textbf{Radon-Nikodym Theorem:}
+Let $(X, d)$ be a metric space with Borel $\sigma$-field $\mathcal{B}(X)$ and let $\mu, \nu: \mathcal{B}(X) \rightarrow \mathbb{R}$ be two $\sigma$-finite measures such that if $\nu(E)=0$, $\mu(E)=0$.
+Then there is a unique measurable function, $\frac{d\mu}{d\nu}: X \rightarrow \bar{\mathbb{R}}$, called the Radon-Nikodym derivative, such that
+\begin{equation}
+\mu(E) = \int_E \frac{d\mu}{d\nu} d\nu
+\end{equation}
+\end{theorem}
+
+Typically we take the Radon-Nikodym derivative with respect to the Lebesgue measure, $\frac{d\mu}{dx}$.
+
+\begin{theorem}
+\textbf{Riesz-Markov Theorem: }
+Let $X$ be a Hilbert space and $C(X)$ its continuous dual space.
+For each linear $\phi$ on $C(X)$, there is a unique Radon measure $\mu$ such that
+\begin{equation}
+\phi(f) = \int_X fd\mu
+\end{equation}
+\end{theorem}
+
+There are 3 ways that measure is typically constructed.
+Fist, it can be built up via a pre-measure, a function that acts like a measure in several key ways.
+The Cath\'eodory Criterion can be applied to any pre-measure to determine which sets are measureable.
+The product measure is an example of htis in action.
+The second way to build a measure is to create a "pushtrhough" measure: define a measurable function $f: (X, \Omega, \mu) \rightarrow Y$ and create a new measure $\nu(E)=\mu(f^{-1}(E))$.
+This is the canonical definition of a measure defined by a random variable (Lemma \ref{pushthrough}).
+Finally, Riesz Representation theorem is a way to define measures in function spaces.
+The Haar measure is the best example of this.
 
 \end{document}
