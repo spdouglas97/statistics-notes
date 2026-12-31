@@ -592,6 +592,18 @@ There is a non-measurable set.
 \end{equation}
 \end{corrolary}
 
+\begin{example}
+The standard example of a non-measurable set is to partition $[0, 1]$.
+We can define an equivalence relation so $x\sim y$ whenever $x-y\in \mathbb{Q}$.
+We then construct a set $V$ that consists of one element from each equivalence class.
+Notice that if $q\in \mathbb{Q}$, $V$ and $V+q$ are disjoint.
+Thus, we can look at $[0, 1] \subseteq \cup_q (V+q)\subseteq [-1, 2]$.
+Finally, let $|V|=c$.
+By properties of measure, $1 \leq \sum_q c \leq 3$.
+If $c=0$, the sum is 0, but if $c>0$, the sum is $\infty$.
+This is a contradiction, so $V$ must be non-measurable.
+\end{example}
+
 \begin{definition}
 Let $X$ be a set with $\sigma$-field $\Omega$.
 Say a function $\mu: \Omega \rightarrow [0, \infty]$ is a measure function whenever
