@@ -491,4 +491,45 @@ $\pi_1(T^2) \cong \mathbb{Z} \oplus \mathbb{Z}$.
 % Add picture of a Torus with the two fundamental loops demonstrated.
 \end{example}
 
+\begin{definition}
+Say the standard $n$-simplex is
+\begin{equation}
+\Delta^n = \left\{ x \in \mathbb{R}^{n+1} \mid x \geq 0, \sum_{k=1}^{n+1} x_k = 1 \right\}
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Let $n, m\in \mathbb{N}$ with $m\geq n$.
+Say $A\subseteq \mathbb{R}^m$ is a simplex whenever there is a linear transformation $T: \mathbb{R}^{n+1} \rightarrow \mathbb{R}^m$ such that
+\begin{equation}
+A = T(\Delta^n)
+\end{equation}
+\end{definition}
+
+% Insert pictures of some satandard simplices and non-standard simplices.
+
+\begin{definition}
+Say a $\Delta$-complex is a topological space $X$ built out of simplices and maps $f_\alpha^{(n)}: \Delta^n \rightarrow X$ such that
+\begin{enumerate}
+\item For all $n$ and $\alpha$, $f_\alpha^{(n)}|_{\Delta^{n\circ}}$ is a bijection.
+\item If $S\subseteq \partial \Delta^n$ is a $k$-simplex, there is a $\beta$ such that $f_\alpha^{(n)}|_S = f^{(k)}_\beta$.
+\item $U\subseteq X$ is open whenever $f_\alpha^{(n)-1}(U)$ is open in $\Delta^n$ in the subset topology for all $\alpha, n$.
+\end{enumerate}
+Say each image $f_\alpha^{(9)}(\Delta^n)$ into $X$ is a cell.
+\end{definition}
+
+% Show \Delta-complex cell structures for \mathbb{S}^1, \mathbb{S}^1\vee \mathbb{S}^1, \mathbb{S}^2, and T^2
+
+\begin{definition}
+Say a $\Delta$-complex is a simplicial complex whenever the intersection of two cells is either empty or a cell.
+\end{definition}
+
+\begin{lemma}
+If $X$ is a $\Delta$-complex, it is topologically equivalent to a simplicial complex.
+\end{lemma}
+
+This lemma basically states that we can restructure every $\Delta$-complex to be a simplicial complex (and vice versa).
+Sometimes it is easier to work with the simplicial complex because the intersections of cells have nice properties.
+On the other hand, simplicial complexes can have lots of redundant cells in order to preserve the intersection property, so it is usually better to do computations with a $\Delta$-complex.
+
 \end{document}
